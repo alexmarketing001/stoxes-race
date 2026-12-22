@@ -519,15 +519,19 @@ function getAppWallet() {
   const el = (tag, cls, text) => { const x = document.createElement(tag); if (cls) x.className = cls; if (text != null) x.textContent = text; return x; };
   const show = (...nodes) => box.replaceChildren(...nodes);
   const errText = (code, v) => (TXT.pnlErr[code] || TXT.pnlErr.other).replace('{v}', v == null ? '—' : fmt2.format(v));
-  const done = m => m.voided ? el('p', 'err', TXT.pnlVoided + (m.voidReason || '')) : el('p', 'ok', TXT.pnlDone + ' ' + usd(m.startValue));
+  const done = m => m.voided ? el('p', 'err', TXT.pnlVoided + (document.documentElement.lang === 'en' ? '' : m.voidReason || '')) : el('p', 'ok', TXT.pnlDone + ' ' + usd(m.startValue));
   if (!inAveApp()) return show(el('p', 'join-tip', TXT.pnlOutside));
-  getAppWallet().then(async addr => {
+  getAppWallet().then(async function check(addr) {
     if (!addr) return show(el('p', 'join-tip', TXT.pnlNoWallet));
     const wallet = el('p', 'wallet', TXT.pnlWallet + ' ' + addr.slice(0, 6) + '…' + addr.slice(-4));
     let st = null;
     try { st = await (await fetch(PNL_API + '?address=' + addr, { cache: 'no-store', credentials: 'omit' })).json(); } catch {}
     if (st?.mine?.registered) return show(wallet, done(st.mine));
-    if (st && st.phase !== 'open') return show(wallet, el('p', 'join-tip', errText(st.phase)));
+    if (st && st.phase !== 'open') {
+      // 开赛前就停在本页的人：到点自动出现报名按钮（随机错开几秒，避免同一秒涌进来）
+      if (st.phase === 'upcoming') setTimeout(() => check(addr), Math.max(startsAt - Date.now(), 0) + 2000 + Math.random() * 8000);
+      return show(wallet, el('p', 'join-tip', errText(st.phase)));
+    }
     const btn = el('button', 'btn btn-cta', TXT.pnlBtn);
     btn.type = 'button';
     const msg = el('p', 'join-tip');
@@ -610,18 +614,20 @@ function getAppWallet() {
     box.querySelector('.live-n').textContent = fmtN.format(n);
     box.querySelector('.live-each').textContent = n > 0 ? usd(prize / n) : '—';
   }
+  // 榜单接口已带全部报名钱包；只有它还没出 PNL 数据、且用户在看 PNL 标签时才去查报名名单（报名服务按 IP 限流，别白占次数）
   async function refreshSignups() {
-    if (!PNL_API) return;
+    if (!PNL_API || current !== 'pnl' || snapshot?.pnl?.length || Date.now() < startsAt) return;
     try {
       const j = await (await fetch(PNL_API + '/list', { cache: 'no-store', credentials: 'omit' })).json();
       if (j.status === 1 && j.data) { signups = j.data.signups || []; render(); }
     } catch {}
   }
-  refreshSignups(); setInterval(() => { if (!document.hidden) refreshSignups(); }, 30000);
+  setInterval(() => { if (!document.hidden) refreshSignups(); }, 30000);
   document.querySelectorAll('.tab').forEach(b => b.addEventListener('click', () => {
     current = b.dataset.board;
     document.querySelectorAll('.tab').forEach(x => x.setAttribute('aria-selected', String(x === b)));
     render();
+    refreshSignups();
   }));
   render();
   if (!LEADERBOARD_API_URL) { status.textContent = startsAt != null && Date.now() >= startsAt ? TXT.stSoon : TXT.stSoon; return; }
@@ -654,7 +660,7 @@ function getAppWallet() {
       box.hidden = false;
     } catch {}
   }
-  if (inAveApp() && startsAt != null && Date.now() >= startsAt) getAppWallet().then(a => { if (a) { refreshMe(a); setInterval(() => { if (!document.hidden) refreshMe(a); }, 60000); } });
+  if (inAveApp() && startsAt != null) getAppWallet().then(a => { if (a) { const tick = () => { if (!document.hidden && Date.now() >= startsAt) refreshMe(a); }; tick(); setInterval(tick, 60000); } });
   refresh();
   setInterval(() => { if (!document.hidden && !(endsAt && Date.now() > endsAt + 1800000)) refresh(); }, 30000);
 })();
