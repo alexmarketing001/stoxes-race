@@ -142,6 +142,7 @@ table{border-collapse:collapse;width:100%}
 .signup{margin-top:16px;display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
 .signup-steps{margin:0;padding-left:20px;font-size:15px;color:var(--text)}.signup-steps li{margin:3px 0}
 .join-tip{color:var(--muted);font-size:15px}
+.my-volume{padding:0 28px 14px}
 .signup-box{min-width:260px;display:flex;flex-direction:column;gap:8px;align-items:flex-start}
 .signup-box .wallet{font-family:var(--mono);font-size:14px;color:var(--muted)}
 .signup-box .ok{color:var(--em);font-weight:700}.signup-box .err{color:var(--red);font-size:15px}
@@ -226,7 +227,7 @@ footer .links{margin-left:auto;display:flex;gap:16px}
   .ov{padding:14px}
   .ov b{font-size:23px}
   .act-head .amt{margin-left:0;width:100%}
-  .board-meta,.board-foot{padding-left:18px;padding-right:18px}
+  .board-meta,.board-foot,.my-volume{padding-left:18px;padding-right:18px}
   .empty{margin:14px 18px 0}
   .tabs{padding:14px 18px 0;overflow-x:auto}
   .countdown{margin-left:0;width:100%}
@@ -332,9 +333,10 @@ footer .links{margin-left:auto;display:flex;gap:16px}
     </section>
 
     <section id="leaderboard" class="panel" aria-labelledby="board-title">
-      <div class="panel-head"><div><h2 id="board-title">Live Leaderboard</h2><p>Only eligible trades of Stoxes.fun tokens count. Updates about every 30 seconds</p></div></div>
+      <div class="panel-head"><div><h2 id="board-title">Live Leaderboard</h2><p>Only eligible trades of Stoxes.fun tokens count. Updates about every minute</p></div></div>
       <div class="board-meta"><span class="status" id="data-status" data-state="loading" role="status" aria-live="polite">Opens at launch</span><span>Last updated: <time id="updated-at">—</time></span><span class="countdown" id="countdown" hidden></span></div>
       <div class="tabs" role="tablist"><button type="button" class="tab" role="tab" aria-selected="true" data-board="volume">Volume Leaderboard</button><button type="button" class="tab" role="tab" aria-selected="false" data-board="pnl">PnL Challenge</button></div>
+      <p class="join-tip my-volume" id="my-volume" hidden></p>
       <div class="empty" id="empty"><h3 id="empty-title">Not started yet</h3><p id="empty-desc">The leaderboard goes live when the campaign starts.</p></div>
       <div class="board-scroll" tabindex="0">
         <table class="board-table" id="board-table">
@@ -383,8 +385,8 @@ footer .links{margin-left:auto;display:flex;gap:16px}
 const START_AT = '2026-12-23T14:00:00+08:00';           // 例 '2026-12-29T14:00:00+08:00'；空 = 时间待公布
 const DURATION_DAYS = 7;                    // 7 天，第 8 天 00:00 收官（14:00 开赛时实际 7 天 10 小时，以 END_AT 为准）
 const END_AT = '2026-12-30T00:00:00+08:00';
-const LEADERBOARD_API_URL = ''; // studio 中转；空 = 开赛后公布
-const TXT = {"cdStart": "Starts in", "cdEnd": "Ends in", "d": "d", "h": "h", "m": "m", "stSoon": "Opens at launch", "stLive": "Live · every 30s", "stFrozen": "Ended · leaderboard final", "stStale": "Refresh failed · showing last result", "stError": "Unavailable right now", "pending": "Pending", "colVolume": "Eligible volume", "colRoi": "ROI", "tradeTip": "If the trade page did not open: the CA is copied, paste it into the Ave search bar", "joinApp": "If the community did not open: search for Stoxes.fun under Social in the Ave App", "joinWeb": "Ave App not detected: please install the Ave App first", "copied": "Contract address copied", "pnlOutside": "Open this page in the Ave App to sign up (your wallet is detected automatically)", "pnlNoWallet": "No wallet detected. Make sure you are logged in to the Ave App, switch to the wallet you want to enter, then reload", "pnlWallet": "Current wallet", "pnlBtn": "Sign Up for PnL Challenge", "pnlBusy": "Checking on-chain…", "pnlDone": "Signed up · Starting balance", "pnlVoided": "Disqualified: ", "pnlErr": {"not_new": "This wallet already has transactions. Please use a brand-new wallet", "low_balance": "Balance below $200 (about ${v} now). Deposit more, then sign up", "upcoming": "Sign-up opens when the campaign starts", "closed": "Sign-up has closed", "full": "Sign-up is full", "not_app": "Please open this page in the Ave App", "chain_unavailable": "Could not read on-chain data. Please try again shortly", "rate": "Too many attempts. Please wait a moment", "other": "Sign-up failed. Please try again"}, "pnlCount": "Signed up", "pnlStart": "Starting balance"};
+const LEADERBOARD_API_URL = 'https://studio.ave.ai/stoxes-board'; // studio 中转；空 = 开赛后公布
+const TXT = {"cdStart": "Starts in", "cdEnd": "Ends in", "d": "d", "h": "h", "m": "m", "stSoon": "Opens at launch", "stLive": "Live · about every minute", "stFrozen": "Ended · leaderboard final", "stStale": "Refresh failed · showing last result", "stError": "Unavailable right now", "pending": "Pending", "colVolume": "Eligible volume", "colRoi": "ROI", "tradeTip": "If the trade page did not open: the CA is copied, paste it into the Ave search bar", "joinApp": "If the community did not open: search for Stoxes.fun under Social in the Ave App", "joinWeb": "Ave App not detected: please install the Ave App first", "copied": "Contract address copied", "pnlOutside": "Open this page in the Ave App to sign up (your wallet is detected automatically)", "pnlNoWallet": "No wallet detected. Make sure you are logged in to the Ave App, switch to the wallet you want to enter, then reload", "pnlWallet": "Current wallet", "pnlBtn": "Sign Up for PnL Challenge", "pnlBusy": "Checking on-chain…", "pnlDone": "Signed up · Starting balance", "pnlVoided": "Disqualified: ", "pnlErr": {"not_new": "This wallet already has transactions. Please use a brand-new wallet", "low_balance": "Balance below $200 (about ${v} now). Deposit more, then sign up", "upcoming": "Sign-up opens when the campaign starts", "closed": "Sign-up has closed", "full": "Sign-up is full", "not_app": "Please open this page in the Ave App", "chain_unavailable": "Could not read on-chain data. Please try again shortly", "rate": "Too many attempts. Please wait a moment", "other": "Sign-up failed. Please try again"}, "emptyLive": "Now live", "emptyVolume": "No eligible trades yet. Trades of $20 or more count.", "emptyPnl": "No wallets signed up yet. Be the first.", "meLabel": "My wallet", "meRank": "Rank #{r}", "mePool": "Qualified for the Milestone Pool", "meSmall": "{n} trade(s) under $20 not counted", "pnlCount": "Signed up", "pnlStart": "Starting balance"};
 const VOLUME_TIERS = [[1, 1000], [2, 600], [3, 400], [5, 250], [10, 120], [20, 80], [30, 50], [50, 30]];       // [[该档最后一名, 单人奖励]]
 const PNL_TIERS = [[1, 350], [2, 250], [3, 180], [4, 120], [5, 100]];
 const COMMUNITY_GROUP_ID = '';
@@ -396,6 +398,7 @@ const startsAt = START_AT ? Date.parse(START_AT) : null;
 const endsAt = END_AT ? Date.parse(END_AT) : (startsAt == null ? null : startsAt + DURATION_DAYS * 86400000);
 const fmtN = new Intl.NumberFormat('en-US');
 const fmt2 = new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const usd = (v, f = fmt2) => document.documentElement.lang === 'en' ? '$' + f.format(v) : f.format(v) + ' U';
 
 let toastTimer;
 function showToast(m) { const t = document.getElementById('toast'); t.textContent = m; t.classList.add('visible'); clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('visible'), 3500); }
@@ -512,7 +515,7 @@ function getAppWallet() {
   const el = (tag, cls, text) => { const x = document.createElement(tag); if (cls) x.className = cls; if (text != null) x.textContent = text; return x; };
   const show = (...nodes) => box.replaceChildren(...nodes);
   const errText = (code, v) => (TXT.pnlErr[code] || TXT.pnlErr.other).replace('{v}', v == null ? '—' : fmt2.format(v));
-  const done = m => m.voided ? el('p', 'err', TXT.pnlVoided + (m.voidReason || '')) : el('p', 'ok', TXT.pnlDone + ' ' + fmt2.format(m.startValue) + ' U');
+  const done = m => m.voided ? el('p', 'err', TXT.pnlVoided + (m.voidReason || '')) : el('p', 'ok', TXT.pnlDone + ' ' + usd(m.startValue));
   if (!inAveApp()) return show(el('p', 'join-tip', TXT.pnlOutside));
   getAppWallet().then(async addr => {
     if (!addr) return show(el('p', 'join-tip', TXT.pnlNoWallet));
@@ -548,8 +551,8 @@ function getAppWallet() {
 })();
 
 // ===== 榜单 =====
-// 中转接口约定（等产研接口出来后由 studio 中转转换成这个结构）：
-// { status: 1, data: { updated_at, total_trader_count, total_tx_volume,
+// 数据来自 studio 中转 server/stoxes_board.py：
+// { status: 1, stale?, data: { updated_at(开赛首轮前 null), total_trader_count, total_tx_volume, pool_qualified_count, community_qualified_count(群 ID 未配时 null),
 //   volume: [{ rank, address(已打码), volume }], pnl: [{ rank, address(已打码), roi }] } }
 (() => {
   const body = document.getElementById('board-body');
@@ -563,9 +566,9 @@ function getAppWallet() {
     const tr = document.createElement('tr');
     if (r <= 3) tr.className = 'r' + r;
     const tiers = kind === 'pnl' ? PNL_TIERS : VOLUME_TIERS;
-    const metric = item ? (kind === 'pnl' ? (item.roi >= 0 ? '+' : '') + fmt2.format(item.roi * 100) + '%' : fmt2.format(item.volume) + ' U') : '—';
+    const metric = item ? (kind === 'pnl' ? (item.roi >= 0 ? '+' : '') + fmt2.format(item.roi * 100) + '%' : usd(item.volume)) : '—';
     const addr = item ? '<span class="full">' + item.address + '</span><span class="short">' + item.address.slice(0, 6) + '…' + item.address.slice(-4) + '</span>' : '<span class="pending">' + TXT.pending + '</span>';
-    tr.innerHTML = '<th scope="row" class="rank">' + String(r).padStart(2, '0') + '</th><td class="addr">' + addr + '</td><td class="num">' + metric + '</td><td class="num reward">' + fmtN.format(reward(tiers, r)) + ' U</td>';
+    tr.innerHTML = '<th scope="row" class="rank">' + String(r).padStart(2, '0') + '</th><td class="addr">' + addr + '</td><td class="num">' + metric + '</td><td class="num reward">' + (reward(tiers, r) ? usd(reward(tiers, r), fmtN) : '—') + '</td>';
     return tr;
   }
   let signups = null;   // PNL 自助报名名单（还没有收益率数据时 PNL 标签显示它）
@@ -576,7 +579,7 @@ function getAppWallet() {
     if (current === 'pnl' && !list.length && signups && signups.length) {
       signups.forEach((x, i) => {
         const tr = document.createElement('tr');
-        tr.innerHTML = '<th scope="row" class="rank">' + String(i + 1).padStart(2, '0') + '</th><td class="addr"><span class="full">' + x.address + '</span><span class="short">' + x.address.slice(0, 6) + '…' + x.address.slice(-4) + '</span></td><td class="num">' + fmt2.format(x.startValue) + ' U</td><td class="num pending">—</td>';
+        tr.innerHTML = '<th scope="row" class="rank">' + String(i + 1).padStart(2, '0') + '</th><td class="addr"><span class="full">' + x.address + '</span><span class="short">' + x.address.slice(0, 6) + '…' + x.address.slice(-4) + '</span></td><td class="num">' + usd(x.startValue) + '</td><td class="num pending">—</td>';
         frag.append(tr);
       });
       body.replaceChildren(frag);
@@ -585,17 +588,18 @@ function getAppWallet() {
       return;
     }
     const byRank = new Map(list.map(x => [x.rank, x]));
-    for (let r = 1; r <= maxRank(tiers); r++) frag.append(row(current, r, byRank.get(r)));
+    for (let r = 1; r <= (current === 'pnl' ? Math.max(maxRank(tiers), list.length) : maxRank(tiers)); r++) frag.append(row(current, r, byRank.get(r)));
     body.replaceChildren(frag);
     colMetric.textContent = current === 'pnl' ? TXT.colRoi : TXT.colVolume;
     empty.hidden = list.length > 0;
+    if (startsAt != null && Date.now() >= startsAt) { document.getElementById('empty-title').textContent = TXT.emptyLive; document.getElementById('empty-desc').textContent = current === 'pnl' ? TXT.emptyPnl : TXT.emptyVolume; }
   }
   // 活动三 / 活动四：当前达标人数 + 按当前人数每人约得
   function renderLive(key, n, prize) {
     const box = document.getElementById('live-' + key);
     if (!box || !Number.isInteger(n) || n < 0) return;
     box.querySelector('.live-n').textContent = fmtN.format(n);
-    box.querySelector('.live-each').textContent = n > 0 ? fmt2.format(prize / n) + ' U' : '—';
+    box.querySelector('.live-each').textContent = n > 0 ? usd(prize / n) : '—';
   }
   async function refreshSignups() {
     if (!PNL_API) return;
@@ -619,16 +623,29 @@ function getAppWallet() {
       if (!res.ok || j.status !== 1 || !j.data) throw 0;
       snapshot = j.data;
       document.getElementById('trader-count').textContent = fmtN.format(j.data.total_trader_count || 0);
-      document.getElementById('total-volume').textContent = fmt2.format(Number(j.data.total_tx_volume) || 0) + ' U';
+      document.getElementById('total-volume').textContent = usd(Number(j.data.total_tx_volume) || 0);
       const t = Date.parse(j.data.updated_at);
       document.getElementById('updated-at').textContent = Number.isFinite(t) ? new Intl.DateTimeFormat('zh-CN', { timeZone: 'Asia/Shanghai', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(t) + ' (UTC+8)' : '—';
-      status.textContent = endsAt && Date.now() > endsAt + 1800000 ? TXT.stFrozen : TXT.stLive;
+      status.textContent = !j.data.updated_at ? TXT.stSoon : endsAt && Date.now() > endsAt + 1800000 ? TXT.stFrozen : j.stale ? TXT.stStale : TXT.stLive;
       status.dataset.state = 'ready';
       renderLive('pool', j.data.pool_qualified_count, POOL_PRIZE);
       renderLive('community', j.data.community_qualified_count, COMMUNITY_PRIZE);
       render();
     } catch { status.textContent = snapshot ? TXT.stStale : TXT.stError; status.dataset.state = 'error'; }
   }
+  // 我的有效交易额：只在 Ave App 内、开赛后显示
+  async function refreshMe(addr) {
+    try {
+      const j = await (await fetch(LEADERBOARD_API_URL + '/me?address=' + addr, { cache: 'no-store', credentials: 'omit' })).json();
+      if (j.status !== 1) return;
+      const d = j.data, box = document.getElementById('my-volume');
+      box.textContent = TXT.meLabel + ' ' + d.address.slice(0, 6) + '…' + d.address.slice(-4) + ' · ' + TXT.colVolume + ' ' + usd(d.volume)
+        + (d.rank ? ' · ' + TXT.meRank.replace('{r}', d.rank) : '') + (d.pool_qualified ? ' · ' + TXT.mePool : '')
+        + (d.filtered_small_count ? ' · ' + TXT.meSmall.replace('{n}', d.filtered_small_count) : '');
+      box.hidden = false;
+    } catch {}
+  }
+  if (inAveApp() && startsAt != null && Date.now() >= startsAt) getAppWallet().then(a => { if (a) { refreshMe(a); setInterval(() => { if (!document.hidden) refreshMe(a); }, 60000); } });
   refresh();
   setInterval(() => { if (!document.hidden && !(endsAt && Date.now() > endsAt + 1800000)) refresh(); }, 30000);
 })();
