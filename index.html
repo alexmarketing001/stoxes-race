@@ -71,6 +71,8 @@ code{font-family:var(--mono)}
 .hero-pool b{font-size:64px;line-height:1;font-weight:800;letter-spacing:-1px}
 .hero-pool span{font-size:20px;color:var(--muted);font-weight:600}
 .hero-time{margin-top:18px;font-size:17px;color:var(--muted)}
+.hero-min{margin-top:16px;display:inline-block;padding:10px 16px;border:1px solid rgba(243,186,47,.4);border-radius:12px;background:rgba(243,186,47,.1);font-size:17px;line-height:1.5;color:var(--text)}
+.hero-min b{color:#f3ba2f;font-weight:750}
 .hero-time em{font-style:normal;color:var(--text);font-weight:650;margin-right:10px}
 .actions{margin-top:30px;display:flex;gap:12px;flex-wrap:wrap}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:50px;padding:0 24px;border-radius:12px;font-size:17px;font-weight:700;border:1px solid transparent;cursor:pointer}
@@ -265,6 +267,7 @@ footer .links{margin-left:auto;display:flex;gap:16px}
       <h1 id="event-title">Trading Competition</h1>
       <p class="hero-pool"><b>$10,000</b><span>Prize Pool</span></p>
       <p class="hero-time"><em>Campaign period</em><span id="event-range">Launch date coming soon (7 days)</span></p>
+      <p class="hero-min"><b>Each trade must be ≥ $20 to count.</b> Smaller trades do not count toward any reward</p>
       <div class="actions"><a class="btn btn-cta" href="#tokens">Trade Now</a><a class="btn btn-ghost" href="#rewards">View Details ↓</a></div>
     </div>
     <div class="hero-visual" aria-hidden="true">
@@ -306,7 +309,7 @@ footer .links{margin-left:auto;display:flex;gap:16px}
 
         <div class="act" id="act-pnl">
           <div class="act-head"><span class="act-tag">Reward 2</span><h3>PnL Challenge</h3><span class="amt">$1,000</span></div>
-          <p class="act-desc">Use a <strong>new wallet</strong>: deposit at least <strong>$200</strong>, then open this page in the Ave App and tap Sign Up. Your current wallet is detected automatically and its starting balance is snapshotted. The wallet may only trade Stoxes.fun tokens on Ave, and <strong>any deposit or withdrawal after sign-up disqualifies it</strong>. Ranked by ROI, the top 5 win.</p>
+          <p class="act-desc">Use a <strong>new wallet</strong>: deposit at least <strong>$200</strong>, then open this page in the Ave App and tap Sign Up. Your current wallet is detected automatically and its starting balance is snapshotted. The wallet may only trade Stoxes.fun tokens on Ave, and <strong>any deposit or withdrawal after sign-up disqualifies it</strong>. You need at least 1 eligible trade to be ranked. Ranked by ROI, the top 5 win.</p>
           <div class="table-scroll"><table class="prize-table"><caption class="sr-only">PnL Challenge</caption>
             <thead><tr><th scope="col">Rank</th><th scope="col">Reward</th></tr></thead>
             <tbody><tr><th scope="row">#1</th><td>$350</td></tr><tr><th scope="row">#2</th><td>$250</td></tr><tr><th scope="row">#3</th><td>$180</td></tr><tr><th scope="row">#4</th><td>$120</td></tr><tr><th scope="row">#5</th><td>$100</td></tr></tbody>
@@ -363,7 +366,7 @@ footer .links{margin-left:auto;display:flex;gap:16px}
       <div class="panel-body rules">
         <section><h3>Eligible trades</h3><ol><li>Only trades of tokens launched on Stoxes.fun count, measured as volume (buys + sells)</li><li>Tokens launched during the campaign count; tokens that graduated to PancakeSwap still count</li><li>Each trade must be <b>≥ $20</b> to count</li><li>These rules apply to all four rewards</li></ol></section>
         <section><h3>Fair play</h3><ul><li>Linked accounts are identified by IP, device fingerprint and source of funds. Each user keeps only their highest-reward account; the others are disqualified</li><li>Self-trading, rapid back-and-forth wash trading and trading between linked accounts lead to full disqualification after review. Disqualified ranks are not backfilled</li></ul></section>
-        <section><h3>PnL Challenge</h3><ul><li>Use a new wallet that has never sent a transaction. Deposit at least $200, then open this page in the Ave App and sign up. Your wallet balance (BNB, USDT and USDC at current prices) is snapshotted as your starting balance</li><li>The signed-up wallet may only trade Stoxes.fun tokens on Ave</li><li><b>Any deposit or withdrawal after sign-up disqualifies the wallet</b></li><li>Signed-up wallets show live on the PnL leaderboard, ranked by ROI; the top 5 win</li></ul></section>
+        <section><h3>PnL Challenge</h3><ul><li>Use a new wallet that has never sent a transaction. Deposit at least $200, then open this page in the Ave App and sign up. Your wallet balance (BNB, USDT and USDC at current prices) is snapshotted as your starting balance</li><li>The signed-up wallet may only trade Stoxes.fun tokens on Ave</li><li><b>Any deposit or withdrawal after sign-up disqualifies the wallet</b></li><li>You need at least 1 eligible trade ($20 or more) after sign-up to be ranked</li><li>Signed-up wallets show live on the PnL leaderboard, ranked by ROI; the top 5 win</li></ul></section>
         <section><h3>Payouts</h3><ul><li>Final rankings are reviewed by both teams and then published</li><li>Rewards are paid in USDT to winning wallets within 48 hours of publication</li></ul></section>
       </div>
     </section>
@@ -386,7 +389,7 @@ const START_AT = '2026-12-23T14:00:00+08:00';           // 例 '2026-12-29T14:00
 const DURATION_DAYS = 7;                    // 7 天，第 8 天 00:00 收官（14:00 开赛时实际 7 天 10 小时，以 END_AT 为准）
 const END_AT = '2026-12-30T00:00:00+08:00';
 const LEADERBOARD_API_URL = 'https://studio.ave.ai/stoxes-board'; // studio 中转；空 = 开赛后公布
-const TXT = {"cdStart": "Starts in", "cdEnd": "Ends in", "d": "d", "h": "h", "m": "m", "stSoon": "Opens at launch", "stLive": "Live · about every minute", "stFrozen": "Ended · leaderboard final", "stStale": "Refresh failed · showing last result", "stError": "Unavailable right now", "pending": "Pending", "colVolume": "Eligible volume", "colRoi": "ROI", "tradeTip": "If the trade page did not open: the CA is copied, paste it into the Ave search bar", "joinApp": "If the community did not open: search for Stoxes.fun under Social in the Ave App", "joinWeb": "Ave App not detected: please install the Ave App first", "copied": "Contract address copied", "pnlOutside": "Open this page in the Ave App to sign up (your wallet is detected automatically)", "pnlNoWallet": "No wallet detected. Make sure you are logged in to the Ave App, switch to the wallet you want to enter, then reload", "pnlWallet": "Current wallet", "pnlBtn": "Sign Up for PnL Challenge", "pnlBusy": "Checking on-chain…", "pnlDone": "Signed up · Starting balance", "pnlVoided": "Disqualified: ", "pnlErr": {"not_new": "This wallet already has transactions. Please use a brand-new wallet", "low_balance": "Balance below $200 (about ${v} now). Deposit more, then sign up", "upcoming": "Sign-up opens when the campaign starts", "closed": "Sign-up has closed", "full": "Sign-up is full", "not_app": "Please open this page in the Ave App", "chain_unavailable": "Could not read on-chain data. Please try again shortly", "rate": "Too many attempts. Please wait a moment", "other": "Sign-up failed. Please try again"}, "emptyLive": "Now live", "emptyVolume": "No eligible trades yet. Trades of $20 or more count.", "emptyPnl": "No wallets signed up yet. Be the first.", "meLabel": "My wallet", "meRank": "Rank #{r}", "mePool": "Qualified for the Milestone Pool", "meSmall": "{n} trade(s) under $20 not counted", "pnlCount": "Signed up", "pnlStart": "Starting balance"};
+const TXT = {"cdStart": "Starts in", "cdEnd": "Ends in", "d": "d", "h": "h", "m": "m", "stSoon": "Opens at launch", "stLive": "Live · about every minute", "stFrozen": "Ended · leaderboard final", "stStale": "Refresh failed · showing last result", "stError": "Unavailable right now", "pending": "Pending", "colVolume": "Eligible volume", "colRoi": "ROI", "tradeTip": "If the trade page did not open: the CA is copied, paste it into the Ave search bar", "joinApp": "If the community did not open: search for Stoxes.fun under Social in the Ave App", "joinWeb": "Ave App not detected: please install the Ave App first", "copied": "Contract address copied", "pnlOutside": "Open this page in the Ave App to sign up (your wallet is detected automatically)", "pnlNoWallet": "No wallet detected. Make sure you are logged in to the Ave App, switch to the wallet you want to enter, then reload", "pnlWallet": "Current wallet", "pnlBtn": "Sign Up for PnL Challenge", "pnlBusy": "Checking on-chain…", "pnlDone": "Signed up · Starting balance", "pnlVoided": "Disqualified: ", "pnlErr": {"not_new": "This wallet already has transactions. Please use a brand-new wallet", "low_balance": "Balance below $200 (about ${v} now). Deposit more, then sign up", "upcoming": "Sign-up opens when the campaign starts", "closed": "Sign-up has closed", "full": "Sign-up is full", "not_app": "Please open this page in the Ave App", "chain_unavailable": "Could not read on-chain data. Please try again shortly", "rate": "Too many attempts. Please wait a moment", "other": "Sign-up failed. Please try again"}, "pnlNoTrade": "No eligible trade yet", "emptyLive": "Now live", "emptyVolume": "No eligible trades yet. Trades of $20 or more count.", "emptyPnl": "No wallets signed up yet. Be the first.", "meLabel": "My wallet", "meRank": "Rank #{r}", "mePool": "Qualified for the Milestone Pool", "meSmall": "{n} trade(s) under $20 not counted", "pnlCount": "Signed up", "pnlStart": "Starting balance"};
 const VOLUME_TIERS = [[1, 1000], [2, 600], [3, 400], [5, 250], [10, 120], [20, 80], [30, 50], [50, 30]];       // [[该档最后一名, 单人奖励]]
 const PNL_TIERS = [[1, 350], [2, 250], [3, 180], [4, 120], [5, 100]];
 const COMMUNITY_GROUP_ID = '';
@@ -579,7 +582,7 @@ function getAppWallet() {
     if (current === 'pnl' && !list.length && signups && signups.length) {
       signups.forEach((x, i) => {
         const tr = document.createElement('tr');
-        tr.innerHTML = '<th scope="row" class="rank">' + String(i + 1).padStart(2, '0') + '</th><td class="addr"><span class="full">' + x.address + '</span><span class="short">' + x.address.slice(0, 6) + '…' + x.address.slice(-4) + '</span></td><td class="num">' + usd(x.startValue) + '</td><td class="num pending">—</td>';
+        tr.innerHTML = '<th scope="row" class="rank">' + '—' + '</th><td class="addr"><span class="full">' + x.address + '</span><span class="short">' + x.address.slice(0, 6) + '…' + x.address.slice(-4) + '</span></td><td class="num">' + usd(x.startValue) + '</td><td class="num pending">—</td>';
         frag.append(tr);
       });
       body.replaceChildren(frag);
@@ -588,7 +591,12 @@ function getAppWallet() {
       return;
     }
     const byRank = new Map(list.map(x => [x.rank, x]));
-    for (let r = 1; r <= (current === 'pnl' ? Math.max(maxRank(tiers), list.length) : maxRank(tiers)); r++) frag.append(row(current, r, byRank.get(r)));
+    for (let r = 1; r <= (current === 'pnl' ? Math.max(maxRank(tiers), list.filter(x => x.rank).length) : maxRank(tiers)); r++) frag.append(row(current, r, byRank.get(r)));
+    if (current === 'pnl') list.filter(x => !x.rank).forEach(x => {   // 没有有效交易：不排名，列在最后
+      const tr = row('pnl', 0, { address: x.address, roi: 0 });
+      tr.className = ''; tr.cells[0].textContent = '—'; tr.cells[2].textContent = TXT.pnlNoTrade; tr.cells[3].textContent = '—';
+      frag.append(tr);
+    });
     body.replaceChildren(frag);
     colMetric.textContent = current === 'pnl' ? TXT.colRoi : TXT.colVolume;
     empty.hidden = list.length > 0;

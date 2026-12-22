@@ -71,6 +71,8 @@ code{font-family:var(--mono)}
 .hero-pool b{font-size:64px;line-height:1;font-weight:800;letter-spacing:-1px}
 .hero-pool span{font-size:20px;color:var(--muted);font-weight:600}
 .hero-time{margin-top:18px;font-size:17px;color:var(--muted)}
+.hero-min{margin-top:16px;display:inline-block;padding:10px 16px;border:1px solid rgba(243,186,47,.4);border-radius:12px;background:rgba(243,186,47,.1);font-size:17px;line-height:1.5;color:var(--text)}
+.hero-min b{color:#f3ba2f;font-weight:750}
 .hero-time em{font-style:normal;color:var(--text);font-weight:650;margin-right:10px}
 .actions{margin-top:30px;display:flex;gap:12px;flex-wrap:wrap}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:50px;padding:0 24px;border-radius:12px;font-size:17px;font-weight:700;border:1px solid transparent;cursor:pointer}
@@ -265,6 +267,7 @@ footer .links{margin-left:auto;display:flex;gap:16px}
       <h1 id="event-title">交易大赛</h1>
       <p class="hero-pool"><b>10,000</b><span>USDT 总奖池</span></p>
       <p class="hero-time"><em>活动时间</em><span id="event-range">开赛时间即将公布（共 7 天）</span></p>
+      <p class="hero-min"><b>单笔交易额 ≥ 20 U 才计入</b>，不足 20 U 的单笔不计入任何奖励</p>
       <div class="actions"><a class="btn btn-cta" href="#tokens">去交易</a><a class="btn btn-ghost" href="#rewards">查看活动详情 ↓</a></div>
     </div>
     <div class="hero-visual" aria-hidden="true">
@@ -306,7 +309,7 @@ footer .links{margin-left:auto;display:flex;gap:16px}
 
         <div class="act" id="act-pnl">
           <div class="act-head"><span class="act-tag">活动二</span><h3>PNL 收益率赛</h3><span class="amt">1,000 U</span></div>
-          <p class="act-desc">使用<strong>新钱包</strong>参赛：先转入至少 <strong>200 U</strong>，再在 Ave App 里打开本页一键报名，系统自动识别当前钱包并快照起始资金。报名钱包只允许在 Ave 交易 Stoxes.fun 发射的代币，<strong>报名后再转入或转出资金将取消资格</strong>。按收益率排名，前 5 名获奖。</p>
+          <p class="act-desc">使用<strong>新钱包</strong>参赛：先转入至少 <strong>200 U</strong>，再在 Ave App 里打开本页一键报名，系统自动识别当前钱包并快照起始资金。报名钱包只允许在 Ave 交易 Stoxes.fun 发射的代币，<strong>报名后再转入或转出资金将取消资格</strong>。报名后至少完成 1 笔有效交易才参与排名，按收益率排名，前 5 名获奖。</p>
           <div class="table-scroll"><table class="prize-table"><caption class="sr-only">PNL 收益率赛</caption>
             <thead><tr><th scope="col">排名</th><th scope="col">单人奖励</th></tr></thead>
             <tbody><tr><th scope="row">第 1 名</th><td>350<span class="unit">U</span></td></tr><tr><th scope="row">第 2 名</th><td>250<span class="unit">U</span></td></tr><tr><th scope="row">第 3 名</th><td>180<span class="unit">U</span></td></tr><tr><th scope="row">第 4 名</th><td>120<span class="unit">U</span></td></tr><tr><th scope="row">第 5 名</th><td>100<span class="unit">U</span></td></tr></tbody>
@@ -363,7 +366,7 @@ footer .links{margin-left:auto;display:flex;gap:16px}
       <div class="panel-body rules">
         <section><h3>有效交易</h3><ol><li>仅统计 Stoxes.fun 平台发射的代币交易，按交易额（买入 + 卖出）计算</li><li>比赛期间新发射的代币同样计入；已毕业到 PancakeSwap 的代币仍计入</li><li>单笔交易额 <b>≥ 20 U</b> 才计入</li><li>以上定义适用于全部四项奖励</li></ol></section>
         <section><h3>公平参赛</h3><ul><li>通过 IP、设备指纹、资金来源识别关联账号，同一用户只保留奖励最高的一个账号，其余账号取消获奖资格</li><li>自成交、短时间来回刷量、关联账号对敲等行为，赛后核实后取消全部获奖资格，名次不递补</li></ul></section>
-        <section><h3>PNL 收益率赛</h3><ul><li>须使用从未发出过交易的新钱包，转入至少 200 U 后在 Ave App 内打开本页一键报名，报名时快照钱包资金（BNB、USDT、USDC 按当时价格合计）作为起始资金</li><li>报名钱包只允许在 Ave 交易 Stoxes.fun 发射的代币</li><li><b>报名后再转入或转出资金，取消 PNL 赛资格</b></li><li>报名成功后实时显示在 PNL 榜单，按收益率排名，前 5 名获奖</li></ul></section>
+        <section><h3>PNL 收益率赛</h3><ul><li>须使用从未发出过交易的新钱包，转入至少 200 U 后在 Ave App 内打开本页一键报名，报名时快照钱包资金（BNB、USDT、USDC 按当时价格合计）作为起始资金</li><li>报名钱包只允许在 Ave 交易 Stoxes.fun 发射的代币</li><li><b>报名后再转入或转出资金，取消 PNL 赛资格</b></li><li>报名后至少完成 1 笔有效交易（单笔 ≥ 20 U）才参与排名</li><li>报名成功后实时显示在 PNL 榜单，按收益率排名，前 5 名获奖</li></ul></section>
         <section><h3>奖励发放</h3><ul><li>最终榜单由双方共同复核后公示</li><li>公示后 48 小时内以 USDT 发放至获奖地址</li></ul></section>
       </div>
     </section>
@@ -386,7 +389,7 @@ const START_AT = '2026-12-23T14:00:00+08:00';           // 例 '2026-12-29T14:00
 const DURATION_DAYS = 7;                    // 7 天，第 8 天 00:00 收官（14:00 开赛时实际 7 天 10 小时，以 END_AT 为准）
 const END_AT = '2026-12-30T00:00:00+08:00';
 const LEADERBOARD_API_URL = 'https://studio.ave.ai/stoxes-board'; // studio 中转；空 = 开赛后公布
-const TXT = {"cdStart": "距开赛", "cdEnd": "距收官", "d": "天", "h": "时", "m": "分", "stSoon": "开赛后公布", "stLive": "实时更新 · 约每分钟", "stFrozen": "活动已结束 · 榜单已定格", "stStale": "刷新失败 · 显示上次结果", "stError": "暂时无法获取", "pending": "待更新", "colVolume": "有效交易额", "colRoi": "收益率", "tradeTip": "如未自动打开交易页：合约已复制，在 Ave 搜索栏粘贴即可交易", "joinApp": "如未自动打开社群：请在 Ave App「社交」里搜索 Stoxes.fun 社群", "joinWeb": "未检测到 Ave App：请先安装 Ave App 再入群", "copied": "合约地址已复制", "pnlOutside": "请在 Ave App 内打开本页报名（自动识别当前钱包）", "pnlNoWallet": "没有识别到当前钱包，请确认已登录 Ave App 并切换到要报名的钱包后刷新本页", "pnlWallet": "当前钱包", "pnlBtn": "一键报名 PNL 赛", "pnlBusy": "正在链上核验…", "pnlDone": "已报名 · 起始资金", "pnlVoided": "已取消资格：", "pnlErr": {"not_new": "这个钱包已有交易记录，请换一个从未发出过交易的新钱包", "low_balance": "钱包资金不足 200 U，当前约 {v} U，请先转入再报名", "upcoming": "开赛后开放报名", "closed": "报名已截止", "full": "报名人数已满", "not_app": "请在 Ave App 内打开本页报名", "chain_unavailable": "链上数据暂时读取失败，请稍后再试", "rate": "操作太频繁，请稍后再试", "other": "报名失败，请稍后再试"}, "emptyLive": "比赛进行中", "emptyVolume": "还没有有效交易上榜，单笔满 20 U 即计入。", "emptyPnl": "还没有钱包报名，成为第一个。", "meLabel": "我的钱包", "meRank": "第 {r} 名", "mePool": "已达平分池门槛", "meSmall": "{n} 笔不足 20 U 未计入", "pnlCount": "已报名", "pnlStart": "起始资金"};
+const TXT = {"cdStart": "距开赛", "cdEnd": "距收官", "d": "天", "h": "时", "m": "分", "stSoon": "开赛后公布", "stLive": "实时更新 · 约每分钟", "stFrozen": "活动已结束 · 榜单已定格", "stStale": "刷新失败 · 显示上次结果", "stError": "暂时无法获取", "pending": "待更新", "colVolume": "有效交易额", "colRoi": "收益率", "tradeTip": "如未自动打开交易页：合约已复制，在 Ave 搜索栏粘贴即可交易", "joinApp": "如未自动打开社群：请在 Ave App「社交」里搜索 Stoxes.fun 社群", "joinWeb": "未检测到 Ave App：请先安装 Ave App 再入群", "copied": "合约地址已复制", "pnlOutside": "请在 Ave App 内打开本页报名（自动识别当前钱包）", "pnlNoWallet": "没有识别到当前钱包，请确认已登录 Ave App 并切换到要报名的钱包后刷新本页", "pnlWallet": "当前钱包", "pnlBtn": "一键报名 PNL 赛", "pnlBusy": "正在链上核验…", "pnlDone": "已报名 · 起始资金", "pnlVoided": "已取消资格：", "pnlErr": {"not_new": "这个钱包已有交易记录，请换一个从未发出过交易的新钱包", "low_balance": "钱包资金不足 200 U，当前约 {v} U，请先转入再报名", "upcoming": "开赛后开放报名", "closed": "报名已截止", "full": "报名人数已满", "not_app": "请在 Ave App 内打开本页报名", "chain_unavailable": "链上数据暂时读取失败，请稍后再试", "rate": "操作太频繁，请稍后再试", "other": "报名失败，请稍后再试"}, "pnlNoTrade": "暂无有效交易", "emptyLive": "比赛进行中", "emptyVolume": "还没有有效交易上榜，单笔满 20 U 即计入。", "emptyPnl": "还没有钱包报名，成为第一个。", "meLabel": "我的钱包", "meRank": "第 {r} 名", "mePool": "已达平分池门槛", "meSmall": "{n} 笔不足 20 U 未计入", "pnlCount": "已报名", "pnlStart": "起始资金"};
 const VOLUME_TIERS = [[1, 1000], [2, 600], [3, 400], [5, 250], [10, 120], [20, 80], [30, 50], [50, 30]];       // [[该档最后一名, 单人奖励]]
 const PNL_TIERS = [[1, 350], [2, 250], [3, 180], [4, 120], [5, 100]];
 const COMMUNITY_GROUP_ID = '';
@@ -579,7 +582,7 @@ function getAppWallet() {
     if (current === 'pnl' && !list.length && signups && signups.length) {
       signups.forEach((x, i) => {
         const tr = document.createElement('tr');
-        tr.innerHTML = '<th scope="row" class="rank">' + String(i + 1).padStart(2, '0') + '</th><td class="addr"><span class="full">' + x.address + '</span><span class="short">' + x.address.slice(0, 6) + '…' + x.address.slice(-4) + '</span></td><td class="num">' + usd(x.startValue) + '</td><td class="num pending">—</td>';
+        tr.innerHTML = '<th scope="row" class="rank">' + '—' + '</th><td class="addr"><span class="full">' + x.address + '</span><span class="short">' + x.address.slice(0, 6) + '…' + x.address.slice(-4) + '</span></td><td class="num">' + usd(x.startValue) + '</td><td class="num pending">—</td>';
         frag.append(tr);
       });
       body.replaceChildren(frag);
@@ -588,7 +591,12 @@ function getAppWallet() {
       return;
     }
     const byRank = new Map(list.map(x => [x.rank, x]));
-    for (let r = 1; r <= (current === 'pnl' ? Math.max(maxRank(tiers), list.length) : maxRank(tiers)); r++) frag.append(row(current, r, byRank.get(r)));
+    for (let r = 1; r <= (current === 'pnl' ? Math.max(maxRank(tiers), list.filter(x => x.rank).length) : maxRank(tiers)); r++) frag.append(row(current, r, byRank.get(r)));
+    if (current === 'pnl') list.filter(x => !x.rank).forEach(x => {   // 没有有效交易：不排名，列在最后
+      const tr = row('pnl', 0, { address: x.address, roi: 0 });
+      tr.className = ''; tr.cells[0].textContent = '—'; tr.cells[2].textContent = TXT.pnlNoTrade; tr.cells[3].textContent = '—';
+      frag.append(tr);
+    });
     body.replaceChildren(frag);
     colMetric.textContent = current === 'pnl' ? TXT.colRoi : TXT.colVolume;
     empty.hidden = list.length > 0;
