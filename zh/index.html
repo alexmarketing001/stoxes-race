@@ -143,11 +143,13 @@ table{border-collapse:collapse;width:100%}
 .join{margin-top:16px;display:flex;gap:18px;align-items:center;background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
 .join p{color:var(--muted);font-size:15px}
 .signup{margin-top:16px;display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+#pnl-signup{scroll-margin-top:76px}
 .signup-steps{margin:0;padding-left:20px;font-size:15px;color:var(--text)}.signup-steps li{margin:3px 0}
 .join-tip{color:var(--muted);font-size:15px}
 .my-volume{padding:12px 28px 14px}
 .signup-box{min-width:260px;display:flex;flex-direction:column;gap:8px;align-items:flex-start}
-.signup-box .wallet{font-family:var(--mono);font-size:14px;color:var(--muted)}
+.signup-box .wallet{display:inline-flex;align-items:center;flex-wrap:wrap;gap:4px 8px;min-height:40px;padding:6px 12px;border:1px solid var(--line2);border-radius:10px;background:transparent;font-family:var(--mono);font-size:14px;color:var(--text);cursor:pointer;text-align:left}
+.signup-box .wallet i{font-style:normal;color:var(--em);font-weight:700}
 .signup-box .ok{color:var(--em);font-weight:700}.signup-box .err{color:var(--red);font-size:15px}
 .live{margin-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:12px;background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
 .live b{display:block;font-size:28px;line-height:1.15;color:var(--em)}
@@ -220,7 +222,8 @@ footer .links{margin-left:auto;display:flex;gap:16px}
   .hero h1{font-size:40px;letter-spacing:-.8px}
   .hero-pool b{font-size:48px}
   .hero-pool span{font-size:17px}
-  .actions .btn{flex:1;white-space:nowrap;padding:0 12px}
+  .actions .btn{flex:1 1 auto;white-space:nowrap;padding:0 12px}
+  .actions .hero-detail{display:none}
   .hero{padding-bottom:44px}
   .panel-head{padding:20px 18px 14px;flex-direction:column;align-items:flex-start}
   .panel-head h2{font-size:21px}
@@ -278,7 +281,7 @@ footer .links{margin-left:auto;display:flex;gap:16px}
       <p class="hero-pool"><b>10,000</b><span>USDT 总奖池</span></p>
       <p class="hero-time"><em>活动时间</em><span id="event-range">开赛时间即将公布（共 7 天）</span></p>
       <p class="hero-min"><b>单笔交易额 ≥ 20 U 才计入</b>，不足 20 U 的单笔不计入任何奖励</p>
-      <div class="actions"><a class="btn btn-cta" href="#tokens">去交易</a><a class="btn btn-ghost" href="#rewards">查看活动详情 ↓</a></div>
+      <div class="actions"><a class="btn btn-cta" id="hero-signup" href="#pnl-signup">报名 PNL 赛</a><a class="btn btn-ghost" href="#tokens">去交易</a><a class="btn btn-ghost hero-detail" href="#rewards">查看活动详情 ↓</a></div>
     </div>
     <div class="hero-visual" aria-hidden="true">
       <span class="ave-chip"><img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjciIGhlaWdodD0iMjQiIHZpZXdCb3g9IjAgMCAyNyAyNCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTIyLjM2OTcgMTkuNjc3M0wyMS4yMzk3IDE3Ljc3MzdINS4wMDAzOUwxMy4xMzI3IDMuNzAzMzlMMTEuMDA5MiAwSDguMjY4OThDNy42ODA1NiAwLjAwMTMyMDYgNy4xMDMwMyAwLjE1ODgwOCA2LjU5NTM5IDAuNDU2Mzc0QzYuMDg3NzUgMC43NTM5NCA1LjY2ODIgMS4xODA5MiA1LjM3OTU4IDEuNjkzN0wwLjQ2NTMxOSAxMC4zNjQ0QzAuMTc5NTgyIDEwLjg2NDkgMC4wMjkyOTY5IDExLjQzMTMgMC4wMjkyOTY5IDEyLjAwNzZDMC4wMjkyOTY5IDEyLjU4MzkgMC4xNzk1ODIgMTMuMTUwMiAwLjQ2NTMxOSAxMy42NTA3TDMuOTA1ODEgMTkuNzE3N0w1LjM3OTU4IDIyLjMxNjRDNS42MzIxOSAyMi43NjIxIDUuOTg0NTYgMjMuMTQzNCA2LjQwOTA5IDIzLjQzMDJDNi44MzM2MiAyMy43MTcgNy4zMTg3OSAyMy45MDE2IDcuODI2NiAyMy45Njk3QzcuOTcyMzMgMjMuOTkgOC4xMTkzMSAyNC4wMDAxIDguMjY2NDYgMjRIMTcuOTg2M0MxOC41NzQ1IDI0LjAwMDMgMTkuMTUyMyAyMy44NDQ3IDE5LjY2MDggMjMuNTQ4OUMyMC4xNjkyIDIzLjI1MzIgMjAuNTkwMiAyMi44Mjc5IDIwLjg4MDcgMjIuMzE2NEwyMi4zNDQ0IDE5LjcxNzdMMjIuMzY5NyAxOS42NzczWiIgZmlsbD0idXJsKCNwYWludDBfbGluZWFyXzM2NzU5Xzc2Nzg1KSIvPgo8cGF0aCBkPSJNMjEuMjM5NyAxNy43NzQ0SDUuMDMwNzZMNS4wOTkwMiAxNy43MzRMMTAuNTM5MSAxNC40NjI5QzExLjM3ODQgMTMuOTE2OSAxMi4wMTAzIDEzLjU5ODMgMTIuNjA0NCAxMy40OTQ3QzEyLjYxNzggMTMuNDkzNSAxMi42MzE0IDEzLjQ5MzUgMTIuNjQ0OCAxMy40OTQ3TDEyLjc2MTEgMTMuNDc5NUwxMi45NjM0IDEzLjQ2NDRIMTMuMDg0N0MxMy4xODE5IDEzLjQ2NyAxMy4yNzg5IDEzLjQ3NDYgMTMuMzc1NCAxMy40ODcxQzEzLjk5NDcgMTMuNTcwNSAxNC42NTk2IDEzLjg3ODkgMTUuNTY0NiAxNC40MDIyTDIxLjIwOTQgMTcuNzU0MkwyMS4yMzk3IDE3Ljc3NDRaIiBmaWxsPSJ1cmwoI3BhaW50MV9saW5lYXJfMzY3NTlfNzY3ODUpIi8+CjxwYXRoIGQ9Ik0yMi4zNjk2IDE5LjY3OUwyMi4zNDE4IDE5LjcyN0wyMC44NzU2IDIyLjMxNTZDMjAuNTg2MyAyMi44MjcgMjAuMTY2MyAyMy4yNTI0IDE5LjY1ODcgMjMuNTQ4MkMxOS4xNTEgMjMuODQ0IDE4LjU3MzggMjMuOTk5NiAxNy45ODYyIDIzLjk5OTJIOC4yNjY0MUM4LjExOTI3IDIzLjk5OTMgNy45NzIyOSAyMy45ODkyIDcuODI2NTUgMjMuOTY4OEM3LjMxNzkxIDIzLjkwMTQgNi44MzE4MSAyMy43MTcgNi40MDYzOCAyMy40MzAxQzUuOTgwOTQgMjMuMTQzMyA1LjYyNzc0IDIyLjc2MTggNS4zNzQ0OCAyMi4zMTU2TDMuOTA1NzYgMTkuNzE5NEw1LjAyODE2IDE3Ljc3OEw1LjA4NjMgMTcuNzQyNkwxMC41MzY1IDE0LjQ1NjNDMTEuMzc4MyAxMy45MTAzIDEyLjAwNzcgMTMuNTg5MiAxMi42MDQzIDEzLjQ4ODFDMTIuNjE3OCAxMy40ODY5IDEyLjYzMTMgMTMuNDg2OSAxMi42NDQ4IDEzLjQ4ODFMMTIuNzYxIDEzLjQ3MjlMMTIuOTYzMyAxMy40NTc4SDEzLjA4NDZDMTMuMTgxOCAxMy40NjA0IDEzLjI3ODkgMTMuNDY4IDEzLjM3NTMgMTMuNDgwNUMxMy45OTQ3IDEzLjU2MzkgMTQuNjU3IDEzLjg3NDkgMTUuNTYyIDE0LjM5NTZMMjEuMjA5MyAxNy43NTUyTDIxLjI0MjIgMTcuNzc1NEwyMi4zNjk2IDE5LjY3OVoiIGZpbGw9InVybCgjcGFpbnQyX2xpbmVhcl8zNjc1OV83Njc4NSkiLz4KPGcgb3BhY2l0eT0iMC41Ij4KPHBhdGggZD0iTTE1LjU0MzYgMTQuMzkyNUMxMy4zOTk5IDEzLjE0MzcgMTIuNTk4NiAxMy4xMDU4IDEwLjUxODEgMTQuNDYwOEw1LjAwOTc3IDE3Ljc3MjNMMTAuNTE4MSAxNS4xNjZDMTIuNTk4NiAxMy44MDg2IDEzLjM5MjMgMTMuODU2NiAxNS41NDM2IDE1LjA5NTNMMjEuMjIxMyAxNy43NzQ5TDE1LjU0MzYgMTQuMzkyNVoiIGZpbGw9InVybCgjcGFpbnQzX2xpbmVhcl8zNjc1OV83Njc4NSkiLz4KPC9nPgo8cGF0aCBkPSJNMjUuNzkwNSAxMy42NTA3TDIyLjM0NDkgMTkuNzE3N0wyMi4zNzI3IDE5LjY2OTdMMjEuMjQwMiAxNy43NzM4TDEzLjE1MDkgMy42ODU3VjMuNzAzMzlMMTEuMDA5OCAwSDE3Ljk4OTNDMTguNTc4IDAuMDAxNjU0ODYgMTkuMTU1OCAwLjE1OTI1OCAxOS42NjM4IDAuNDU2NzY4QzIwLjE3MTcgMC43NTQyNzcgMjAuNTkxOCAxLjE4MTA3IDIwLjg4MTMgMS42OTM3TDI1Ljc5MDUgMTAuMzY0NEMyNi4wNzUgMTAuODY1MyAyNi4yMjQ2IDExLjQzMTUgMjYuMjI0NiAxMi4wMDc2QzI2LjIyNDYgMTIuNTgzNiAyNi4wNzUgMTMuMTQ5OCAyNS43OTA1IDEzLjY1MDdaIiBmaWxsPSJ1cmwoI3BhaW50NF9saW5lYXJfMzY3NTlfNzY3ODUpIi8+CjxwYXRoIGQ9Ik0wLjQzNjAyMiAxMy42NTA3TDMuODg0MDkgMTkuNzE3N0wzLjg1NjI5IDE5LjY2OTdMNC45ODYyNiAxNy43NjYyTDEzLjA3NTYgMy42NzgxMVYzLjY5NTgxTDE1LjIyMTggMEg4LjIzOTY5QzcuNjUxMjYgMC4wMDEzMjA2IDcuMDczNzMgMC4xNTg4MDggNi41NjYxIDAuNDU2Mzc0QzYuMDU4NDYgMC43NTM5NCA1LjYzODkgMS4xODA5MiA1LjM1MDI4IDEuNjkzN0wwLjQzNjAyMiAxMC4zNjQ0QzAuMTUwMjg1IDEwLjg2NDkgMCAxMS40MzEzIDAgMTIuMDA3NkMwIDEyLjU4MzkgMC4xNTAyODUgMTMuMTUwMiAwLjQzNjAyMiAxMy42NTA3WiIgZmlsbD0idXJsKCNwYWludDVfbGluZWFyXzM2NzU5Xzc2Nzg1KSIvPgo8cGF0aCBvcGFjaXR5PSIwLjUxIiBkPSJNMTUuMjIyIDBMMTMuMTEzOCAzLjY2OEwxMy41MDU2IDQuMjkyNEwxNS4yMjIgMFoiIGZpbGw9InVybCgjcGFpbnQ2X2xpbmVhcl8zNjc1OV83Njc4NSkiLz4KPGRlZnM+CjxsaW5lYXJHcmFkaWVudCBpZD0icGFpbnQwX2xpbmVhcl8zNjc1OV83Njc4NSIgeDE9IjIuNTg0OTgiIHkxPSI2IiB4Mj0iMjEuNDUzNCIgeTI9IjE3LjI4NTkiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj4KPHN0b3Agc3RvcC1jb2xvcj0iIzEyQjg4NiIvPgo8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM0MjRBREYiLz4KPC9saW5lYXJHcmFkaWVudD4KPGxpbmVhckdyYWRpZW50IGlkPSJwYWludDFfbGluZWFyXzM2NzU5Xzc2Nzg1IiB4MT0iNi44ODUwMyIgeTE9IjE0LjU0MTkiIHgyPSI5LjYwMjY5IiB5Mj0iMjEuMTA5MiIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPgo8c3RvcCBzdG9wLWNvbG9yPSIjMTJCODg2Ii8+CjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzQyNEFERiIvPgo8L2xpbmVhckdyYWRpZW50Pgo8bGluZWFyR3JhZGllbnQgaWQ9InBhaW50Ml9saW5lYXJfMzY3NTlfNzY3ODUiIHgxPSI2LjAxNzk4IiB5MT0iMTYuMDkzMSIgeDI9IjE1LjM1ODkiIHkyPSIyNi42MDYzIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CjxzdG9wIHN0b3AtY29sb3I9IiMxMkI4ODYiLz4KPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjNDI0QURGIi8+CjwvbGluZWFyR3JhZGllbnQ+CjxsaW5lYXJHcmFkaWVudCBpZD0icGFpbnQzX2xpbmVhcl8zNjc1OV83Njc4NSIgeDE9IjYuODY0MzIiIHkxPSIxNC41MzE0IiB4Mj0iOS41OTczOCIgeTI9IjIxLjExNDciIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj4KPHN0b3Agc3RvcC1jb2xvcj0iIzEyQjg4NiIvPgo8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM0MjRBREYiLz4KPC9saW5lYXJHcmFkaWVudD4KPGxpbmVhckdyYWRpZW50IGlkPSJwYWludDRfbGluZWFyXzM2NzU5Xzc2Nzg1IiB4MT0iMTIuNzUwMyIgeTE9IjQuOTI5NDMiIHgyPSIyNi43NTUiIHkyPSIxMS44NzM0IiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CjxzdG9wIHN0b3AtY29sb3I9IiMxMkI4ODYiLz4KPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjNDI0QURGIi8+CjwvbGluZWFyR3JhZGllbnQ+CjxsaW5lYXJHcmFkaWVudCBpZD0icGFpbnQ1X2xpbmVhcl8zNjc1OV83Njc4NSIgeDE9IjEuNzQxMzMiIHkxPSI0LjkyOTQzIiB4Mj0iMTUuNzQ5OSIgeTI9IjExLjg3ODUiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj4KPHN0b3Agc3RvcC1jb2xvcj0iIzEyQjg4NiIvPgo8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM0MjRBREYiLz4KPC9saW5lYXJHcmFkaWVudD4KPGxpbmVhckdyYWRpZW50IGlkPSJwYWludDZfbGluZWFyXzM2NzU5Xzc2Nzg1IiB4MT0iMTMuMzU1IiB5MT0iMS4wNzMxIiB4Mj0iMTUuNTUzNiIgeTI9IjEuNzY3MDIiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj4KPHN0b3Agc3RvcC1jb2xvcj0iIzEyQjg4NiIvPgo8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM0MjRBREYiLz4KPC9saW5lYXJHcmFkaWVudD4KPC9kZWZzPgo8L3N2Zz4K" alt="">Ave.ai</span>
@@ -320,12 +323,12 @@ footer .links{margin-left:auto;display:flex;gap:16px}
         <div class="act" id="act-pnl">
           <div class="act-head"><span class="act-tag">活动二</span><h3>PNL 收益率赛</h3><span class="amt">1,000 U</span></div>
           <p class="act-desc">使用<strong>新钱包</strong>参赛：在 Ave App 里打开本页点「报名」，再转入不少于 <strong>200 U</strong>，然后点「核验」，通过即报名成功，并以此时的资金作为起始资金。报名钱包只允许在 Ave 交易 Stoxes.fun 发射的代币，<strong>报名成功后再转入或转出资金将取消资格</strong>。至少完成 1 笔有效交易才参与排名，按收益率排名，前 5 名获奖。</p>
+          <div class="signup" id="pnl-signup"><ol class="signup-steps"><li>在 Ave App 新建一个钱包（从未发出过交易）</li><li>切换到这个钱包，在 Ave App 里打开本页，点「报名」</li><li>向这个钱包转入不少于 200 U（BNB Chain 上的 BNB / USDT / USDC 均可）</li><li>到账后回到本页点「核验」，通过即报名成功</li></ol><div class="signup-box" id="pnl-box"><p class="join-tip" id="pnl-msg">正在读取报名状态…</p></div></div>
           <div class="table-scroll"><table class="prize-table"><caption class="sr-only">PNL 收益率赛</caption>
             <thead><tr><th scope="col">排名</th><th scope="col">单人奖励</th></tr></thead>
             <tbody><tr><th scope="row">第 1 名</th><td>350<span class="unit">U</span></td></tr><tr><th scope="row">第 2 名</th><td>250<span class="unit">U</span></td></tr><tr><th scope="row">第 3 名</th><td>180<span class="unit">U</span></td></tr><tr><th scope="row">第 4 名</th><td>120<span class="unit">U</span></td></tr><tr><th scope="row">第 5 名</th><td>100<span class="unit">U</span></td></tr></tbody>
             <tfoot><tr><th scope="row">合计</th><td>1,000<span class="unit">U</span></td></tr></tfoot>
           </table></div>
-          <div class="signup"><ol class="signup-steps"><li>在 Ave App 新建一个钱包（从未发出过交易）</li><li>切换到这个钱包，在 Ave App 里打开本页，点「报名」</li><li>向这个钱包转入不少于 200 U（BNB Chain 上的 BNB / USDT / USDC 均可）</li><li>到账后回到本页点「核验」，通过即报名成功</li></ol><div class="signup-box" id="pnl-box"><p class="join-tip" id="pnl-msg">正在读取报名状态…</p></div></div>
         </div>
 
         <div class="act" id="act-pool">
@@ -399,7 +402,7 @@ const START_AT = '2026-12-23T14:00:00+08:00';           // 例 '2026-12-29T14:00
 const DURATION_DAYS = 7;                    // 7 天，第 8 天 00:00 收官（14:00 开赛时实际 7 天 10 小时，以 END_AT 为准）
 const END_AT = '2026-12-30T00:00:00+08:00';
 const LEADERBOARD_API_URL = 'https://studio.ave.ai/stoxes-board'; // studio 中转；空 = 开赛后公布
-const TXT = {"cdStart": "距开赛", "cdEnd": "距收官", "d": "天", "h": "时", "m": "分", "stSoon": "开赛后公布", "stLive": "实时更新 · 约每分钟", "stFrozen": "活动已结束 · 榜单已定格", "stStale": "刷新失败 · 显示上次结果", "stError": "暂时无法获取", "pending": "待更新", "colVolume": "有效交易额", "colRoi": "收益率", "tradeTip": "如未自动打开交易页：合约已复制，在 Ave 搜索栏粘贴即可交易", "joinApp": "如未自动打开社群：请在 Ave App「社交」里搜索 Stoxes.fun 社群", "joinWeb": "未检测到 Ave App：请先安装 Ave App 再入群", "copied": "合约地址已复制", "pnlOutside": "请在 Ave App 内打开本页报名（自动识别当前钱包）", "pnlNoWallet": "没有识别到当前钱包，请确认已登录 Ave App 并切换到要报名的钱包后刷新本页", "pnlWallet": "当前钱包", "pnlBtn": "报名 PNL 赛", "pnlStarting": "正在确认是否为新钱包…", "pnlVerify": "核验", "pnlPending": "还差一步：请向当前钱包转入不少于 200 U，到账后点「核验」。核验通过前请勿用它交易。", "pnlBusy": "正在链上核验…", "pnlDone": "报名成功 · 起始资金", "pnlVoided": "已取消资格：", "pnlErr": {"not_new": "这个钱包已有交易记录，请换一个从未发出过交易的新钱包", "low_balance": "钱包资金不足 200 U，当前约 {v} U，请继续转入，到账后再点「核验」", "upcoming": "开赛后开放报名", "closed": "报名已截止", "full": "报名人数已满", "not_app": "请在 Ave App 内打开本页报名", "chain_unavailable": "链上数据暂时读取失败，请稍后再试", "rate": "操作太频繁，请稍后再试", "other": "报名失败，请稍后再试"}, "pnlNoTrade": "暂无有效交易", "emptyLive": "比赛进行中", "emptyVolume": "还没有有效交易上榜，单笔满 20 U 即计入。", "emptyPnl": "还没有钱包报名，成为第一个。", "meLabel": "我的钱包", "meRank": "第 {r} 名", "mePool": "已达平分池门槛", "meSmall": "{n} 笔不足 20 U 未计入", "pnlCount": "已报名", "pnlStart": "起始资金"};
+const TXT = {"cdStart": "距开赛", "cdEnd": "距收官", "d": "天", "h": "时", "m": "分", "stSoon": "开赛后公布", "stLive": "实时更新 · 约每分钟", "stFrozen": "活动已结束 · 榜单已定格", "stStale": "刷新失败 · 显示上次结果", "stError": "暂时无法获取", "pending": "待更新", "colVolume": "有效交易额", "colRoi": "收益率", "tradeTip": "如未自动打开交易页：合约已复制，在 Ave 搜索栏粘贴即可交易", "joinApp": "如未自动打开社群：请在 Ave App「社交」里搜索 Stoxes.fun 社群", "joinWeb": "未检测到 Ave App：请先安装 Ave App 再入群", "copied": "合约地址已复制", "pnlOutside": "请在 Ave App 内打开本页报名（自动识别当前钱包）", "pnlNoWallet": "没有识别到当前钱包，请确认已登录 Ave App 并切换到要报名的钱包后刷新本页", "walletCopy": "复制", "walletCopied": "钱包地址已复制", "heroVerify": "继续核验报名", "heroDone": "已报名 PNL 赛 ✓", "pnlWallet": "当前钱包", "pnlBtn": "报名 PNL 赛", "pnlStarting": "正在确认是否为新钱包…", "pnlVerify": "核验", "pnlPending": "还差一步：请向当前钱包转入不少于 200 U，到账后点「核验」。核验通过前请勿用它交易。", "pnlBusy": "正在链上核验…", "pnlDone": "报名成功 · 起始资金", "pnlVoided": "已取消资格：", "pnlErr": {"not_new": "这个钱包已有交易记录，请换一个从未发出过交易的新钱包", "low_balance": "钱包资金不足 200 U，当前约 {v} U，请继续转入，到账后再点「核验」", "upcoming": "开赛后开放报名", "closed": "报名已截止", "full": "报名人数已满", "not_app": "请在 Ave App 内打开本页报名", "chain_unavailable": "链上数据暂时读取失败，请稍后再试", "rate": "操作太频繁，请稍后再试", "other": "报名失败，请稍后再试"}, "pnlNoTrade": "暂无有效交易", "emptyLive": "比赛进行中", "emptyVolume": "还没有有效交易上榜，单笔满 20 U 即计入。", "emptyPnl": "还没有钱包报名，成为第一个。", "meLabel": "我的钱包", "meRank": "第 {r} 名", "mePool": "已达平分池门槛", "meSmall": "{n} 笔不足 20 U 未计入", "pnlCount": "已报名", "pnlStart": "起始资金"};
 const VOLUME_TIERS = [[1, 1000], [2, 600], [3, 400], [5, 250], [10, 120], [20, 80], [30, 50], [50, 30]];       // [[该档最后一名, 单人奖励]]
 const PNL_TIERS = [[1, 350], [2, 250], [3, 180], [4, 120], [5, 100]];
 const COMMUNITY_GROUP_ID = '';
@@ -480,7 +483,15 @@ document.addEventListener('click', e => {
 document.addEventListener('click', async e => {
   const b = e.target.closest?.('[data-copy]');
   if (!b) return;
-  try { await navigator.clipboard.writeText(b.dataset.copy); showToast(TXT.copied); } catch { showToast(b.dataset.copy); }
+  let ok = false;
+  try { await navigator.clipboard.writeText(b.dataset.copy); ok = true; } catch {
+    // 部分 App 内置浏览器不开放剪贴板接口：退回老写法
+    const x = document.createElement('textarea'); x.value = b.dataset.copy; x.readOnly = true; x.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+    document.body.append(x); x.select(); x.setSelectionRange(0, x.value.length);
+    try { ok = document.execCommand('copy'); } catch {}
+    x.remove();
+  }
+  showToast(ok ? b.dataset.copied || TXT.copied : b.dataset.copy);
 });
 
 // 入群（社群 ID 填好后才有按钮）
@@ -529,12 +540,17 @@ function getAppWallet() {
   const show = (...nodes) => box.replaceChildren(...nodes);
   const errText = (code, v) => (TXT.pnlErr[code] || TXT.pnlErr.other).replace('{v}', v == null ? '—' : fmt2.format(v));
   const done = m => m.voided ? el('p', 'err', TXT.pnlVoided + (document.documentElement.lang === 'en' ? '' : m.voidReason || '')) : el('p', 'ok', TXT.pnlDone + ' ' + usd(m.startValue));
+  // 首屏按钮跟着报名进度走：报名 → 继续核验 → 已报名
+  const hero = m => { const h = document.getElementById('hero-signup'); if (m?.registered && !m.voided) h.textContent = TXT.heroDone; else if (m?.pending) h.textContent = TXT.heroVerify; };
   if (!inAveApp()) return show(el('p', 'join-tip', TXT.pnlOutside));
   getAppWallet().then(async function check(addr) {
     if (!addr) return show(el('p', 'join-tip', TXT.pnlNoWallet));
-    const wallet = el('p', 'wallet', TXT.pnlWallet + ' ' + addr.slice(0, 6) + '…' + addr.slice(-4));
+    const wallet = el('button', 'wallet', TXT.pnlWallet + ' ' + addr.slice(0, 6) + '…' + addr.slice(-4));   // 点一下复制完整地址
+    wallet.type = 'button'; wallet.dataset.copy = addr; wallet.dataset.copied = TXT.walletCopied;
+    wallet.append(el('i', '', TXT.walletCopy));
     let st = null;
     try { st = await (await fetch(PNL_API + '?address=' + addr, { cache: 'no-store', credentials: 'omit' })).json(); } catch {}
+    hero(st?.mine);
     if (st?.mine?.registered) return show(wallet, done(st.mine));
     if (st && st.phase !== 'open') {
       // 开赛前就停在本页的人：到点自动出现报名按钮（随机错开几秒，避免同一秒涌进来）
@@ -551,7 +567,7 @@ function getAppWallet() {
       try {
         const res = await fetch(PNL_API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ address: addr, action: pending ? 'verify' : 'start' }), credentials: 'omit' });
         const j = await res.json().catch(() => ({}));
-        if (j.ok && j.mine.registered) return show(wallet, done(j.mine));
+        if (j.ok && j.mine.registered) { hero(j.mine); return show(wallet, done(j.mine)); }
         if (j.ok || j.code === 'not_started') return check(addr);
         msg.className = 'err'; msg.textContent = errText(j.code || (res.status === 429 ? 'rate' : 'other'), j.value);
       } catch { msg.className = 'err'; msg.textContent = errText('other'); }

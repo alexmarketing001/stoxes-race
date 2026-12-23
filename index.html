@@ -143,11 +143,13 @@ table{border-collapse:collapse;width:100%}
 .join{margin-top:16px;display:flex;gap:18px;align-items:center;background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
 .join p{color:var(--muted);font-size:15px}
 .signup{margin-top:16px;display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+#pnl-signup{scroll-margin-top:76px}
 .signup-steps{margin:0;padding-left:20px;font-size:15px;color:var(--text)}.signup-steps li{margin:3px 0}
 .join-tip{color:var(--muted);font-size:15px}
 .my-volume{padding:12px 28px 14px}
 .signup-box{min-width:260px;display:flex;flex-direction:column;gap:8px;align-items:flex-start}
-.signup-box .wallet{font-family:var(--mono);font-size:14px;color:var(--muted)}
+.signup-box .wallet{display:inline-flex;align-items:center;flex-wrap:wrap;gap:4px 8px;min-height:40px;padding:6px 12px;border:1px solid var(--line2);border-radius:10px;background:transparent;font-family:var(--mono);font-size:14px;color:var(--text);cursor:pointer;text-align:left}
+.signup-box .wallet i{font-style:normal;color:var(--em);font-weight:700}
 .signup-box .ok{color:var(--em);font-weight:700}.signup-box .err{color:var(--red);font-size:15px}
 .live{margin-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:12px;background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
 .live b{display:block;font-size:28px;line-height:1.15;color:var(--em)}
@@ -220,7 +222,8 @@ footer .links{margin-left:auto;display:flex;gap:16px}
   .hero h1{font-size:40px;letter-spacing:-.8px}
   .hero-pool b{font-size:48px}
   .hero-pool span{font-size:17px}
-  .actions .btn{flex:1;white-space:nowrap;padding:0 12px}
+  .actions .btn{flex:1 1 auto;white-space:nowrap;padding:0 12px}
+  .actions .hero-detail{display:none}
   .hero{padding-bottom:44px}
   .panel-head{padding:20px 18px 14px;flex-direction:column;align-items:flex-start}
   .panel-head h2{font-size:21px}
@@ -278,7 +281,7 @@ footer .links{margin-left:auto;display:flex;gap:16px}
       <p class="hero-pool"><b>$10,000</b><span>Prize Pool</span></p>
       <p class="hero-time"><em>Campaign period</em><span id="event-range">Launch date coming soon (7 days)</span></p>
       <p class="hero-min"><b>Each trade must be ≥ $20 to count.</b> Smaller trades do not count toward any reward</p>
-      <div class="actions"><a class="btn btn-cta" href="#tokens">Trade Now</a><a class="btn btn-ghost" href="#rewards">View Details ↓</a></div>
+      <div class="actions"><a class="btn btn-cta" id="hero-signup" href="#pnl-signup">Sign Up for PnL</a><a class="btn btn-ghost" href="#tokens">Trade Now</a><a class="btn btn-ghost hero-detail" href="#rewards">View Details ↓</a></div>
     </div>
     <div class="hero-visual" aria-hidden="true">
       <span class="ave-chip"><img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjciIGhlaWdodD0iMjQiIHZpZXdCb3g9IjAgMCAyNyAyNCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTIyLjM2OTcgMTkuNjc3M0wyMS4yMzk3IDE3Ljc3MzdINS4wMDAzOUwxMy4xMzI3IDMuNzAzMzlMMTEuMDA5MiAwSDguMjY4OThDNy42ODA1NiAwLjAwMTMyMDYgNy4xMDMwMyAwLjE1ODgwOCA2LjU5NTM5IDAuNDU2Mzc0QzYuMDg3NzUgMC43NTM5NCA1LjY2ODIgMS4xODA5MiA1LjM3OTU4IDEuNjkzN0wwLjQ2NTMxOSAxMC4zNjQ0QzAuMTc5NTgyIDEwLjg2NDkgMC4wMjkyOTY5IDExLjQzMTMgMC4wMjkyOTY5IDEyLjAwNzZDMC4wMjkyOTY5IDEyLjU4MzkgMC4xNzk1ODIgMTMuMTUwMiAwLjQ2NTMxOSAxMy42NTA3TDMuOTA1ODEgMTkuNzE3N0w1LjM3OTU4IDIyLjMxNjRDNS42MzIxOSAyMi43NjIxIDUuOTg0NTYgMjMuMTQzNCA2LjQwOTA5IDIzLjQzMDJDNi44MzM2MiAyMy43MTcgNy4zMTg3OSAyMy45MDE2IDcuODI2NiAyMy45Njk3QzcuOTcyMzMgMjMuOTkgOC4xMTkzMSAyNC4wMDAxIDguMjY2NDYgMjRIMTcuOTg2M0MxOC41NzQ1IDI0LjAwMDMgMTkuMTUyMyAyMy44NDQ3IDE5LjY2MDggMjMuNTQ4OUMyMC4xNjkyIDIzLjI1MzIgMjAuNTkwMiAyMi44Mjc5IDIwLjg4MDcgMjIuMzE2NEwyMi4zNDQ0IDE5LjcxNzdMMjIuMzY5NyAxOS42NzczWiIgZmlsbD0idXJsKCNwYWludDBfbGluZWFyXzM2NzU5Xzc2Nzg1KSIvPgo8cGF0aCBkPSJNMjEuMjM5NyAxNy43NzQ0SDUuMDMwNzZMNS4wOTkwMiAxNy43MzRMMTAuNTM5MSAxNC40NjI5QzExLjM3ODQgMTMuOTE2OSAxMi4wMTAzIDEzLjU5ODMgMTIuNjA0NCAxMy40OTQ3QzEyLjYxNzggMTMuNDkzNSAxMi42MzE0IDEzLjQ5MzUgMTIuNjQ0OCAxMy40OTQ3TDEyLjc2MTEgMTMuNDc5NUwxMi45NjM0IDEzLjQ2NDRIMTMuMDg0N0MxMy4xODE5IDEzLjQ2NyAxMy4yNzg5IDEzLjQ3NDYgMTMuMzc1NCAxMy40ODcxQzEzLjk5NDcgMTMuNTcwNSAxNC42NTk2IDEzLjg3ODkgMTUuNTY0NiAxNC40MDIyTDIxLjIwOTQgMTcuNzU0MkwyMS4yMzk3IDE3Ljc3NDRaIiBmaWxsPSJ1cmwoI3BhaW50MV9saW5lYXJfMzY3NTlfNzY3ODUpIi8+CjxwYXRoIGQ9Ik0yMi4zNjk2IDE5LjY3OUwyMi4zNDE4IDE5LjcyN0wyMC44NzU2IDIyLjMxNTZDMjAuNTg2MyAyMi44MjcgMjAuMTY2MyAyMy4yNTI0IDE5LjY1ODcgMjMuNTQ4MkMxOS4xNTEgMjMuODQ0IDE4LjU3MzggMjMuOTk5NiAxNy45ODYyIDIzLjk5OTJIOC4yNjY0MUM4LjExOTI3IDIzLjk5OTMgNy45NzIyOSAyMy45ODkyIDcuODI2NTUgMjMuOTY4OEM3LjMxNzkxIDIzLjkwMTQgNi44MzE4MSAyMy43MTcgNi40MDYzOCAyMy40MzAxQzUuOTgwOTQgMjMuMTQzMyA1LjYyNzc0IDIyLjc2MTggNS4zNzQ0OCAyMi4zMTU2TDMuOTA1NzYgMTkuNzE5NEw1LjAyODE2IDE3Ljc3OEw1LjA4NjMgMTcuNzQyNkwxMC41MzY1IDE0LjQ1NjNDMTEuMzc4MyAxMy45MTAzIDEyLjAwNzcgMTMuNTg5MiAxMi42MDQzIDEzLjQ4ODFDMTIuNjE3OCAxMy40ODY5IDEyLjYzMTMgMTMuNDg2OSAxMi42NDQ4IDEzLjQ4ODFMMTIuNzYxIDEzLjQ3MjlMMTIuOTYzMyAxMy40NTc4SDEzLjA4NDZDMTMuMTgxOCAxMy40NjA0IDEzLjI3ODkgMTMuNDY4IDEzLjM3NTMgMTMuNDgwNUMxMy45OTQ3IDEzLjU2MzkgMTQuNjU3IDEzLjg3NDkgMTUuNTYyIDE0LjM5NTZMMjEuMjA5MyAxNy43NTUyTDIxLjI0MjIgMTcuNzc1NEwyMi4zNjk2IDE5LjY3OVoiIGZpbGw9InVybCgjcGFpbnQyX2xpbmVhcl8zNjc1OV83Njc4NSkiLz4KPGcgb3BhY2l0eT0iMC41Ij4KPHBhdGggZD0iTTE1LjU0MzYgMTQuMzkyNUMxMy4zOTk5IDEzLjE0MzcgMTIuNTk4NiAxMy4xMDU4IDEwLjUxODEgMTQuNDYwOEw1LjAwOTc3IDE3Ljc3MjNMMTAuNTE4MSAxNS4xNjZDMTIuNTk4NiAxMy44MDg2IDEzLjM5MjMgMTMuODU2NiAxNS41NDM2IDE1LjA5NTNMMjEuMjIxMyAxNy43NzQ5TDE1LjU0MzYgMTQuMzkyNVoiIGZpbGw9InVybCgjcGFpbnQzX2xpbmVhcl8zNjc1OV83Njc4NSkiLz4KPC9nPgo8cGF0aCBkPSJNMjUuNzkwNSAxMy42NTA3TDIyLjM0NDkgMTkuNzE3N0wyMi4zNzI3IDE5LjY2OTdMMjEuMjQwMiAxNy43NzM4TDEzLjE1MDkgMy42ODU3VjMuNzAzMzlMMTEuMDA5OCAwSDE3Ljk4OTNDMTguNTc4IDAuMDAxNjU0ODYgMTkuMTU1OCAwLjE1OTI1OCAxOS42NjM4IDAuNDU2NzY4QzIwLjE3MTcgMC43NTQyNzcgMjAuNTkxOCAxLjE4MTA3IDIwLjg4MTMgMS42OTM3TDI1Ljc5MDUgMTAuMzY0NEMyNi4wNzUgMTAuODY1MyAyNi4yMjQ2IDExLjQzMTUgMjYuMjI0NiAxMi4wMDc2QzI2LjIyNDYgMTIuNTgzNiAyNi4wNzUgMTMuMTQ5OCAyNS43OTA1IDEzLjY1MDdaIiBmaWxsPSJ1cmwoI3BhaW50NF9saW5lYXJfMzY3NTlfNzY3ODUpIi8+CjxwYXRoIGQ9Ik0wLjQzNjAyMiAxMy42NTA3TDMuODg0MDkgMTkuNzE3N0wzLjg1NjI5IDE5LjY2OTdMNC45ODYyNiAxNy43NjYyTDEzLjA3NTYgMy42NzgxMVYzLjY5NTgxTDE1LjIyMTggMEg4LjIzOTY5QzcuNjUxMjYgMC4wMDEzMjA2IDcuMDczNzMgMC4xNTg4MDggNi41NjYxIDAuNDU2Mzc0QzYuMDU4NDYgMC43NTM5NCA1LjYzODkgMS4xODA5MiA1LjM1MDI4IDEuNjkzN0wwLjQzNjAyMiAxMC4zNjQ0QzAuMTUwMjg1IDEwLjg2NDkgMCAxMS40MzEzIDAgMTIuMDA3NkMwIDEyLjU4MzkgMC4xNTAyODUgMTMuMTUwMiAwLjQzNjAyMiAxMy42NTA3WiIgZmlsbD0idXJsKCNwYWludDVfbGluZWFyXzM2NzU5Xzc2Nzg1KSIvPgo8cGF0aCBvcGFjaXR5PSIwLjUxIiBkPSJNMTUuMjIyIDBMMTMuMTEzOCAzLjY2OEwxMy41MDU2IDQuMjkyNEwxNS4yMjIgMFoiIGZpbGw9InVybCgjcGFpbnQ2X2xpbmVhcl8zNjc1OV83Njc4NSkiLz4KPGRlZnM+CjxsaW5lYXJHcmFkaWVudCBpZD0icGFpbnQwX2xpbmVhcl8zNjc1OV83Njc4NSIgeDE9IjIuNTg0OTgiIHkxPSI2IiB4Mj0iMjEuNDUzNCIgeTI9IjE3LjI4NTkiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj4KPHN0b3Agc3RvcC1jb2xvcj0iIzEyQjg4NiIvPgo8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM0MjRBREYiLz4KPC9saW5lYXJHcmFkaWVudD4KPGxpbmVhckdyYWRpZW50IGlkPSJwYWludDFfbGluZWFyXzM2NzU5Xzc2Nzg1IiB4MT0iNi44ODUwMyIgeTE9IjE0LjU0MTkiIHgyPSI5LjYwMjY5IiB5Mj0iMjEuMTA5MiIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPgo8c3RvcCBzdG9wLWNvbG9yPSIjMTJCODg2Ii8+CjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzQyNEFERiIvPgo8L2xpbmVhckdyYWRpZW50Pgo8bGluZWFyR3JhZGllbnQgaWQ9InBhaW50Ml9saW5lYXJfMzY3NTlfNzY3ODUiIHgxPSI2LjAxNzk4IiB5MT0iMTYuMDkzMSIgeDI9IjE1LjM1ODkiIHkyPSIyNi42MDYzIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CjxzdG9wIHN0b3AtY29sb3I9IiMxMkI4ODYiLz4KPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjNDI0QURGIi8+CjwvbGluZWFyR3JhZGllbnQ+CjxsaW5lYXJHcmFkaWVudCBpZD0icGFpbnQzX2xpbmVhcl8zNjc1OV83Njc4NSIgeDE9IjYuODY0MzIiIHkxPSIxNC41MzE0IiB4Mj0iOS41OTczOCIgeTI9IjIxLjExNDciIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj4KPHN0b3Agc3RvcC1jb2xvcj0iIzEyQjg4NiIvPgo8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM0MjRBREYiLz4KPC9saW5lYXJHcmFkaWVudD4KPGxpbmVhckdyYWRpZW50IGlkPSJwYWludDRfbGluZWFyXzM2NzU5Xzc2Nzg1IiB4MT0iMTIuNzUwMyIgeTE9IjQuOTI5NDMiIHgyPSIyNi43NTUiIHkyPSIxMS44NzM0IiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CjxzdG9wIHN0b3AtY29sb3I9IiMxMkI4ODYiLz4KPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjNDI0QURGIi8+CjwvbGluZWFyR3JhZGllbnQ+CjxsaW5lYXJHcmFkaWVudCBpZD0icGFpbnQ1X2xpbmVhcl8zNjc1OV83Njc4NSIgeDE9IjEuNzQxMzMiIHkxPSI0LjkyOTQzIiB4Mj0iMTUuNzQ5OSIgeTI9IjExLjg3ODUiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj4KPHN0b3Agc3RvcC1jb2xvcj0iIzEyQjg4NiIvPgo8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM0MjRBREYiLz4KPC9saW5lYXJHcmFkaWVudD4KPGxpbmVhckdyYWRpZW50IGlkPSJwYWludDZfbGluZWFyXzM2NzU5Xzc2Nzg1IiB4MT0iMTMuMzU1IiB5MT0iMS4wNzMxIiB4Mj0iMTUuNTUzNiIgeTI9IjEuNzY3MDIiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj4KPHN0b3Agc3RvcC1jb2xvcj0iIzEyQjg4NiIvPgo8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM0MjRBREYiLz4KPC9saW5lYXJHcmFkaWVudD4KPC9kZWZzPgo8L3N2Zz4K" alt="">Ave.ai</span>
@@ -320,12 +323,12 @@ footer .links{margin-left:auto;display:flex;gap:16px}
         <div class="act" id="act-pnl">
           <div class="act-head"><span class="act-tag">Reward 2</span><h3>PnL Challenge</h3><span class="amt">$1,000</span></div>
           <p class="act-desc">Use a <strong>new wallet</strong>: open this page in the Ave App and tap Sign Up, deposit at least <strong>$200</strong>, then tap Verify. Once verified you are signed up, and your balance at that moment is your starting balance. The wallet may only trade Stoxes.fun tokens on Ave, and <strong>any deposit or withdrawal after verification disqualifies it</strong>. You need at least 1 eligible trade to be ranked. Ranked by ROI, the top 5 win.</p>
+          <div class="signup" id="pnl-signup"><ol class="signup-steps"><li>Create a new wallet in the Ave App (no outgoing transactions yet)</li><li>Switch to that wallet, open this page in the Ave App and tap Sign Up</li><li>Deposit at least $200 to that wallet (BNB, USDT or USDC on BNB Chain)</li><li>Once it arrives, come back and tap Verify. When it passes, you are signed up</li></ol><div class="signup-box" id="pnl-box"><p class="join-tip" id="pnl-msg">Loading sign-up status…</p></div></div>
           <div class="table-scroll"><table class="prize-table"><caption class="sr-only">PnL Challenge</caption>
             <thead><tr><th scope="col">Rank</th><th scope="col">Reward</th></tr></thead>
             <tbody><tr><th scope="row">#1</th><td>$350</td></tr><tr><th scope="row">#2</th><td>$250</td></tr><tr><th scope="row">#3</th><td>$180</td></tr><tr><th scope="row">#4</th><td>$120</td></tr><tr><th scope="row">#5</th><td>$100</td></tr></tbody>
             <tfoot><tr><th scope="row">Total</th><td>$1,000</td></tr></tfoot>
           </table></div>
-          <div class="signup"><ol class="signup-steps"><li>Create a new wallet in the Ave App (no outgoing transactions yet)</li><li>Switch to that wallet, open this page in the Ave App and tap Sign Up</li><li>Deposit at least $200 to that wallet (BNB, USDT or USDC on BNB Chain)</li><li>Once it arrives, come back and tap Verify. When it passes, you are signed up</li></ol><div class="signup-box" id="pnl-box"><p class="join-tip" id="pnl-msg">Loading sign-up status…</p></div></div>
         </div>
 
         <div class="act" id="act-pool">
@@ -399,7 +402,7 @@ const START_AT = '2026-12-23T14:00:00+08:00';           // 例 '2026-12-29T14:00
 const DURATION_DAYS = 7;                    // 7 天，第 8 天 00:00 收官（14:00 开赛时实际 7 天 10 小时，以 END_AT 为准）
 const END_AT = '2026-12-30T00:00:00+08:00';
 const LEADERBOARD_API_URL = 'https://studio.ave.ai/stoxes-board'; // studio 中转；空 = 开赛后公布
-const TXT = {"cdStart": "Starts in", "cdEnd": "Ends in", "d": "d", "h": "h", "m": "m", "stSoon": "Opens at launch", "stLive": "Live · about every minute", "stFrozen": "Ended · leaderboard final", "stStale": "Refresh failed · showing last result", "stError": "Unavailable right now", "pending": "Pending", "colVolume": "Eligible volume", "colRoi": "ROI", "tradeTip": "If the trade page did not open: the CA is copied, paste it into the Ave search bar", "joinApp": "If the community did not open: search for Stoxes.fun under Social in the Ave App", "joinWeb": "Ave App not detected: please install the Ave App first", "copied": "Contract address copied", "pnlOutside": "Open this page in the Ave App to sign up (your wallet is detected automatically)", "pnlNoWallet": "No wallet detected. Make sure you are logged in to the Ave App, switch to the wallet you want to enter, then reload", "pnlWallet": "Current wallet", "pnlBtn": "Sign Up for PnL Challenge", "pnlStarting": "Checking that this wallet is new…", "pnlVerify": "Verify", "pnlPending": "One more step: deposit at least $200 to this wallet, then tap Verify once it arrives. Do not trade with it before verification passes.", "pnlBusy": "Checking on-chain…", "pnlDone": "Signed up · Starting balance", "pnlVoided": "Disqualified for breaking the PnL Challenge rules", "pnlErr": {"not_new": "This wallet already has transactions. Please use a brand-new wallet", "low_balance": "Balance below $200 (about ${v} now). Deposit more, then tap Verify again", "upcoming": "Sign-up opens when the campaign starts", "closed": "Sign-up has closed", "full": "Sign-up is full", "not_app": "Please open this page in the Ave App", "chain_unavailable": "Could not read on-chain data. Please try again shortly", "rate": "Too many attempts. Please wait a moment", "other": "Sign-up failed. Please try again"}, "pnlNoTrade": "No eligible trade yet", "emptyLive": "Now live", "emptyVolume": "No eligible trades yet. Trades of $20 or more count.", "emptyPnl": "No wallets signed up yet. Be the first.", "meLabel": "My wallet", "meRank": "Rank #{r}", "mePool": "Qualified for the Milestone Pool", "meSmall": "{n} trade(s) under $20 not counted", "pnlCount": "Signed up", "pnlStart": "Starting balance"};
+const TXT = {"cdStart": "Starts in", "cdEnd": "Ends in", "d": "d", "h": "h", "m": "m", "stSoon": "Opens at launch", "stLive": "Live · about every minute", "stFrozen": "Ended · leaderboard final", "stStale": "Refresh failed · showing last result", "stError": "Unavailable right now", "pending": "Pending", "colVolume": "Eligible volume", "colRoi": "ROI", "tradeTip": "If the trade page did not open: the CA is copied, paste it into the Ave search bar", "joinApp": "If the community did not open: search for Stoxes.fun under Social in the Ave App", "joinWeb": "Ave App not detected: please install the Ave App first", "copied": "Contract address copied", "pnlOutside": "Open this page in the Ave App to sign up (your wallet is detected automatically)", "pnlNoWallet": "No wallet detected. Make sure you are logged in to the Ave App, switch to the wallet you want to enter, then reload", "walletCopy": "Copy", "walletCopied": "Wallet address copied", "heroVerify": "Verify Sign-Up", "heroDone": "Signed Up ✓", "pnlWallet": "Current wallet", "pnlBtn": "Sign Up for PnL Challenge", "pnlStarting": "Checking that this wallet is new…", "pnlVerify": "Verify", "pnlPending": "One more step: deposit at least $200 to this wallet, then tap Verify once it arrives. Do not trade with it before verification passes.", "pnlBusy": "Checking on-chain…", "pnlDone": "Signed up · Starting balance", "pnlVoided": "Disqualified for breaking the PnL Challenge rules", "pnlErr": {"not_new": "This wallet already has transactions. Please use a brand-new wallet", "low_balance": "Balance below $200 (about ${v} now). Deposit more, then tap Verify again", "upcoming": "Sign-up opens when the campaign starts", "closed": "Sign-up has closed", "full": "Sign-up is full", "not_app": "Please open this page in the Ave App", "chain_unavailable": "Could not read on-chain data. Please try again shortly", "rate": "Too many attempts. Please wait a moment", "other": "Sign-up failed. Please try again"}, "pnlNoTrade": "No eligible trade yet", "emptyLive": "Now live", "emptyVolume": "No eligible trades yet. Trades of $20 or more count.", "emptyPnl": "No wallets signed up yet. Be the first.", "meLabel": "My wallet", "meRank": "Rank #{r}", "mePool": "Qualified for the Milestone Pool", "meSmall": "{n} trade(s) under $20 not counted", "pnlCount": "Signed up", "pnlStart": "Starting balance"};
 const VOLUME_TIERS = [[1, 1000], [2, 600], [3, 400], [5, 250], [10, 120], [20, 80], [30, 50], [50, 30]];       // [[该档最后一名, 单人奖励]]
 const PNL_TIERS = [[1, 350], [2, 250], [3, 180], [4, 120], [5, 100]];
 const COMMUNITY_GROUP_ID = '';
@@ -480,7 +483,15 @@ document.addEventListener('click', e => {
 document.addEventListener('click', async e => {
   const b = e.target.closest?.('[data-copy]');
   if (!b) return;
-  try { await navigator.clipboard.writeText(b.dataset.copy); showToast(TXT.copied); } catch { showToast(b.dataset.copy); }
+  let ok = false;
+  try { await navigator.clipboard.writeText(b.dataset.copy); ok = true; } catch {
+    // 部分 App 内置浏览器不开放剪贴板接口：退回老写法
+    const x = document.createElement('textarea'); x.value = b.dataset.copy; x.readOnly = true; x.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+    document.body.append(x); x.select(); x.setSelectionRange(0, x.value.length);
+    try { ok = document.execCommand('copy'); } catch {}
+    x.remove();
+  }
+  showToast(ok ? b.dataset.copied || TXT.copied : b.dataset.copy);
 });
 
 // 入群（社群 ID 填好后才有按钮）
@@ -529,12 +540,17 @@ function getAppWallet() {
   const show = (...nodes) => box.replaceChildren(...nodes);
   const errText = (code, v) => (TXT.pnlErr[code] || TXT.pnlErr.other).replace('{v}', v == null ? '—' : fmt2.format(v));
   const done = m => m.voided ? el('p', 'err', TXT.pnlVoided + (document.documentElement.lang === 'en' ? '' : m.voidReason || '')) : el('p', 'ok', TXT.pnlDone + ' ' + usd(m.startValue));
+  // 首屏按钮跟着报名进度走：报名 → 继续核验 → 已报名
+  const hero = m => { const h = document.getElementById('hero-signup'); if (m?.registered && !m.voided) h.textContent = TXT.heroDone; else if (m?.pending) h.textContent = TXT.heroVerify; };
   if (!inAveApp()) return show(el('p', 'join-tip', TXT.pnlOutside));
   getAppWallet().then(async function check(addr) {
     if (!addr) return show(el('p', 'join-tip', TXT.pnlNoWallet));
-    const wallet = el('p', 'wallet', TXT.pnlWallet + ' ' + addr.slice(0, 6) + '…' + addr.slice(-4));
+    const wallet = el('button', 'wallet', TXT.pnlWallet + ' ' + addr.slice(0, 6) + '…' + addr.slice(-4));   // 点一下复制完整地址
+    wallet.type = 'button'; wallet.dataset.copy = addr; wallet.dataset.copied = TXT.walletCopied;
+    wallet.append(el('i', '', TXT.walletCopy));
     let st = null;
     try { st = await (await fetch(PNL_API + '?address=' + addr, { cache: 'no-store', credentials: 'omit' })).json(); } catch {}
+    hero(st?.mine);
     if (st?.mine?.registered) return show(wallet, done(st.mine));
     if (st && st.phase !== 'open') {
       // 开赛前就停在本页的人：到点自动出现报名按钮（随机错开几秒，避免同一秒涌进来）
@@ -551,7 +567,7 @@ function getAppWallet() {
       try {
         const res = await fetch(PNL_API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ address: addr, action: pending ? 'verify' : 'start' }), credentials: 'omit' });
         const j = await res.json().catch(() => ({}));
-        if (j.ok && j.mine.registered) return show(wallet, done(j.mine));
+        if (j.ok && j.mine.registered) { hero(j.mine); return show(wallet, done(j.mine)); }
         if (j.ok || j.code === 'not_started') return check(addr);
         msg.className = 'err'; msg.textContent = errText(j.code || (res.status === 429 ? 'rate' : 'other'), j.value);
       } catch { msg.className = 'err'; msg.textContent = errText('other'); }
