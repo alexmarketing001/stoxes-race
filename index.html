@@ -96,6 +96,38 @@ code{font-family:var(--mono)}
 .panel-body{padding:24px 28px 28px}
 .head-link{font-size:15px;white-space:nowrap}
 
+/* 我的数据（12/23 KOL 反馈：刷了多少量、能拿多少奖励要醒目） */
+#me{scroll-margin-top:76px}#me[hidden],#me [hidden]{display:none}
+.me{position:relative;border-color:var(--em-line);background:radial-gradient(700px 320px at 0% 0%,rgba(8,214,146,.2),transparent 65%),var(--card)}
+.me-top{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;padding:24px 28px 0}
+.me-top h2{font-size:24px;line-height:1.3}
+.me-chip{border:1px solid var(--line2);border-radius:999px;padding:4px 12px;font-size:14px;font-weight:700;color:var(--muted)}
+.me-chip.on{background:var(--em);border-color:var(--em);color:#04140d}
+.me-wallet{margin-left:auto;display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:14px;color:var(--muted)}
+.me-wallet button{background:none;border:0;padding:6px 0;color:var(--em);font:inherit;font-family:inherit;font-weight:700;cursor:pointer}
+.me-form{display:flex;flex-wrap:wrap;gap:10px;padding:16px 28px 26px}
+.me-form p{flex:1 1 100%;color:var(--muted);font-size:16px}
+.me-form p.err{color:var(--red)}
+.me-form input{flex:1 1 260px;min-width:0;min-height:50px;padding:0 16px;border-radius:12px;border:1px solid var(--line2);background:var(--bg2);color:var(--text);font:16px var(--mono)}
+.me-form input:focus{outline:2px solid var(--em);outline-offset:1px}
+.me-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:32px;padding:18px 28px 28px}
+.me-label{color:var(--muted);font-size:16px}
+.me-reward{display:block;margin-top:2px;font-size:68px;line-height:1.1;font-weight:800;letter-spacing:-1.5px;color:var(--em);overflow-wrap:anywhere}
+.me-reward.zero{color:var(--text)}
+.me-stats{margin:18px 0 0;border-top:1px solid var(--line2)}
+.me-stats div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
+.me-stats dt{color:var(--muted);font-size:16px}.me-stats dd{margin:0;font-size:22px;font-weight:750;text-align:right}
+.me-next{margin-top:16px;padding:12px 14px;border-radius:12px;background:var(--em-soft);border:1px solid var(--em-line);font-size:16px;line-height:1.5}
+.me-small{margin-top:10px;color:var(--dim);font-size:14px}
+.me-items{list-style:none;margin:0;padding:0;display:grid;gap:10px;align-content:start}
+.me-items li{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:13px 16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;align-items:center}
+.me-items h3{font-size:16px}.me-items b{grid-row:span 2;font-size:21px;font-weight:800;color:var(--dim);white-space:nowrap}
+.me-items .win b{color:var(--em)}.me-items .wait b{font-size:15px;color:var(--gold)}
+.me-items p{color:var(--muted);font-size:14px;line-height:1.45}
+.me-bar{grid-column:1/-1;height:6px;border-radius:6px;background:var(--line2);margin-top:8px;overflow:hidden}.me-bar i{display:block;height:100%;background:var(--em);border-radius:6px}
+.mobile-action .has-reward{border-color:var(--em-line);color:var(--em)}
+.board-table tr.mine>*{background:var(--em-soft)}.mine-tag{margin-left:8px;background:var(--em);color:#04140d;border-radius:6px;padding:1px 7px;font:700 12px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}
+
 /* 参赛代币 */
 .scope-note{display:flex;gap:10px;align-items:flex-start;background:var(--em-soft);border:1px solid var(--em-line);border-radius:12px;padding:14px 16px;font-size:16px}
 .scope-note b{color:var(--em)}
@@ -149,7 +181,6 @@ table{border-collapse:collapse;width:100%}
 #pnl-signup{scroll-margin-top:76px}
 .signup-steps{margin:0;padding-left:20px;font-size:15px;color:var(--text)}.signup-steps li{margin:3px 0}
 .join-tip{color:var(--muted);font-size:15px}
-.my-volume{padding:12px 28px 14px}
 .signup-box{min-width:260px;display:flex;flex-direction:column;gap:8px;align-items:flex-start}
 .signup-box .wallet{display:inline-flex;align-items:center;flex-wrap:wrap;gap:4px 8px;min-height:40px;padding:6px 12px;border:1px solid var(--line2);border-radius:10px;background:transparent;font-family:var(--mono);font-size:14px;color:var(--text);cursor:pointer;text-align:left}
 .signup-box .wallet i{font-style:normal;color:var(--em);font-weight:700}
@@ -228,6 +259,10 @@ footer .links{margin-left:auto;display:flex;gap:16px}
   .actions .btn{flex:1 1 auto;white-space:nowrap;padding:0 12px}
   .actions .hero-detail{display:none}
   .hero{padding-bottom:44px}
+  .me-top{padding:18px 18px 0}.me-top h2{font-size:21px}.me-form{padding:14px 18px 20px}.me-form .btn{flex:1 1 100%}
+  .me-grid{grid-template-columns:minmax(0,1fr);gap:20px;padding:12px 18px 20px}.me-reward{font-size:52px}
+  .content{padding-top:20px;padding-bottom:40px}
+  .me-wallet{font-size:13px;margin-left:0;width:100%;justify-content:space-between}.mine-tag{display:none}
   .panel-head{padding:20px 18px 14px;flex-direction:column;align-items:flex-start}
   .panel-head h2{font-size:21px}
   .panel-body{padding:18px}
@@ -236,7 +271,7 @@ footer .links{margin-left:auto;display:flex;gap:16px}
   .ov{padding:14px}
   .ov b{font-size:23px}
   .act-head .amt{margin-left:0;width:100%}
-  .board-meta,.board-foot,.my-volume{padding-left:18px;padding-right:18px}
+  .board-meta,.board-foot{padding-left:18px;padding-right:18px}
   .empty{margin:14px 18px 0}
   .tabs{padding:14px 18px 0;overflow-x:auto}
   .countdown{margin-left:0;width:100%}
@@ -254,7 +289,7 @@ footer .links{margin-left:auto;display:flex;gap:16px}
   .join{flex-direction:column}.join-main{width:100%}.join-main p{text-align:center}.join-btns .btn{flex:1 1 100%}
   .rules section{grid-template-columns:1fr;gap:6px}
   .mobile-action{display:flex;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(7,9,10,.94);border-top:1px solid var(--line)}
-  .mobile-action .btn{flex:1;min-height:46px;font-size:16px}
+  .mobile-action .btn{flex:1 1 auto;min-height:46px;font-size:16px;padding:0 12px;white-space:nowrap}
 }
 @media(min-width:761px){.board-table .addr .short{display:none}}
 @media(max-width:360px){.prize-table th,.prize-table td{padding:10px 4px;font-size:13.5px}.board-table th,.board-table td,.board-table .addr{font-size:12px;padding-left:3px;padding-right:3px}.board-table thead th{font-size:11px;white-space:normal}}
@@ -295,6 +330,20 @@ footer .links{margin-left:auto;display:flex;gap:16px}
   </div></section>
 
   <div class="wrap content">
+
+    <section id="me" class="panel me" aria-labelledby="me-title" hidden>
+      <div class="me-top"><h2 id="me-title">My Stats</h2><span class="me-chip" id="me-chip" hidden></span><span class="me-wallet" id="me-wallet" hidden><span id="me-addr"></span><button type="button" id="me-change">Change</button></span></div>
+      <form class="me-form" id="me-form"><p id="me-msg">Your wallet is detected automatically in the Ave App. You can also paste a wallet address to see its volume and estimated rewards.</p><input id="me-input" aria-label="Wallet address" placeholder="0x…" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="60"><button class="btn btn-cta" type="submit">Check</button></form>
+      <div class="me-grid" id="me-data" hidden>
+        <div>
+          <span class="me-label">Estimated rewards</span><b class="me-reward" id="me-reward">—</b>
+          <dl class="me-stats"><div><dt>My eligible volume</dt><dd id="me-volume">—</dd></div><div><dt>Current rank</dt><dd id="me-rank">—</dd></div><div><dt>Minimum to rank</dt><dd id="me-floor">—</dd></div></dl>
+          <p class="me-next" id="me-next" hidden></p>
+          <p class="me-small" id="me-small"></p>
+        </div>
+        <ul class="me-items" id="me-items"></ul>
+      </div>
+    </section>
 
     <section id="tokens" class="panel" aria-labelledby="tokens-title">
       <div class="panel-head"><div><h2 id="tokens-title">Eligible Tokens</h2><p>BNB Chain · Every token launched on Stoxes.fun counts</p></div><a class="head-link" href="https://stoxes.fun/" target="_blank" rel="noopener noreferrer">All tokens ↗</a></div>
@@ -356,7 +405,6 @@ footer .links{margin-left:auto;display:flex;gap:16px}
       <div class="panel-head"><div><h2 id="board-title">Live Leaderboard</h2><p>Only eligible trades of Stoxes.fun tokens count. Updates about every minute</p></div></div>
       <div class="board-meta"><span class="status" id="data-status" data-state="loading" role="status" aria-live="polite">Opens at launch</span><span>Last updated: <time id="updated-at">—</time></span><span class="countdown" id="countdown" hidden></span></div>
       <div class="tabs" role="tablist"><button type="button" class="tab" role="tab" aria-selected="true" data-board="volume">Volume Leaderboard</button><button type="button" class="tab" role="tab" aria-selected="false" data-board="pnl">PnL Challenge</button></div>
-      <p class="join-tip my-volume" id="my-volume" hidden></p>
       <div class="empty" id="empty"><h3 id="empty-title">Not started yet</h3><p id="empty-desc">The leaderboard goes live when the campaign starts.</p></div>
       <div class="board-scroll" tabindex="0">
         <table class="board-table" id="board-table">
@@ -397,7 +445,7 @@ footer .links{margin-left:auto;display:flex;gap:16px}
     <span class="links"><a href="https://x.com/AveaiGlobal" target="_blank" rel="noopener noreferrer">Ave X ↗</a><a href="https://x.com/Stoxesfun" target="_blank" rel="noopener noreferrer">Stoxes.fun X ↗</a></span>
   </div></footer>
 
-  <div class="mobile-action"><a class="btn btn-ghost" href="#leaderboard">Leaderboard</a><a class="btn btn-cta" href="#tokens">Trade Now</a></div>
+  <div class="mobile-action"><a class="btn btn-ghost" id="m-left" href="#leaderboard">Leaderboard</a><a class="btn btn-cta" href="#tokens">Trade Now</a></div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -406,7 +454,7 @@ const START_AT = '2026-12-23T14:00:00+08:00';           // 例 '2026-12-29T14:00
 const DURATION_DAYS = 7;                    // 7 天，第 8 天 00:00 收官（14:00 开赛时实际 7 天 10 小时，以 END_AT 为准）
 const END_AT = '2026-12-30T00:00:00+08:00';
 const LEADERBOARD_API_URL = 'https://studio.ave.ai/stoxes-board'; // studio 中转；空 = 开赛后公布
-const TXT = {"cdStart": "Starts in", "cdEnd": "Ends in", "d": "d", "h": "h", "m": "m", "stSoon": "Opens at launch", "stLive": "Live · about every minute", "stFrozen": "Ended · leaderboard final", "stStale": "Refresh failed · showing last result", "stError": "Unavailable right now", "pending": "Pending", "colVolume": "Eligible volume", "colRoi": "ROI", "tradeTip": "If the trade page did not open: the CA is copied, paste it into the Ave search bar", "joinIn": "Join the Community", "joinInTip": "Tap to go straight to the community. Share the QR code with friends to scan in the Ave App.", "joinApp": "If the community did not open: search for Stoxes.fun under Social in the Ave App", "joinWeb": "Ave App not detected: please install the Ave App first", "copied": "Contract address copied", "pnlOutside": "Open this page in the Ave App to sign up (your wallet is detected automatically)", "connect": "Connect Wallet", "connectTip": "Connect the wallet you want to sign up with", "connectFail": "Not connected. Please approve the request and try again", "walletChanged": "Your wallet has changed. Check it, then tap again", "heroSignup": "Sign Up for PnL", "pnlNoWallet": "No wallet detected. Make sure you are logged in to the Ave App, switch to the wallet you want to enter, then reload", "walletCopy": "Copy", "walletCopied": "Wallet address copied", "heroVerify": "Verify Sign-Up", "heroDone": "Signed Up ✓", "pnlWallet": "Current wallet", "pnlBtn": "Sign Up for PnL Challenge", "pnlStarting": "Checking that this wallet is new…", "pnlVerify": "Verify", "pnlPending": "One more step: deposit at least $200 to this wallet, then tap Verify once it arrives. Do not trade with it before verification passes.", "pnlBusy": "Checking on-chain…", "pnlDone": "Signed up · Starting balance", "pnlVoided": "Disqualified for breaking the PnL Challenge rules", "pnlErr": {"not_new": "This wallet already has transactions. Please use a brand-new wallet", "low_balance": "Balance below $200 (about ${v} now). Deposit more, then tap Verify again", "upcoming": "Sign-up opens when the campaign starts", "closed": "Sign-up has closed", "full": "Sign-up is full", "not_app": "Please open this page in the Ave App", "chain_unavailable": "Could not read on-chain data. Please try again shortly", "rate": "Too many attempts. Please wait a moment", "other": "Sign-up failed. Please try again"}, "pnlNoTrade": "No eligible trade yet", "emptyLive": "Now live", "emptyVolume": "No eligible trades yet. Trades of $20 or more count.", "emptyPnl": "No wallets signed up yet. Be the first.", "meLabel": "My wallet", "meRank": "Rank #{r}", "mePool": "Qualified for the Milestone Pool", "meSmall": "{n} trade(s) under $20 not counted", "pnlCount": "Signed up", "pnlStart": "Starting balance"};
+const TXT = {"cdStart": "Starts in", "cdEnd": "Ends in", "d": "d", "h": "h", "m": "m", "stSoon": "Opens at launch", "stLive": "Live · about every minute", "stFrozen": "Ended · leaderboard final", "stStale": "Refresh failed · showing last result", "stError": "Unavailable right now", "pending": "Pending", "colVolume": "Eligible volume", "colRoi": "ROI", "tradeTip": "If the trade page did not open: the CA is copied, paste it into the Ave search bar", "joinIn": "Join the Community", "joinInTip": "Tap to go straight to the community. Share the QR code with friends to scan in the Ave App.", "joinApp": "If the community did not open: search for Stoxes.fun under Social in the Ave App", "joinWeb": "Ave App not detected: please install the Ave App first", "copied": "Contract address copied", "pnlOutside": "Open this page in the Ave App to sign up (your wallet is detected automatically)", "connect": "Connect Wallet", "connectTip": "Connect the wallet you want to sign up with", "connectFail": "Not connected. Please approve the request and try again", "walletChanged": "Your wallet has changed. Check it, then tap again", "heroSignup": "Sign Up for PnL", "pnlNoWallet": "No wallet detected. Make sure you are logged in to the Ave App, switch to the wallet you want to enter, then reload", "walletCopy": "Copy", "walletCopied": "Wallet address copied", "heroVerify": "Verify Sign-Up", "heroDone": "Signed Up ✓", "pnlWallet": "Current wallet", "pnlBtn": "Sign Up for PnL Challenge", "pnlStarting": "Checking that this wallet is new…", "pnlVerify": "Verify", "pnlPending": "One more step: deposit at least $200 to this wallet, then tap Verify once it arrives. Do not trade with it before verification passes.", "pnlBusy": "Checking on-chain…", "pnlDone": "Signed up · Starting balance", "pnlVoided": "Disqualified for breaking the PnL Challenge rules", "pnlErr": {"not_new": "This wallet already has transactions. Please use a brand-new wallet", "low_balance": "Balance below $200 (about ${v} now). Deposit more, then tap Verify again", "upcoming": "Sign-up opens when the campaign starts", "closed": "Sign-up has closed", "full": "Sign-up is full", "not_app": "Please open this page in the Ave App", "chain_unavailable": "Could not read on-chain data. Please try again shortly", "rate": "Too many attempts. Please wait a moment", "other": "Sign-up failed. Please try again"}, "pnlNoTrade": "No eligible trade yet", "emptyLive": "Now live", "emptyVolume": "No eligible trades yet. Trades of $20 or more count.", "emptyPnl": "No wallets signed up yet. Be the first.", "meRank": "#{r}", "meNoRank": "Not ranked", "meSmall": "{n} trade(s) under $20 not counted.", "meTag": "Me", "meIn": "Qualified", "meOut": "Not yet", "meBar": "Est.", "meNextFull": "Trade about {v} more to reach the top 50", "meNextOpen": "Make a single trade of {v} or more to rank. {n} of the top 50 spots are still open", "meNextTop": "You are #1. Hold it to win the top prize", "meNextUp": "Trade about {v} more to reach #{r} and raise your leaderboard reward to {p}", "meNote": "Estimated from current ranks and qualified wallets, so it changes over time. Community Rewards not included. Final results follow the post-campaign review.", "meA1": "Volume Leaderboard", "meA1no": "Top 50 win", "meA3": "Volume Milestone Pool", "meA3yes": "Qualified. Split between {n} now", "meA3no": "Trade {v} more to join the split", "meA2": "PnL Challenge", "meA2none": "This wallet is not signed up", "meA2idle": "Signed up. Make 1 eligible trade to rank", "meA4": "Ave Community Rewards", "meA4yes": "Volume reached. Join the group and stay until the end to split", "meA4no": "Trade {v} more and join the group to split", "meA4tag": "Join group", "meHint": "Paste the wallet address to check", "meBad": "Invalid address. It should be 42 characters starting with 0x", "meLoading": "Checking…", "meFail": "Could not load. Please try again shortly", "pnlCount": "Signed up", "pnlStart": "Starting balance"};
 const VOLUME_TIERS = [[1, 1000], [2, 600], [3, 400], [5, 250], [10, 120], [20, 80], [30, 50], [50, 30]];       // [[该档最后一名, 单人奖励]]
 const PNL_TIERS = [[1, 350], [2, 250], [3, 180], [4, 120], [5, 100]];
 const COMMUNITY_GROUP_ID = '@TGS#_92036223';
@@ -416,7 +464,7 @@ const POOL_PRIZE = 2000, COMMUNITY_PRIZE = 2000;
 
 // 有新版就自动刷新一次（12/23）：网页缓存 10 分钟，Ave App 杀进程也不清，用户会一直看旧版。
 // 每个版本每个页面最多刷一次；读不到版本号、超过 5 秒才返回、存不了标记时都不刷，避免反复刷新或打断操作。
-const BUILD = '0399588bfe';
+const BUILD = '9757b5d182';
 (async () => {
   try {
     const t0 = Date.now(), r = await fetch('/version.txt?t=' + t0, { cache: 'no-store', credentials: 'omit' });
@@ -654,7 +702,7 @@ function getAppWallet() {
   const status = document.getElementById('data-status');
   const empty = document.getElementById('empty');
   const colMetric = document.getElementById('col-metric');
-  let current = 'volume', snapshot = null;
+  let current = 'volume', snapshot = null, me = null;
   const reward = (tiers, r) => { for (const [last, v] of tiers) if (r <= last) return v; return 0; };
   const maxRank = tiers => tiers[tiers.length - 1][0];
   function row(kind, r, item) {
@@ -663,7 +711,10 @@ function getAppWallet() {
     const tiers = kind === 'pnl' ? PNL_TIERS : VOLUME_TIERS;
     const metric = item ? (kind === 'pnl' ? (item.roi >= 0 ? '+' : '') + fmt2.format(item.roi * 100) + '%' : usd(item.volume)) : '—';
     const addr = item ? '<span class="full">' + item.address + '</span><span class="short">' + item.address.slice(0, 6) + '…' + item.address.slice(-4) + '</span>' : '<span class="pending">' + TXT.pending + '</span>';
-    tr.innerHTML = '<th scope="row" class="rank">' + String(r).padStart(2, '0') + '</th><td class="addr">' + addr + '</td><td class="num">' + metric + '</td><td class="num reward">' + (reward(tiers, r) ? usd(reward(tiers, r), fmtN) : '—') + '</td>';
+    // 自己那一行标出来：名次和打码地址都对上才标
+    const mine = item && me && item.address === me.address && r === (kind === 'pnl' ? me.pnl?.rank : me.rank);
+    if (mine) tr.classList.add('mine');
+    tr.innerHTML = '<th scope="row" class="rank">' + String(r).padStart(2, '0') + '</th><td class="addr">' + addr + (mine ? '<span class="mine-tag">' + TXT.meTag + '</span>' : '') + '</td><td class="num">' + metric + '</td><td class="num reward">' + (reward(tiers, r) ? usd(reward(tiers, r), fmtN) : '—') + '</td>';
     return tr;
   }
   let signups = null;   // PNL 自助报名名单（还没有收益率数据时 PNL 标签显示它）
@@ -741,24 +792,85 @@ function getAppWallet() {
       status.dataset.state = 'ready';
       renderLive('pool', j.data.pool_qualified_count, POOL_PRIZE);
       renderLive('community', j.data.community_qualified_count, COMMUNITY_PRIZE);
-      render();
+      render(); renderMe();
     } catch { status.textContent = snapshot ? TXT.stStale : TXT.stError; status.dataset.state = 'error'; }
   }
-  // 我的有效交易额：只在 Ave App 内、开赛后显示
-  async function refreshMe(addr) {
+  // ===== 我的数据：App 内用当前钱包，App 外粘贴地址查询；开赛后显示 =====
+  // 预计奖励 = 交易量榜名次奖 + 平分池（奖池 ÷ 当前达标人数）+ PNL 名次奖；社群激励要在群里才算，不加进总数
+  const $ = id => document.getElementById(id), POOL_MIN = 300, GROUP_MIN = 50, TRADE_MIN = 20;
+  const cash = v => usd(v, Number.isInteger(v) ? fmtN : fmt2);
+  const fill = (s, o) => s.replace(/\{(\w+)\}/g, (_, k) => o[k]);
+  let look = null;   // 正在看的地址
+  function item(cls, name, desc, amount, ratio) {
+    const li = document.createElement('li'); li.className = cls;
+    const h = document.createElement('h3'), b = document.createElement('b'), p = document.createElement('p');
+    h.textContent = name; b.textContent = amount; p.textContent = desc; li.append(h, b, p);
+    if (ratio != null && ratio < 1) { const bar = document.createElement('div'), i = document.createElement('i'); bar.className = 'me-bar'; i.style.width = Math.max(ratio * 100, 2) + '%'; bar.append(i); li.append(bar); }
+    return li;
+  }
+  function renderMe() {
+    if (!me || !snapshot) return;
+    const v = me.volume, list = snapshot.volume || [], at = r => list.find(x => x.rank === r)?.volume, last = maxRank(VOLUME_TIERS);
+    const onBoard = !!me.rank && me.rank <= last, volPrize = onBoard ? reward(VOLUME_TIERS, me.rank) : 0;
+    const poolN = snapshot.pool_qualified_count, inPool = me.pool_qualified && Number.isInteger(poolN), poolPrize = inPool ? POOL_PRIZE / Math.max(poolN, 1) : 0;
+    const pnl = me.pnl, pnlPrize = pnl?.rank ? reward(PNL_TIERS, pnl.rank) : 0;
+    const total = volPrize + poolPrize + pnlPrize, full = list.length >= last, floor = full ? at(last) : TRADE_MIN;
+    $('me-reward').textContent = cash(total); $('me-reward').classList.toggle('zero', !total);
+    $('me-volume').textContent = usd(v); $('me-rank').textContent = me.rank ? fill(TXT.meRank, { r: me.rank }) : TXT.meNoRank; $('me-floor').textContent = cash(floor);
+    const chip = $('me-chip'); chip.hidden = false; chip.textContent = total ? TXT.meIn : TXT.meOut; chip.classList.toggle('on', !!total);
+    let next = '';
+    if (!onBoard) next = full ? fill(TXT.meNextFull, { v: usd(Math.max(floor - v, 0) + .01) }) : fill(TXT.meNextOpen, { v: cash(TRADE_MIN), n: last - list.length });
+    else if (me.rank === 1) next = TXT.meNextTop;
+    else {
+      const i = VOLUME_TIERS.findIndex(([l]) => me.rank <= l), up = VOLUME_TIERS[i - 1], need = up && at(up[0]) - v;
+      if (need >= 0) next = fill(TXT.meNextUp, { v: usd(need + .01), r: up[0], p: cash(up[1]) });
+    }
+    $('me-next').hidden = !next; $('me-next').textContent = next;
+    $('me-small').textContent = TXT.meNote + (me.filtered_small_count ? ' ' + fill(TXT.meSmall, { n: me.filtered_small_count }) : '');
+    const none = cash(0);
+    $('me-items').replaceChildren(
+      item(volPrize ? 'win' : '', TXT.meA1, onBoard ? fill(TXT.meRank, { r: me.rank }) : TXT.meA1no, volPrize ? cash(volPrize) : none),
+      item(inPool ? 'win' : '', TXT.meA3, inPool ? fill(TXT.meA3yes, { n: fmtN.format(Math.max(poolN, 1)) }) : fill(TXT.meA3no, { v: usd(Math.max(POOL_MIN - v, 0)) }), inPool ? cash(poolPrize) : none, v / POOL_MIN),
+      item(pnlPrize ? 'win' : '', TXT.meA2, !pnl ? TXT.meA2none : !pnl.rank ? TXT.meA2idle : fill(TXT.meRank, { r: pnl.rank }) + ' · ' + (pnl.roi >= 0 ? '+' : '') + fmt2.format(pnl.roi * 100) + '%', pnlPrize ? cash(pnlPrize) : none),
+      item(v >= GROUP_MIN ? 'wait' : '', TXT.meA4, v >= GROUP_MIN ? TXT.meA4yes : fill(TXT.meA4no, { v: usd(GROUP_MIN - v) }), v >= GROUP_MIN ? TXT.meA4tag : none, v / GROUP_MIN));
+    $('me-addr').textContent = look.slice(0, 6) + '…' + look.slice(-4);
+    $('me-wallet').hidden = $('me-data').hidden = false; $('me-form').hidden = true;
+    const bar = $('m-left'); bar.href = '#me'; bar.classList.add('has-reward'); bar.textContent = TXT.meBar + ' ' + cash(total);
+  }
+  const meMsg = (t, err) => { $('me-msg').textContent = t; $('me-msg').className = err ? 'err' : ''; };
+  async function refreshMe() {
+    const addr = look;
+    if (!addr) return;
     try {
       const j = await (await fetch(LEADERBOARD_API_URL + '/me?address=' + addr, { cache: 'no-store', credentials: 'omit' })).json();
-      if (j.status !== 1 || addr !== appWallet) return;
-      const d = j.data, box = document.getElementById('my-volume');
-      box.textContent = TXT.meLabel + ' ' + d.address.slice(0, 6) + '…' + d.address.slice(-4) + ' · ' + TXT.colVolume + ' ' + usd(d.volume)
-        + (d.rank ? ' · ' + TXT.meRank.replace('{r}', d.rank) : '') + (d.pool_qualified ? ' · ' + TXT.mePool : '')
-        + (d.filtered_small_count ? ' · ' + TXT.meSmall.replace('{n}', d.filtered_small_count) : '');
-      box.hidden = false;
-    } catch {}
+      if (j.status !== 1) throw 0;
+      if (addr !== look) return;
+      me = j.data; renderMe(); render();
+    } catch { if (addr === look && !me) { $('me-form').hidden = false; meMsg(TXT.meFail, true); } }
   }
+  function lookAt(addr) {
+    if (addr.toLowerCase() === look?.toLowerCase()) return refreshMe();
+    look = addr; me = null; $('me-data').hidden = $('me-wallet').hidden = $('me-chip').hidden = true;
+    refreshMe();
+  }
+  $('me-form').addEventListener('submit', e => {
+    e.preventDefault();
+    const a = $('me-input').value.trim();
+    if (!/^0x[0-9a-fA-F]{40}$/.test(a)) return meMsg(TXT.meBad, true);
+    $('me-input').blur(); meMsg(TXT.meLoading);
+    try { localStorage.setItem('stoxes-look', a); } catch {}
+    lookAt(a);
+  });
+  $('me-change').addEventListener('click', () => { $('me-form').hidden = false; meMsg(TXT.meHint); $('me-input').value = ''; $('me-input').focus(); });
   if (startsAt != null) {
-    const tick = () => { if (appWallet && !document.hidden && Date.now() >= startsAt) refreshMe(appWallet); };
-    document.addEventListener('ave-wallet', tick); tick(); setInterval(tick, 60000);
+    const tick = () => {
+      if (document.hidden || Date.now() < startsAt) return;
+      $('me').hidden = false;
+      if (!look && appWallet) lookAt(appWallet); else refreshMe();
+    };
+    document.addEventListener('ave-wallet', () => { if (Date.now() >= startsAt) { $('me').hidden = false; lookAt(appWallet); } });   // 切换 App 钱包：以当前钱包为准
+    try { const a = localStorage.getItem('stoxes-look'); if (!inAveApp() && /^0x[0-9a-fA-F]{40}$/.test(a || '')) { look = a; } } catch {}
+    tick(); setInterval(tick, 60000);
   }
   refresh();
   setInterval(() => { if (!document.hidden && !(endsAt && Date.now() > endsAt + 1800000)) refresh(); }, 30000);
