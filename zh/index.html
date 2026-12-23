@@ -305,7 +305,7 @@ footer .links{margin-left:auto;display:flex;gap:16px}
     </section>
 
     <section id="rewards" class="panel" aria-labelledby="rewards-title">
-      <div class="panel-head"><div><h2 id="rewards-title">奖励分配</h2><p>四项奖励同时进行，符合条件可同时领取</p></div></div>
+      <div class="panel-head"><div><h2 id="rewards-title">奖励分配</h2><p>四项奖励同时进行，符合条件可同时领取（达标平分池除外，见下方说明）</p></div></div>
       <div class="panel-body">
         <div class="overview">
           <div class="ov"><small>活动一</small><h3>交易量排行榜</h3><b>5,000 U</b><p>按有效交易额排名，前 50 名</p></div>
@@ -337,7 +337,7 @@ footer .links{margin-left:auto;display:flex;gap:16px}
 
         <div class="act" id="act-pool">
           <div class="act-head"><span class="act-tag">活动三</span><h3>达标平分池</h3><span class="amt">2,000 U</span></div>
-          <p class="act-desc">活动期间累计有效交易额达到 <strong>300 U</strong>，按达标人数平分 2,000 U。交易量排行榜获奖者达标后也可参与平分。</p>
+          <p class="act-desc">活动期间累计有效交易额达到 <strong>300 U</strong>，按达标人数平分 2,000 U。交易量排行榜前 50 名已获奖，不再参与平分。</p>
           <div class="live" id="live-pool"><div><b class="live-n">—</b><span>当前达标人数</span></div><div><b class="live-each">—</b><span>按当前人数每人约得</span></div><p>开赛后实时更新，最终以活动结束后核验的人数为准</p></div>
         </div>
 
@@ -416,7 +416,7 @@ const POOL_PRIZE = 2000, COMMUNITY_PRIZE = 2000;
 
 // 有新版就自动刷新一次（12/23）：网页缓存 10 分钟，Ave App 杀进程也不清，用户会一直看旧版。
 // 每个版本每个页面最多刷一次；读不到版本号、超过 5 秒才返回、存不了标记时都不刷，避免反复刷新或打断操作。
-const BUILD = '0399588bfe';
+const BUILD = 'd46751125a';
 (async () => {
   try {
     const t0 = Date.now(), r = await fetch('/version.txt?t=' + t0, { cache: 'no-store', credentials: 'omit' });
