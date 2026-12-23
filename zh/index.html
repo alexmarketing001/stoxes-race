@@ -406,7 +406,7 @@ const START_AT = '2026-12-23T14:00:00+08:00';           // 例 '2026-12-29T14:00
 const DURATION_DAYS = 7;                    // 7 天，第 8 天 00:00 收官（14:00 开赛时实际 7 天 10 小时，以 END_AT 为准）
 const END_AT = '2026-12-30T00:00:00+08:00';
 const LEADERBOARD_API_URL = 'https://studio.ave.ai/stoxes-board'; // studio 中转；空 = 开赛后公布
-const TXT = {"cdStart": "距开赛", "cdEnd": "距收官", "d": "天", "h": "时", "m": "分", "stSoon": "开赛后公布", "stLive": "实时更新 · 约每分钟", "stFrozen": "活动已结束 · 榜单已定格", "stStale": "刷新失败 · 显示上次结果", "stError": "暂时无法获取", "pending": "待更新", "colVolume": "有效交易额", "colRoi": "收益率", "tradeTip": "如未自动打开交易页：合约已复制，在 Ave 搜索栏粘贴即可交易", "joinIn": "一键加入社群", "joinInTip": "点击按钮直接进入社群；二维码可分享给好友，用 Ave App 扫码加入。", "joinApp": "如未自动打开社群：请在 Ave App「社交」里搜索 Stoxes.fun 社群", "joinWeb": "未检测到 Ave App：请先安装 Ave App 再入群", "copied": "合约地址已复制", "pnlOutside": "请在 Ave App 内打开本页报名（自动识别当前钱包）", "pnlNoWallet": "没有识别到当前钱包，请确认已登录 Ave App 并切换到要报名的钱包后刷新本页", "walletCopy": "复制", "walletCopied": "钱包地址已复制", "heroVerify": "继续核验报名", "heroDone": "已报名 PNL 赛 ✓", "pnlWallet": "当前钱包", "pnlBtn": "报名 PNL 赛", "pnlStarting": "正在确认是否为新钱包…", "pnlVerify": "核验", "pnlPending": "还差一步：请向当前钱包转入不少于 200 U，到账后点「核验」。核验通过前请勿用它交易。", "pnlBusy": "正在链上核验…", "pnlDone": "报名成功 · 起始资金", "pnlVoided": "已取消资格：", "pnlErr": {"not_new": "这个钱包已有交易记录，请换一个从未发出过交易的新钱包", "low_balance": "钱包资金不足 200 U，当前约 {v} U，请继续转入，到账后再点「核验」", "upcoming": "开赛后开放报名", "closed": "报名已截止", "full": "报名人数已满", "not_app": "请在 Ave App 内打开本页报名", "chain_unavailable": "链上数据暂时读取失败，请稍后再试", "rate": "操作太频繁，请稍后再试", "other": "报名失败，请稍后再试"}, "pnlNoTrade": "暂无有效交易", "emptyLive": "比赛进行中", "emptyVolume": "还没有有效交易上榜，单笔满 20 U 即计入。", "emptyPnl": "还没有钱包报名，成为第一个。", "meLabel": "我的钱包", "meRank": "第 {r} 名", "mePool": "已达平分池门槛", "meSmall": "{n} 笔不足 20 U 未计入", "pnlCount": "已报名", "pnlStart": "起始资金"};
+const TXT = {"cdStart": "距开赛", "cdEnd": "距收官", "d": "天", "h": "时", "m": "分", "stSoon": "开赛后公布", "stLive": "实时更新 · 约每分钟", "stFrozen": "活动已结束 · 榜单已定格", "stStale": "刷新失败 · 显示上次结果", "stError": "暂时无法获取", "pending": "待更新", "colVolume": "有效交易额", "colRoi": "收益率", "tradeTip": "如未自动打开交易页：合约已复制，在 Ave 搜索栏粘贴即可交易", "joinIn": "一键加入社群", "joinInTip": "点击按钮直接进入社群；二维码可分享给好友，用 Ave App 扫码加入。", "joinApp": "如未自动打开社群：请在 Ave App「社交」里搜索 Stoxes.fun 社群", "joinWeb": "未检测到 Ave App：请先安装 Ave App 再入群", "copied": "合约地址已复制", "pnlOutside": "请在 Ave App 内打开本页报名（自动识别当前钱包）", "connect": "连接钱包", "connectTip": "连接要报名的钱包后继续", "connectFail": "没有连接成功，请在弹窗里确认后再试", "walletChanged": "当前钱包已更换，请确认后再点一次", "heroSignup": "报名 PNL 赛", "pnlNoWallet": "没有识别到当前钱包，请确认已登录 Ave App 并切换到要报名的钱包后刷新本页", "walletCopy": "复制", "walletCopied": "钱包地址已复制", "heroVerify": "继续核验报名", "heroDone": "已报名 PNL 赛 ✓", "pnlWallet": "当前钱包", "pnlBtn": "报名 PNL 赛", "pnlStarting": "正在确认是否为新钱包…", "pnlVerify": "核验", "pnlPending": "还差一步：请向当前钱包转入不少于 200 U，到账后点「核验」。核验通过前请勿用它交易。", "pnlBusy": "正在链上核验…", "pnlDone": "报名成功 · 起始资金", "pnlVoided": "已取消资格：", "pnlErr": {"not_new": "这个钱包已有交易记录，请换一个从未发出过交易的新钱包", "low_balance": "钱包资金不足 200 U，当前约 {v} U，请继续转入，到账后再点「核验」", "upcoming": "开赛后开放报名", "closed": "报名已截止", "full": "报名人数已满", "not_app": "请在 Ave App 内打开本页报名", "chain_unavailable": "链上数据暂时读取失败，请稍后再试", "rate": "操作太频繁，请稍后再试", "other": "报名失败，请稍后再试"}, "pnlNoTrade": "暂无有效交易", "emptyLive": "比赛进行中", "emptyVolume": "还没有有效交易上榜，单笔满 20 U 即计入。", "emptyPnl": "还没有钱包报名，成为第一个。", "meLabel": "我的钱包", "meRank": "第 {r} 名", "mePool": "已达平分池门槛", "meSmall": "{n} 笔不足 20 U 未计入", "pnlCount": "已报名", "pnlStart": "起始资金"};
 const VOLUME_TIERS = [[1, 1000], [2, 600], [3, 400], [5, 250], [10, 120], [20, 80], [30, 50], [50, 30]];       // [[该档最后一名, 单人奖励]]
 const PNL_TIERS = [[1, 350], [2, 250], [3, 180], [4, 120], [5, 100]];
 const COMMUNITY_GROUP_ID = '@TGS#_92036223';
@@ -416,7 +416,7 @@ const POOL_PRIZE = 2000, COMMUNITY_PRIZE = 2000;
 
 // 有新版就自动刷新一次（12/23）：网页缓存 10 分钟，Ave App 杀进程也不清，用户会一直看旧版。
 // 每个版本每个页面最多刷一次；读不到版本号、超过 5 秒才返回、存不了标记时都不刷，避免反复刷新或打断操作。
-const BUILD = 'b0b65a840b';
+const BUILD = 'd46751125a';
 (async () => {
   try {
     const t0 = Date.now(), r = await fetch('/version.txt?t=' + t0, { cache: 'no-store', credentials: 'omit' });
@@ -463,7 +463,12 @@ document.querySelector('.lang-switch')?.addEventListener('click', e => { try { l
 
 // ===== 去交易：App 内跳原生 K 线页（沿用 OFT 第二季真机测通的写法），App 外打开 ave.ai 网页 =====
 const UA = navigator.userAgent || '';
-const inAveApp = () => /Ave\.ai|ChainPulse/i.test(navigator.userAgent || '');
+// DApp 方式打开（iOS 路由 isDapp=1，安卓 browser=dapp）：切换语言会丢参数，所以记到会话里
+const dappMode = (() => {
+  const on = /[?&](isDapp=1|browser=dapp)(&|$)/i.test(location.search);
+  try { if (on) sessionStorage.setItem('stoxes-dapp', '1'); return on || sessionStorage.getItem('stoxes-dapp') === '1'; } catch { return on; }
+})();
+const inAveApp = () => /Ave\.ai|ChainPulse/i.test(navigator.userAgent || '') || (dappMode && !!window.ethereum);
 const isMobile = /iPhone|iPad|iPod|Android|HarmonyOS|OpenHarmony/i.test(UA) || (/Macintosh/.test(UA) && navigator.maxTouchPoints > 1);
 const quietCopy = text => { try { navigator.clipboard?.writeText(text).catch(() => {}); } catch {} };
 function openAndWatch(url, wait, onFail) {
@@ -532,6 +537,22 @@ document.addEventListener('click', async e => {
 
 // ===== PNL 赛自助报名（12/21）：Ave App 内自动识别当前钱包，两步：点「报名」登记新钱包 → 转入 ≥200U → 点「核验」通过即报名成功并快照起始资金（12/23 改）=====
 // 取地址沿用 OFT 第二季「我的交易量」的写法：安卓 / 注入对象 getWalletAddress、appGetCache('currentAccount')，iOS 桥接 iosJSAPI。
+const ethWallet = (method = 'eth_accounts', wait = 1500) => Promise.race([   // 标准钱包接口；eth_accounts 不弹窗，eth_requestAccounts 会弹连接确认
+  (async () => { try { const a = await window.ethereum?.request?.({ method }); return /^0x[0-9a-fA-F]{40}$/.test(a?.[0]) ? a[0] : null; } catch { return null; } })(),
+  new Promise(r => setTimeout(() => r(null), wait)),
+]);
+// 当前钱包：普通方式先问 App 桥接，DApp 方式先问标准钱包接口，拿不到再换另一种
+async function getWallet() {
+  return dappMode ? await ethWallet() || await getAppWallet() : await getAppWallet() || await ethWallet();
+}
+// 钱包变了（切换钱包、连接钱包、回到页面）就通知报名框和「我的钱包」
+let appWallet = null;
+function setWallet(a) {
+  if (!a || a.toLowerCase() === appWallet?.toLowerCase()) return false;
+  appWallet = a;
+  document.dispatchEvent(new CustomEvent('ave-wallet'));
+  return true;
+}
 function getAppWallet() {
   const pick = v => { const m = String(v && typeof v === 'object' ? JSON.stringify(v) : v || '').match(/0x[0-9a-fA-F]{40}/); return m ? m[0] : null; };
   return new Promise(resolve => {
@@ -563,20 +584,27 @@ function getAppWallet() {
   const errText = (code, v) => (TXT.pnlErr[code] || TXT.pnlErr.other).replace('{v}', v == null ? '—' : fmt2.format(v));
   const done = m => m.voided ? el('p', 'err', TXT.pnlVoided + (document.documentElement.lang === 'en' ? '' : m.voidReason || '')) : el('p', 'ok', TXT.pnlDone + ' ' + usd(m.startValue));
   // 首屏按钮跟着报名进度走：报名 → 继续核验 → 已报名
-  const hero = m => { const h = document.getElementById('hero-signup'); if (m?.registered && !m.voided) h.textContent = TXT.heroDone; else if (m?.pending) h.textContent = TXT.heroVerify; };
-  if (!inAveApp()) return show(el('p', 'join-tip', TXT.pnlOutside));
-  getAppWallet().then(async function check(addr) {
-    if (!addr) return show(el('p', 'join-tip', TXT.pnlNoWallet));
+  const hero = m => { const h = document.getElementById('hero-signup'); h.textContent = m?.registered && !m.voided ? TXT.heroDone : m?.pending ? TXT.heroVerify : TXT.heroSignup; };
+  const noWallet = () => {
+    const msg = el('p', 'join-tip', TXT.pnlNoWallet);
+    if (!window.ethereum) return show(msg);
+    const btn = el('button', 'btn btn-cta', TXT.connect);
+    btn.type = 'button'; msg.textContent = TXT.connectTip;
+    btn.addEventListener('click', async () => { btn.disabled = true; if (!setWallet(await ethWallet('eth_requestAccounts', 60000))) { btn.disabled = false; msg.className = 'err'; msg.textContent = TXT.connectFail; } });
+    show(btn, msg);
+  };
+  async function check(addr) {
     const wallet = el('button', 'wallet', TXT.pnlWallet + ' ' + addr.slice(0, 6) + '…' + addr.slice(-4));   // 点一下复制完整地址
     wallet.type = 'button'; wallet.dataset.copy = addr; wallet.dataset.copied = TXT.walletCopied;
     wallet.append(el('i', '', TXT.walletCopy));
     let st = null;
     try { st = await (await fetch(PNL_API + '?address=' + addr, { cache: 'no-store', credentials: 'omit' })).json(); } catch {}
+    if (addr !== appWallet) return;   // 查询期间换了钱包，以新钱包为准
     hero(st?.mine);
     if (st?.mine?.registered) return show(wallet, done(st.mine));
     if (st && st.phase !== 'open') {
       // 开赛前就停在本页的人：到点自动出现报名按钮（随机错开几秒，避免同一秒涌进来）
-      if (st.phase === 'upcoming') setTimeout(() => check(addr), Math.max(startsAt - Date.now(), 0) + 2000 + Math.random() * 8000);
+      if (st.phase === 'upcoming') setTimeout(() => { if (addr === appWallet) check(addr); }, Math.max(startsAt - Date.now(), 0) + 2000 + Math.random() * 8000);
       return show(wallet, el('p', 'join-tip', errText(st.phase)));
     }
     // 已登记（服务器记着，出去转账再回来也在）→ 显示转入说明和「核验」；否则显示「报名」
@@ -586,6 +614,7 @@ function getAppWallet() {
     const msg = el('p', 'join-tip', pending ? TXT.pnlPending : null);
     btn.addEventListener('click', async () => {
       btn.disabled = true; msg.className = 'join-tip'; msg.textContent = pending ? TXT.pnlBusy : TXT.pnlStarting;
+      if (setWallet(await getWallet())) return showToast(TXT.walletChanged);   // 点之前换过钱包：先切到新钱包让用户看清，不替旧钱包报名
       try {
         const res = await fetch(PNL_API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ address: addr, action: pending ? 'verify' : 'start' }), credentials: 'omit' });
         const j = await res.json().catch(() => ({}));
@@ -596,7 +625,15 @@ function getAppWallet() {
       btn.disabled = false;
     });
     show(wallet, btn, msg);
-  });
+  }
+  document.addEventListener('ave-wallet', () => check(appWallet));
+  (async () => {
+    for (let i = 0; dappMode && !window.ethereum && i < 10; i++) await new Promise(r => setTimeout(r, 200));   // 钱包接口可能晚一点才注入
+    if (!inAveApp()) return show(el('p', 'join-tip', TXT.pnlOutside));
+    if (!setWallet(await getWallet()) && !appWallet) noWallet();
+    try { window.ethereum?.on?.('accountsChanged', async () => setWallet(await getWallet())); } catch {}
+    document.addEventListener('visibilitychange', async () => { if (!document.hidden) setWallet(await getWallet()); });
+  })();
 })();
 
 // App 外显示下载条
@@ -711,7 +748,7 @@ function getAppWallet() {
   async function refreshMe(addr) {
     try {
       const j = await (await fetch(LEADERBOARD_API_URL + '/me?address=' + addr, { cache: 'no-store', credentials: 'omit' })).json();
-      if (j.status !== 1) return;
+      if (j.status !== 1 || addr !== appWallet) return;
       const d = j.data, box = document.getElementById('my-volume');
       box.textContent = TXT.meLabel + ' ' + d.address.slice(0, 6) + '…' + d.address.slice(-4) + ' · ' + TXT.colVolume + ' ' + usd(d.volume)
         + (d.rank ? ' · ' + TXT.meRank.replace('{r}', d.rank) : '') + (d.pool_qualified ? ' · ' + TXT.mePool : '')
@@ -719,7 +756,10 @@ function getAppWallet() {
       box.hidden = false;
     } catch {}
   }
-  if (inAveApp() && startsAt != null) getAppWallet().then(a => { if (a) { const tick = () => { if (!document.hidden && Date.now() >= startsAt) refreshMe(a); }; tick(); setInterval(tick, 60000); } });
+  if (startsAt != null) {
+    const tick = () => { if (appWallet && !document.hidden && Date.now() >= startsAt) refreshMe(appWallet); };
+    document.addEventListener('ave-wallet', tick); tick(); setInterval(tick, 60000);
+  }
   refresh();
   setInterval(() => { if (!document.hidden && !(endsAt && Date.now() > endsAt + 1800000)) refresh(); }, 30000);
 })();

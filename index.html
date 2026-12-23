@@ -406,7 +406,7 @@ const START_AT = '2026-12-23T14:00:00+08:00';           // 例 '2026-12-29T14:00
 const DURATION_DAYS = 7;                    // 7 天，第 8 天 00:00 收官（14:00 开赛时实际 7 天 10 小时，以 END_AT 为准）
 const END_AT = '2026-12-30T00:00:00+08:00';
 const LEADERBOARD_API_URL = 'https://studio.ave.ai/stoxes-board'; // studio 中转；空 = 开赛后公布
-const TXT = {"cdStart": "Starts in", "cdEnd": "Ends in", "d": "d", "h": "h", "m": "m", "stSoon": "Opens at launch", "stLive": "Live · about every minute", "stFrozen": "Ended · leaderboard final", "stStale": "Refresh failed · showing last result", "stError": "Unavailable right now", "pending": "Pending", "colVolume": "Eligible volume", "colRoi": "ROI", "tradeTip": "If the trade page did not open: the CA is copied, paste it into the Ave search bar", "joinIn": "Join the Community", "joinInTip": "Tap to go straight to the community. Share the QR code with friends to scan in the Ave App.", "joinApp": "If the community did not open: search for Stoxes.fun under Social in the Ave App", "joinWeb": "Ave App not detected: please install the Ave App first", "copied": "Contract address copied", "pnlOutside": "Open this page in the Ave App to sign up (your wallet is detected automatically)", "pnlNoWallet": "No wallet detected. Make sure you are logged in to the Ave App, switch to the wallet you want to enter, then reload", "walletCopy": "Copy", "walletCopied": "Wallet address copied", "heroVerify": "Verify Sign-Up", "heroDone": "Signed Up ✓", "pnlWallet": "Current wallet", "pnlBtn": "Sign Up for PnL Challenge", "pnlStarting": "Checking that this wallet is new…", "pnlVerify": "Verify", "pnlPending": "One more step: deposit at least $200 to this wallet, then tap Verify once it arrives. Do not trade with it before verification passes.", "pnlBusy": "Checking on-chain…", "pnlDone": "Signed up · Starting balance", "pnlVoided": "Disqualified for breaking the PnL Challenge rules", "pnlErr": {"not_new": "This wallet already has transactions. Please use a brand-new wallet", "low_balance": "Balance below $200 (about ${v} now). Deposit more, then tap Verify again", "upcoming": "Sign-up opens when the campaign starts", "closed": "Sign-up has closed", "full": "Sign-up is full", "not_app": "Please open this page in the Ave App", "chain_unavailable": "Could not read on-chain data. Please try again shortly", "rate": "Too many attempts. Please wait a moment", "other": "Sign-up failed. Please try again"}, "pnlNoTrade": "No eligible trade yet", "emptyLive": "Now live", "emptyVolume": "No eligible trades yet. Trades of $20 or more count.", "emptyPnl": "No wallets signed up yet. Be the first.", "meLabel": "My wallet", "meRank": "Rank #{r}", "mePool": "Qualified for the Milestone Pool", "meSmall": "{n} trade(s) under $20 not counted", "pnlCount": "Signed up", "pnlStart": "Starting balance"};
+const TXT = {"cdStart": "Starts in", "cdEnd": "Ends in", "d": "d", "h": "h", "m": "m", "stSoon": "Opens at launch", "stLive": "Live · about every minute", "stFrozen": "Ended · leaderboard final", "stStale": "Refresh failed · showing last result", "stError": "Unavailable right now", "pending": "Pending", "colVolume": "Eligible volume", "colRoi": "ROI", "tradeTip": "If the trade page did not open: the CA is copied, paste it into the Ave search bar", "joinIn": "Join the Community", "joinInTip": "Tap to go straight to the community. Share the QR code with friends to scan in the Ave App.", "joinApp": "If the community did not open: search for Stoxes.fun under Social in the Ave App", "joinWeb": "Ave App not detected: please install the Ave App first", "copied": "Contract address copied", "pnlOutside": "Open this page in the Ave App to sign up (your wallet is detected automatically)", "connect": "Connect Wallet", "connectTip": "Connect the wallet you want to sign up with", "connectFail": "Not connected. Please approve the request and try again", "walletChanged": "Your wallet has changed. Check it, then tap again", "heroSignup": "Sign Up for PnL", "pnlNoWallet": "No wallet detected. Make sure you are logged in to the Ave App, switch to the wallet you want to enter, then reload", "walletCopy": "Copy", "walletCopied": "Wallet address copied", "heroVerify": "Verify Sign-Up", "heroDone": "Signed Up ✓", "pnlWallet": "Current wallet", "pnlBtn": "Sign Up for PnL Challenge", "pnlStarting": "Checking that this wallet is new…", "pnlVerify": "Verify", "pnlPending": "One more step: deposit at least $200 to this wallet, then tap Verify once it arrives. Do not trade with it before verification passes.", "pnlBusy": "Checking on-chain…", "pnlDone": "Signed up · Starting balance", "pnlVoided": "Disqualified for breaking the PnL Challenge rules", "pnlErr": {"not_new": "This wallet already has transactions. Please use a brand-new wallet", "low_balance": "Balance below $200 (about ${v} now). Deposit more, then tap Verify again", "upcoming": "Sign-up opens when the campaign starts", "closed": "Sign-up has closed", "full": "Sign-up is full", "not_app": "Please open this page in the Ave App", "chain_unavailable": "Could not read on-chain data. Please try again shortly", "rate": "Too many attempts. Please wait a moment", "other": "Sign-up failed. Please try again"}, "pnlNoTrade": "No eligible trade yet", "emptyLive": "Now live", "emptyVolume": "No eligible trades yet. Trades of $20 or more count.", "emptyPnl": "No wallets signed up yet. Be the first.", "meLabel": "My wallet", "meRank": "Rank #{r}", "mePool": "Qualified for the Milestone Pool", "meSmall": "{n} trade(s) under $20 not counted", "pnlCount": "Signed up", "pnlStart": "Starting balance"};
 const VOLUME_TIERS = [[1, 1000], [2, 600], [3, 400], [5, 250], [10, 120], [20, 80], [30, 50], [50, 30]];       // [[该档最后一名, 单人奖励]]
 const PNL_TIERS = [[1, 350], [2, 250], [3, 180], [4, 120], [5, 100]];
 const COMMUNITY_GROUP_ID = '@TGS#_92036223';
@@ -416,7 +416,7 @@ const POOL_PRIZE = 2000, COMMUNITY_PRIZE = 2000;
 
 // 有新版就自动刷新一次（12/23）：网页缓存 10 分钟，Ave App 杀进程也不清，用户会一直看旧版。
 // 每个版本每个页面最多刷一次；读不到版本号、超过 5 秒才返回、存不了标记时都不刷，避免反复刷新或打断操作。
-const BUILD = 'b0b65a840b';
+const BUILD = 'd46751125a';
 (async () => {
   try {
     const t0 = Date.now(), r = await fetch('/version.txt?t=' + t0, { cache: 'no-store', credentials: 'omit' });
@@ -463,7 +463,12 @@ document.querySelector('.lang-switch')?.addEventListener('click', e => { try { l
 
 // ===== 去交易：App 内跳原生 K 线页（沿用 OFT 第二季真机测通的写法），App 外打开 ave.ai 网页 =====
 const UA = navigator.userAgent || '';
-const inAveApp = () => /Ave\.ai|ChainPulse/i.test(navigator.userAgent || '');
+// DApp 方式打开（iOS 路由 isDapp=1，安卓 browser=dapp）：切换语言会丢参数，所以记到会话里
+const dappMode = (() => {
+  const on = /[?&](isDapp=1|browser=dapp)(&|$)/i.test(location.search);
+  try { if (on) sessionStorage.setItem('stoxes-dapp', '1'); return on || sessionStorage.getItem('stoxes-dapp') === '1'; } catch { return on; }
+})();
+const inAveApp = () => /Ave\.ai|ChainPulse/i.test(navigator.userAgent || '') || (dappMode && !!window.ethereum);
 const isMobile = /iPhone|iPad|iPod|Android|HarmonyOS|OpenHarmony/i.test(UA) || (/Macintosh/.test(UA) && navigator.maxTouchPoints > 1);
 const quietCopy = text => { try { navigator.clipboard?.writeText(text).catch(() => {}); } catch {} };
 function openAndWatch(url, wait, onFail) {
@@ -532,6 +537,22 @@ document.addEventListener('click', async e => {
 
 // ===== PNL 赛自助报名（12/21）：Ave App 内自动识别当前钱包，两步：点「报名」登记新钱包 → 转入 ≥200U → 点「核验」通过即报名成功并快照起始资金（12/23 改）=====
 // 取地址沿用 OFT 第二季「我的交易量」的写法：安卓 / 注入对象 getWalletAddress、appGetCache('currentAccount')，iOS 桥接 iosJSAPI。
+const ethWallet = (method = 'eth_accounts', wait = 1500) => Promise.race([   // 标准钱包接口；eth_accounts 不弹窗，eth_requestAccounts 会弹连接确认
+  (async () => { try { const a = await window.ethereum?.request?.({ method }); return /^0x[0-9a-fA-F]{40}$/.test(a?.[0]) ? a[0] : null; } catch { return null; } })(),
+  new Promise(r => setTimeout(() => r(null), wait)),
+]);
+// 当前钱包：普通方式先问 App 桥接，DApp 方式先问标准钱包接口，拿不到再换另一种
+async function getWallet() {
+  return dappMode ? await ethWallet() || await getAppWallet() : await getAppWallet() || await ethWallet();
+}
+// 钱包变了（切换钱包、连接钱包、回到页面）就通知报名框和「我的钱包」
+let appWallet = null;
+function setWallet(a) {
+  if (!a || a.toLowerCase() === appWallet?.toLowerCase()) return false;
+  appWallet = a;
+  document.dispatchEvent(new CustomEvent('ave-wallet'));
+  return true;
+}
 function getAppWallet() {
   const pick = v => { const m = String(v && typeof v === 'object' ? JSON.stringify(v) : v || '').match(/0x[0-9a-fA-F]{40}/); return m ? m[0] : null; };
   return new Promise(resolve => {
@@ -563,20 +584,27 @@ function getAppWallet() {
   const errText = (code, v) => (TXT.pnlErr[code] || TXT.pnlErr.other).replace('{v}', v == null ? '—' : fmt2.format(v));
   const done = m => m.voided ? el('p', 'err', TXT.pnlVoided + (document.documentElement.lang === 'en' ? '' : m.voidReason || '')) : el('p', 'ok', TXT.pnlDone + ' ' + usd(m.startValue));
   // 首屏按钮跟着报名进度走：报名 → 继续核验 → 已报名
-  const hero = m => { const h = document.getElementById('hero-signup'); if (m?.registered && !m.voided) h.textContent = TXT.heroDone; else if (m?.pending) h.textContent = TXT.heroVerify; };
-  if (!inAveApp()) return show(el('p', 'join-tip', TXT.pnlOutside));
-  getAppWallet().then(async function check(addr) {
-    if (!addr) return show(el('p', 'join-tip', TXT.pnlNoWallet));
+  const hero = m => { const h = document.getElementById('hero-signup'); h.textContent = m?.registered && !m.voided ? TXT.heroDone : m?.pending ? TXT.heroVerify : TXT.heroSignup; };
+  const noWallet = () => {
+    const msg = el('p', 'join-tip', TXT.pnlNoWallet);
+    if (!window.ethereum) return show(msg);
+    const btn = el('button', 'btn btn-cta', TXT.connect);
+    btn.type = 'button'; msg.textContent = TXT.connectTip;
+    btn.addEventListener('click', async () => { btn.disabled = true; if (!setWallet(await ethWallet('eth_requestAccounts', 60000))) { btn.disabled = false; msg.className = 'err'; msg.textContent = TXT.connectFail; } });
+    show(btn, msg);
+  };
+  async function check(addr) {
     const wallet = el('button', 'wallet', TXT.pnlWallet + ' ' + addr.slice(0, 6) + '…' + addr.slice(-4));   // 点一下复制完整地址
     wallet.type = 'button'; wallet.dataset.copy = addr; wallet.dataset.copied = TXT.walletCopied;
     wallet.append(el('i', '', TXT.walletCopy));
     let st = null;
     try { st = await (await fetch(PNL_API + '?address=' + addr, { cache: 'no-store', credentials: 'omit' })).json(); } catch {}
+    if (addr !== appWallet) return;   // 查询期间换了钱包，以新钱包为准
     hero(st?.mine);
     if (st?.mine?.registered) return show(wallet, done(st.mine));
     if (st && st.phase !== 'open') {
       // 开赛前就停在本页的人：到点自动出现报名按钮（随机错开几秒，避免同一秒涌进来）
-      if (st.phase === 'upcoming') setTimeout(() => check(addr), Math.max(startsAt - Date.now(), 0) + 2000 + Math.random() * 8000);
+      if (st.phase === 'upcoming') setTimeout(() => { if (addr === appWallet) check(addr); }, Math.max(startsAt - Date.now(), 0) + 2000 + Math.random() * 8000);
       return show(wallet, el('p', 'join-tip', errText(st.phase)));
     }
     // 已登记（服务器记着，出去转账再回来也在）→ 显示转入说明和「核验」；否则显示「报名」
@@ -586,6 +614,7 @@ function getAppWallet() {
     const msg = el('p', 'join-tip', pending ? TXT.pnlPending : null);
     btn.addEventListener('click', async () => {
       btn.disabled = true; msg.className = 'join-tip'; msg.textContent = pending ? TXT.pnlBusy : TXT.pnlStarting;
+      if (setWallet(await getWallet())) return showToast(TXT.walletChanged);   // 点之前换过钱包：先切到新钱包让用户看清，不替旧钱包报名
       try {
         const res = await fetch(PNL_API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ address: addr, action: pending ? 'verify' : 'start' }), credentials: 'omit' });
         const j = await res.json().catch(() => ({}));
@@ -596,7 +625,15 @@ function getAppWallet() {
       btn.disabled = false;
     });
     show(wallet, btn, msg);
-  });
+  }
+  document.addEventListener('ave-wallet', () => check(appWallet));
+  (async () => {
+    for (let i = 0; dappMode && !window.ethereum && i < 10; i++) await new Promise(r => setTimeout(r, 200));   // 钱包接口可能晚一点才注入
+    if (!inAveApp()) return show(el('p', 'join-tip', TXT.pnlOutside));
+    if (!setWallet(await getWallet()) && !appWallet) noWallet();
+    try { window.ethereum?.on?.('accountsChanged', async () => setWallet(await getWallet())); } catch {}
+    document.addEventListener('visibilitychange', async () => { if (!document.hidden) setWallet(await getWallet()); });
+  })();
 })();
 
 // App 外显示下载条
@@ -711,7 +748,7 @@ function getAppWallet() {
   async function refreshMe(addr) {
     try {
       const j = await (await fetch(LEADERBOARD_API_URL + '/me?address=' + addr, { cache: 'no-store', credentials: 'omit' })).json();
-      if (j.status !== 1) return;
+      if (j.status !== 1 || addr !== appWallet) return;
       const d = j.data, box = document.getElementById('my-volume');
       box.textContent = TXT.meLabel + ' ' + d.address.slice(0, 6) + '…' + d.address.slice(-4) + ' · ' + TXT.colVolume + ' ' + usd(d.volume)
         + (d.rank ? ' · ' + TXT.meRank.replace('{r}', d.rank) : '') + (d.pool_qualified ? ' · ' + TXT.mePool : '')
@@ -719,7 +756,10 @@ function getAppWallet() {
       box.hidden = false;
     } catch {}
   }
-  if (inAveApp() && startsAt != null) getAppWallet().then(a => { if (a) { const tick = () => { if (!document.hidden && Date.now() >= startsAt) refreshMe(a); }; tick(); setInterval(tick, 60000); } });
+  if (startsAt != null) {
+    const tick = () => { if (appWallet && !document.hidden && Date.now() >= startsAt) refreshMe(appWallet); };
+    document.addEventListener('ave-wallet', tick); tick(); setInterval(tick, 60000);
+  }
   refresh();
   setInterval(() => { if (!document.hidden && !(endsAt && Date.now() > endsAt + 1800000)) refresh(); }, 30000);
 })();
