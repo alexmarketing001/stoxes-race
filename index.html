@@ -305,7 +305,7 @@ footer .links{margin-left:auto;display:flex;gap:16px}
     </section>
 
     <section id="rewards" class="panel" aria-labelledby="rewards-title">
-      <div class="panel-head"><div><h2 id="rewards-title">Rewards</h2><p>All four run at the same time and can be won together (see the Milestone Pool note below)</p></div></div>
+      <div class="panel-head"><div><h2 id="rewards-title">Rewards</h2><p>All four rewards run at the same time. You can win more than one</p></div></div>
       <div class="panel-body">
         <div class="overview">
           <div class="ov"><small>Reward 1</small><h3>Volume Leaderboard</h3><b>$5,000</b><p>Ranked by eligible volume, top 50 win</p></div>
@@ -337,7 +337,7 @@ footer .links{margin-left:auto;display:flex;gap:16px}
 
         <div class="act" id="act-pool">
           <div class="act-head"><span class="act-tag">Reward 3</span><h3>Volume Milestone Pool</h3><span class="amt">$2,000</span></div>
-          <p class="act-desc">Reach <strong>$300</strong> in eligible volume during the campaign and split $2,000 equally with everyone who qualifies. The top 50 on the leaderboard are already rewarded and are not included.</p>
+          <p class="act-desc">Reach <strong>$300</strong> in eligible volume during the campaign and split $2,000 equally with everyone who qualifies. Leaderboard winners who qualify also get a share.</p>
           <div class="live" id="live-pool"><div><b class="live-n">—</b><span>Qualified so far</span></div><div><b class="live-each">—</b><span>Est. share each</span></div><p>Updates live after launch. Final numbers follow the post-campaign review</p></div>
         </div>
 
@@ -416,7 +416,7 @@ const POOL_PRIZE = 2000, COMMUNITY_PRIZE = 2000;
 
 // 有新版就自动刷新一次（12/23）：网页缓存 10 分钟，Ave App 杀进程也不清，用户会一直看旧版。
 // 每个版本每个页面最多刷一次；读不到版本号、超过 5 秒才返回、存不了标记时都不刷，避免反复刷新或打断操作。
-const BUILD = 'd46751125a';
+const BUILD = '0399588bfe';
 (async () => {
   try {
     const t0 = Date.now(), r = await fetch('/version.txt?t=' + t0, { cache: 'no-store', credentials: 'omit' });
