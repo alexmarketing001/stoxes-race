@@ -414,6 +414,22 @@ const PNL_API = 'https://studio.ave.ai/stoxes-pnl';
 const POOL_PRIZE = 2000, COMMUNITY_PRIZE = 2000;
 // ====================================
 
+// 有新版就自动刷新一次（12/23）：网页缓存 10 分钟，Ave App 杀进程也不清，用户会一直看旧版。
+// 每个版本每个页面最多刷一次；读不到版本号、超过 5 秒才返回、存不了标记时都不刷，避免反复刷新或打断操作。
+const BUILD = 'b0b65a840b';
+(async () => {
+  try {
+    const t0 = Date.now(), r = await fetch('/version.txt?t=' + t0, { cache: 'no-store', credentials: 'omit' });
+    const v = r.ok ? (await r.text()).trim() : '';
+    if (!/^[0-9a-f]{10}$/.test(v) || v === BUILD || Date.now() - t0 > 5000) return;
+    const u = new URL(location.href), key = 'stoxes-v-' + u.pathname;
+    if (u.searchParams.get('v') === v || sessionStorage.getItem(key) === v) return;
+    sessionStorage.setItem(key, v);
+    u.searchParams.set('v', v);
+    location.replace(u.href);
+  } catch {}
+})();
+
 const startsAt = START_AT ? Date.parse(START_AT) : null;
 const endsAt = END_AT ? Date.parse(END_AT) : (startsAt == null ? null : startsAt + DURATION_DAYS * 86400000);
 const fmtN = new Intl.NumberFormat('en-US');
