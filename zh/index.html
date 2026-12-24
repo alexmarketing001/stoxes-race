@@ -221,7 +221,7 @@ table{border-collapse:collapse;width:100%}
 .board-table .pending{color:var(--dim)}
 .empty{margin:14px 28px 0;padding:18px;text-align:center;color:var(--muted);border:1px dashed var(--line2);border-radius:12px}
 .empty h3{color:var(--text);font-size:18px;margin-bottom:6px}
-.ban{margin:0;padding:14px 28px;font-size:15px;line-height:1.55;background:rgba(255,92,92,.08);border-bottom:1px solid var(--line);color:var(--text)}.ban b{color:var(--red);margin-right:6px}
+.ban{margin:0;padding:14px 28px;font-size:15px;line-height:1.55;background:rgba(255,92,92,.08);border-bottom:1px solid var(--line);color:var(--text)}.ban[hidden]{display:none}.ban b{color:var(--red);margin-right:6px}
 .voided{padding:18px 28px;border-top:1px solid var(--line)}.voided[hidden]{display:none}.voided h3{font-size:16px;color:var(--red)}
 .voided ul{list-style:none;margin:8px 0 0;padding:0}.voided li{display:flex;flex-wrap:wrap;gap:2px 14px;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px;color:var(--muted)}.voided li span:first-child{font-family:var(--mono);color:var(--text)}
 .voided p{margin-top:12px;font-size:15px;line-height:1.55;color:var(--muted)}.voided a{color:var(--em);font-weight:700;white-space:nowrap}
@@ -419,7 +419,7 @@ footer .links{margin-left:auto;display:flex;gap:16px}
       <div class="panel-head"><div><h2 id="board-title">实时榜单</h2><p>只统计 Stoxes.fun 发射代币的有效交易，约每分钟更新</p></div></div>
       <div class="board-meta"><span class="status" id="data-status" data-state="loading" role="status" aria-live="polite">开赛后公布</span><span>最近刷新：<time id="updated-at">—</time></span><span class="countdown" id="countdown" hidden></span></div>
       <div class="tabs" role="tablist"><button type="button" class="tab" role="tab" aria-selected="true" data-board="volume">交易量排行榜</button><button type="button" class="tab" role="tab" aria-selected="false" data-board="pnl">PNL 收益率赛</button></div>
-      <p class="ban"><b>严禁报名后转入或转出资金！</b>PNL 赛报名钱包在报名成功后，转入或转出任何资金，一律取消 PNL 赛资格并公示。请在点「核验」前一次性转够本金。</p>
+      <p class="ban" id="pnl-ban" hidden><b>严禁报名后转入或转出资金！</b>PNL 赛报名钱包在报名成功后，转入或转出任何资金，一律取消 PNL 赛资格并公示。请在点「核验」前一次性转够本金。</p>
       <div class="empty" id="empty"><h3 id="empty-title">活动尚未开始</h3><p id="empty-desc">开赛后榜单自动更新，敬请关注。</p></div>
       <div class="board-scroll" tabindex="0">
         <table class="board-table" id="board-table">
@@ -480,7 +480,7 @@ const POOL_PRIZE = 2000, COMMUNITY_PRIZE = 2000;
 
 // 有新版就自动刷新一次（12/23）：网页缓存 10 分钟，Ave App 杀进程也不清，用户会一直看旧版。
 // 每个版本每个页面最多刷一次；读不到版本号、超过 5 秒才返回、存不了标记时都不刷，避免反复刷新或打断操作。
-const BUILD = 'f68fc5b2ae';
+const BUILD = 'fbca54e982';
 (async () => {
   try {
     const t0 = Date.now(), r = await fetch('/version.txt?t=' + t0, { cache: 'no-store', credentials: 'omit' });
@@ -776,7 +776,7 @@ function getAppWallet() {
     const list = snapshot ? (snapshot[current] || []) : [];
     // 底部汇总跟着标签走：PNL 榜只说报名钱包（12/23 Alex）
     document.getElementById('foot-volume').hidden = current === 'pnl';
-    document.getElementById('foot-pnl').hidden = current !== 'pnl';
+    document.getElementById('foot-pnl').hidden = document.getElementById('pnl-ban').hidden = current !== 'pnl';
     if (snapshot || signups) {
       const all = snapshot?.pnl || [], on = all.filter(x => x.rank), top = on.find(x => x.rank === 1);
       document.getElementById('pnl-signed').textContent = fmtN.format(all.length || signups?.length || 0);
