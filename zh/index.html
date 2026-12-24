@@ -464,7 +464,7 @@ const START_AT = '2026-12-23T14:00:00+08:00';           // 例 '2026-12-29T14:00
 const DURATION_DAYS = 7;                    // 7 天，第 8 天 00:00 收官（14:00 开赛时实际 7 天 10 小时，以 END_AT 为准）
 const END_AT = '2026-12-30T00:00:00+08:00';
 const LEADERBOARD_API_URL = 'https://studio.ave.ai/stoxes-board'; // studio 中转；空 = 开赛后公布
-const TXT = {"cdStart": "距开赛", "cdEnd": "距收官", "d": "天", "h": "时", "m": "分", "stSoon": "开赛后公布", "stLive": "实时更新 · 约每分钟", "stFrozen": "活动已结束 · 榜单已定格", "stStale": "刷新失败 · 显示上次结果", "stError": "暂时无法获取", "pending": "待更新", "colVolume": "有效交易额", "colRoi": "收益率", "tradeTip": "如未自动打开交易页：合约已复制，在 Ave 搜索栏粘贴即可交易", "joinIn": "一键加入社群", "joinInTip": "点击按钮直接进入社群；二维码可分享给好友，用 Ave App 扫码加入。", "joinApp": "如未自动打开社群：请在 Ave App「社交」里搜索 Stoxes.fun 社群", "joinWeb": "未检测到 Ave App：请先安装 Ave App 再入群", "copied": "合约地址已复制", "pnlOutside": "请在 Ave App 内打开本页报名（自动识别当前钱包）", "connect": "连接钱包", "connectTip": "连接要报名的钱包后继续", "connectFail": "没有连接成功，请在弹窗里确认后再试", "walletChanged": "当前钱包已更换，请确认后再点一次", "heroSignup": "报名 PNL 赛", "pnlNoWallet": "没有识别到当前钱包，请确认已登录 Ave App 并切换到要报名的钱包后刷新本页", "walletCopy": "复制", "walletCopied": "钱包地址已复制", "heroVerify": "继续核验报名", "heroDone": "已报名 PNL 赛 ✓", "pnlWallet": "当前钱包", "pnlBtn": "报名 PNL 赛", "pnlStarting": "正在确认是否为新钱包…", "pnlVerify": "核验", "pnlPending": "还差一步：请向当前钱包转入不少于 200 U，到账后点「核验」。核验通过前请勿用它交易。", "pnlBusy": "正在链上核验…", "pnlDone": "报名成功 · 起始资金", "pnlVoided": "已取消资格：", "pnlErr": {"not_new": "这个钱包已有交易记录，请换一个从未发出过交易的新钱包", "low_balance": "钱包资金不足 200 U，当前约 {v} U，请继续转入，到账后再点「核验」", "upcoming": "开赛后开放报名", "closed": "报名已截止", "full": "报名人数已满", "not_app": "请在 Ave App 内打开本页报名", "chain_unavailable": "链上数据暂时读取失败，请稍后再试", "rate": "操作太频繁，请稍后再试", "other": "报名失败，请稍后再试"}, "pnlNoTrade": "暂无有效交易", "emptyLive": "比赛进行中", "emptyVolume": "还没有有效交易上榜，单笔满 20 U 即计入。", "emptyPnl": "还没有钱包报名，成为第一个。", "shareApp": "分享活动到社群", "shareCopied": "活动文案和链接已复制，粘贴到社群即可", "shareOpening": "活动文案已复制，正在打开社群：进群后在输入框长按粘贴发送", "shareFail": "文案已复制：请在 Ave App 底部进入「社交」，选择社群后粘贴发送", "shareText": "🔥 Ave × Stoxes.fun 交易大赛进行中！\n总奖池 10,000 U，在 Ave 交易 Stoxes.fun 发射的代币即自动参赛，单笔满 20 U 计入，12/30 00:00（UTC+8）截止\n活动详情和实时榜单 👉 ", "meRank": "第 {r} 名", "meNoRank": "未上榜", "meSmall": "另有 {n} 笔不足 20 U，未计入。", "meTag": "我", "meIn": "已达标", "meOut": "未达标", "meBar": "预计奖励", "meNextFull": "再交易约 {v} 即可进入前 50 名", "meNextOpen": "单笔交易满 {v} 即可上榜，前 50 名还有 {n} 个名额", "meNextTop": "当前第 1 名，保持住就能拿下冠军奖金", "meNextUp": "再交易约 {v} 可升到第 {r} 名，排行榜奖励变为 {p}", "meNote": "按当前排名和达标人数估算，会随时变化；最终以活动结束后复核为准。", "meA1": "交易量排行榜", "meA1no": "前 50 名有奖", "meA3": "达标平分池", "meA3yes": "已达标，当前 {n} 人平分", "meA3no": "再交易 {v} 即可参与平分", "meA2": "PNL 收益率赛", "meA2none": "这个钱包没有报名", "meA2idle": "已报名，完成 1 笔有效交易后参与排名", "meA4": "Ave 社群激励", "meA4yes": "交易额已满 50 U。已进群的无需再操作，留到收官即可平分；进群情况由系统统一核验", "meA4in": "已达标，当前 {n} 人平分，留在群内到收官", "meA4inWait": "交易额和进群都已完成，留在群内到收官即可平分", "meA4inTag": "已达标", "meA4out": "交易额已满 50 U，加入社群并留到收官即可平分。刚进群的约 10 分钟后更新", "meA4outTag": "需进群", "meA4noIn": "已进群，再交易 {v} 即可平分", "meA4no": "再交易 {v} 并加入社群即可平分", "meA4tag": "交易达标", "meHint": "粘贴要查询的钱包地址", "meBad": "地址格式不对，应为 0x 开头的 42 位地址", "meLoading": "正在查询…", "meFail": "暂时查不到，请稍后再试", "pnlCount": "已报名", "pnlStart": "起始资金"};
+const TXT = {"cdStart": "距开赛", "cdEnd": "距收官", "d": "天", "h": "时", "m": "分", "stSoon": "开赛后公布", "stLive": "实时更新 · 约每分钟", "stFrozen": "活动已结束 · 榜单已定格", "stStale": "刷新失败 · 显示上次结果", "stError": "暂时无法获取", "pending": "待更新", "colVolume": "有效交易额", "colRoi": "收益率", "tradeTip": "如未自动打开交易页：合约已复制，在 Ave 搜索栏粘贴即可交易", "joinIn": "一键加入社群", "joinInTip": "点击按钮直接进入社群；二维码可分享给好友，用 Ave App 扫码加入。", "joinApp": "如未自动打开社群：请在 Ave App「社交」里搜索 Stoxes.fun 社群", "joinWeb": "未检测到 Ave App：请先安装 Ave App 再入群", "copied": "合约地址已复制", "pnlOutside": "请在 Ave App 内打开本页报名（自动识别当前钱包）", "connect": "连接钱包", "connectTip": "连接要报名的钱包后继续", "connectFail": "没有连接成功，请在弹窗里确认后再试", "walletChanged": "当前钱包已更换，请确认后再点一次", "heroSignup": "报名 PNL 赛", "pnlNoWallet": "没有识别到当前钱包，请确认已登录 Ave App 并切换到要报名的钱包后刷新本页", "walletCopy": "复制", "walletCopied": "钱包地址已复制", "heroVerify": "继续核验报名", "heroDone": "已报名 PNL 赛 ✓", "pnlWallet": "当前钱包", "pnlBtn": "报名 PNL 赛", "pnlStarting": "正在确认是否为新钱包…", "pnlVerify": "核验", "pnlPending": "还差一步：请向当前钱包转入不少于 200 U，到账后点「核验」。核验通过前请勿用它交易。", "pnlBusy": "正在链上核验…", "pnlDone": "报名成功 · 起始资金", "pnlVoided": "已取消资格：", "pnlErr": {"not_new": "这个钱包已有交易记录，请换一个从未发出过交易的新钱包", "low_balance": "钱包资金不足 200 U，当前约 {v} U，请继续转入，到账后再点「核验」", "upcoming": "开赛后开放报名", "closed": "报名已截止", "full": "报名人数已满", "not_app": "请在 Ave App 内打开本页报名", "chain_unavailable": "链上数据暂时读取失败，请稍后再试", "rate": "操作太频繁，请稍后再试", "other": "报名失败，请稍后再试"}, "pnlNoTrade": "暂无有效交易", "emptyLive": "比赛进行中", "emptyVolume": "还没有有效交易上榜，单笔满 20 U 即计入。", "emptyPnl": "还没有钱包报名，成为第一个。", "shareApp": "分享活动到社群", "shareCopied": "活动文案和链接已复制，粘贴到社群即可", "shareOpening": "活动文案已复制，正在打开社群：进群后在输入框长按粘贴发送", "shareFail": "文案已复制：请在 Ave App 底部进入「社交」，选择社群后粘贴发送", "shareText": "🔥 Ave × Stoxes.fun 交易大赛进行中！\n总奖池 10,000 U，在 Ave 交易 Stoxes.fun 发射的代币即自动参赛，单笔满 20 U 计入，12/30 00:00（UTC+8）截止\n活动详情和实时榜单 👉 ", "meRank": "第 {r} 名", "meNoRank": "未上榜", "meSmall": "另有 {n} 笔不足 20 U，未计入。", "meTag": "我", "meIn": "已达标", "meOut": "未达标", "meBar": "预计奖励", "meMore": "再交易 {v} ", "meMoreAbout": "再交易约 {v} ", "meMoreMin": "再完成 1 笔满 {m} 的交易", "meNextFull": "{more}即可进入前 50 名", "meNextOpen": "单笔交易满 {v} 即可上榜，前 50 名还有 {n} 个名额", "meNextTop": "当前第 1 名，保持住就能拿下冠军奖金", "meNextUp": "{more}可升到第 {r} 名，排行榜奖励变为 {p}", "meNote": "按当前排名和达标人数估算，会随时变化；最终以活动结束后复核为准。", "meA1": "交易量排行榜", "meA1no": "前 50 名有奖", "meA3": "达标平分池", "meA3yes": "已达标，当前 {n} 人平分", "meA3no": "{more}即可参与平分", "meA2": "PNL 收益率赛", "meA2none": "这个钱包没有报名", "meA2idle": "已报名，完成 1 笔有效交易后参与排名", "meA4": "Ave 社群激励", "meA4yes": "交易额已满 50 U。已进群的无需再操作，留到收官即可平分；进群情况由系统统一核验", "meA4in": "已达标，当前 {n} 人平分，留在群内到收官", "meA4inWait": "交易额和进群都已完成，留在群内到收官即可平分", "meA4inTag": "已达标", "meA4out": "交易额已满 50 U，加入社群并留到收官即可平分。刚进群的约 10 分钟后更新", "meA4outTag": "需进群", "meA4noIn": "已进群，{more}即可平分", "meA4no": "{more}并加入社群即可平分", "meA4tag": "交易达标", "meHint": "粘贴要查询的钱包地址", "meBad": "地址格式不对，应为 0x 开头的 42 位地址", "meLoading": "正在查询…", "meFail": "暂时查不到，请稍后再试", "pnlCount": "已报名", "pnlStart": "起始资金"};
 const VOLUME_TIERS = [[1, 1000], [2, 600], [3, 400], [5, 250], [10, 120], [20, 80], [30, 50], [50, 30]];       // [[该档最后一名, 单人奖励]]
 const PNL_TIERS = [[1, 350], [2, 250], [3, 180], [4, 120], [5, 100]];
 const COMMUNITY_GROUP_ID = '@TGS#_92036223';
@@ -474,7 +474,7 @@ const POOL_PRIZE = 2000, COMMUNITY_PRIZE = 2000;
 
 // 有新版就自动刷新一次（12/23）：网页缓存 10 分钟，Ave App 杀进程也不清，用户会一直看旧版。
 // 每个版本每个页面最多刷一次；读不到版本号、超过 5 秒才返回、存不了标记时都不刷，避免反复刷新或打断操作。
-const BUILD = '31dfb7e3a5';
+const BUILD = '6ebb555d20';
 (async () => {
   try {
     const t0 = Date.now(), r = await fetch('/version.txt?t=' + t0, { cache: 'no-store', credentials: 'omit' });
@@ -847,6 +847,8 @@ function getAppWallet() {
   const $ = id => document.getElementById(id), POOL_MIN = 300, GROUP_MIN = 50, TRADE_MIN = 20;
   const cash = v => usd(v, Number.isInteger(v) ? fmtN : fmt2);
   const fill = (s, o) => s.replace(/\{(\w+)\}/g, (_, k) => o[k]);
+  // 还差多少：不足 20 U 时照着差额交易不计入，改提示「1 笔满 20 U」
+  const more = (n, about) => n < TRADE_MIN ? fill(TXT.meMoreMin, { m: cash(TRADE_MIN) }) : fill(about ? TXT.meMoreAbout : TXT.meMore, { v: usd(n) });
   let look = null;   // 正在看的地址
   function item(cls, name, desc, amount, ratio) {
     const li = document.createElement('li'); li.className = cls;
@@ -858,7 +860,7 @@ function getAppWallet() {
   // in_community：true / false 来自上游；null = 上游还没有群成员数据，只确认交易额，不能说人家没进群
   function groupItem(v, none, prize, n) {
     if (prize) return item('win', TXT.meA4, fill(TXT.meA4in, { n: fmtN.format(n) }), cash(prize), 1);
-    if (v < GROUP_MIN) return item('', TXT.meA4, fill(me.in_community ? TXT.meA4noIn : TXT.meA4no, { v: usd(GROUP_MIN - v) }), none, v / GROUP_MIN);
+    if (v < GROUP_MIN) return item('', TXT.meA4, fill(me.in_community ? TXT.meA4noIn : TXT.meA4no, { more: more(GROUP_MIN - v) }), none, v / GROUP_MIN);
     if (me.in_community === true) return item('done', TXT.meA4, TXT.meA4inWait, '✓ ' + TXT.meA4inTag);
     if (me.in_community === false) return item('wait', TXT.meA4, TXT.meA4out, TXT.meA4outTag);
     return item('done', TXT.meA4, TXT.meA4yes, '✓ ' + TXT.meA4tag);
@@ -875,18 +877,18 @@ function getAppWallet() {
     $('me-volume').textContent = usd(v); $('me-rank').textContent = me.rank ? fill(TXT.meRank, { r: me.rank }) : TXT.meNoRank; $('me-floor').textContent = cash(floor);
     const chip = $('me-chip'); chip.hidden = false; chip.textContent = total ? TXT.meIn : TXT.meOut; chip.classList.toggle('on', !!total);
     let next = '';
-    if (!onBoard) next = full ? fill(TXT.meNextFull, { v: usd(Math.max(floor - v, 0) + .01) }) : fill(TXT.meNextOpen, { v: cash(TRADE_MIN), n: last - list.length });
+    if (!onBoard) next = full ? fill(TXT.meNextFull, { more: more(Math.max(floor - v, 0) + .01, true) }) : fill(TXT.meNextOpen, { v: cash(TRADE_MIN), n: last - list.length });
     else if (me.rank === 1) next = TXT.meNextTop;
     else {
       const i = VOLUME_TIERS.findIndex(([l]) => me.rank <= l), up = VOLUME_TIERS[i - 1], need = up && at(up[0]) - v;
-      if (need >= 0) next = fill(TXT.meNextUp, { v: usd(need + .01), r: up[0], p: cash(up[1]) });
+      if (need >= 0) next = fill(TXT.meNextUp, { more: more(need + .01, true), r: up[0], p: cash(up[1]) });
     }
     $('me-next').hidden = !next; $('me-next').textContent = next;
     $('me-small').textContent = TXT.meNote + (me.filtered_small_count ? ' ' + fill(TXT.meSmall, { n: me.filtered_small_count }) : '');
     const none = cash(0);
     $('me-items').replaceChildren(
       item(volPrize ? 'win' : '', TXT.meA1, onBoard ? fill(TXT.meRank, { r: me.rank }) : TXT.meA1no, volPrize ? cash(volPrize) : none),
-      item(inPool ? 'win' : '', TXT.meA3, inPool ? fill(TXT.meA3yes, { n: fmtN.format(Math.max(poolN, 1)) }) : fill(TXT.meA3no, { v: usd(Math.max(POOL_MIN - v, 0)) }), inPool ? cash(poolPrize) : none, v / POOL_MIN),
+      item(inPool ? 'win' : '', TXT.meA3, inPool ? fill(TXT.meA3yes, { n: fmtN.format(Math.max(poolN, 1)) }) : fill(TXT.meA3no, { more: more(Math.max(POOL_MIN - v, 0)) }), inPool ? cash(poolPrize) : none, v / POOL_MIN),
       item(pnlPrize ? 'win' : '', TXT.meA2, !pnl ? TXT.meA2none : !pnl.rank ? TXT.meA2idle : fill(TXT.meRank, { r: pnl.rank }) + ' · ' + (pnl.roi >= 0 ? '+' : '') + fmt2.format(pnl.roi * 100) + '%', pnlPrize ? cash(pnlPrize) : none),
       groupItem(v, none, groupPrize, Math.max(groupN, 1)));
     $('me-addr').textContent = look.slice(0, 6) + '…' + look.slice(-4);
