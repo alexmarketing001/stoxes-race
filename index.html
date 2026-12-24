@@ -221,6 +221,10 @@ table{border-collapse:collapse;width:100%}
 .board-table .pending{color:var(--dim)}
 .empty{margin:14px 28px 0;padding:18px;text-align:center;color:var(--muted);border:1px dashed var(--line2);border-radius:12px}
 .empty h3{color:var(--text);font-size:18px;margin-bottom:6px}
+.ban{margin:0;padding:14px 28px;font-size:15px;line-height:1.55;background:rgba(255,92,92,.08);border-bottom:1px solid var(--line);color:var(--text)}.ban b{color:var(--red);margin-right:6px}
+.voided{padding:18px 28px;border-top:1px solid var(--line)}.voided[hidden]{display:none}.voided h3{font-size:16px;color:var(--red)}
+.voided ul{list-style:none;margin:8px 0 0;padding:0}.voided li{display:flex;flex-wrap:wrap;gap:2px 14px;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px;color:var(--muted)}.voided li span:first-child{font-family:var(--mono);color:var(--text)}
+.voided p{margin-top:12px;font-size:15px;line-height:1.55;color:var(--muted)}.voided a{color:var(--em);font-weight:700;white-space:nowrap}
 .board-foot{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:space-between;padding:14px 28px 22px;color:var(--muted);font-size:15px}
 .board-foot b{color:var(--text)}
 
@@ -278,7 +282,7 @@ footer .links{margin-left:auto;display:flex;gap:16px}
   .ov{padding:14px}
   .ov b{font-size:23px}
   .act-head .amt{margin-left:0;width:100%}
-  .board-meta,.board-foot{padding-left:18px;padding-right:18px}
+  .board-meta,.board-foot,.ban,.voided{padding-left:18px;padding-right:18px}
   .empty{margin:14px 18px 0}
   .tabs{padding:14px 18px 0;overflow-x:auto}
   .countdown{margin-left:0;width:100%}
@@ -415,6 +419,7 @@ footer .links{margin-left:auto;display:flex;gap:16px}
       <div class="panel-head"><div><h2 id="board-title">Live Leaderboard</h2><p>Only eligible trades of Stoxes.fun tokens count. Updates about every minute</p></div></div>
       <div class="board-meta"><span class="status" id="data-status" data-state="loading" role="status" aria-live="polite">Opens at launch</span><span>Last updated: <time id="updated-at">—</time></span><span class="countdown" id="countdown" hidden></span></div>
       <div class="tabs" role="tablist"><button type="button" class="tab" role="tab" aria-selected="true" data-board="volume">Volume Leaderboard</button><button type="button" class="tab" role="tab" aria-selected="false" data-board="pnl">PnL Challenge</button></div>
+      <p class="ban"><b>No deposits or withdrawals after sign-up!</b>Once a wallet is signed up for the PnL Challenge, moving any funds in or out disqualifies it from the PnL Challenge, and it will be listed publicly. Deposit your full amount before you tap Verify.</p>
       <div class="empty" id="empty"><h3 id="empty-title">Not started yet</h3><p id="empty-desc">The leaderboard goes live when the campaign starts.</p></div>
       <div class="board-scroll" tabindex="0">
         <table class="board-table" id="board-table">
@@ -422,6 +427,7 @@ footer .links{margin-left:auto;display:flex;gap:16px}
           <tbody id="board-body"></tbody>
         </table>
       </div>
+      <div class="voided" id="pnl-voided" hidden><h3>Disqualified from the PnL Challenge</h3><ul id="pnl-voided-list"></ul><p id="pnl-voided-tip">These wallets have been removed from the PnL leaderboard. Other rewards are not affected. To keep competing, sign up again with a brand-new wallet. <a href="#pnl-signup">Sign up</a></p></div>
       <div class="board-foot"><span id="foot-volume">Wallets <b id="trader-count">—</b> · Total volume <b id="total-volume">—</b></span><span id="foot-pnl" hidden>Signed up <b id="pnl-signed">—</b> · Ranked <b id="pnl-ranked">—</b> · Top ROI <b id="pnl-top">—</b></span><a href="#rewards">See rewards</a></div>
     </section>
 
@@ -464,7 +470,7 @@ const START_AT = '2026-12-23T14:00:00+08:00';           // 例 '2026-12-29T14:00
 const DURATION_DAYS = 7;                    // 7 天，第 8 天 00:00 收官（14:00 开赛时实际 7 天 10 小时，以 END_AT 为准）
 const END_AT = '2026-12-30T00:00:00+08:00';
 const LEADERBOARD_API_URL = 'https://studio.ave.ai/stoxes-board'; // studio 中转；空 = 开赛后公布
-const TXT = {"cdStart": "Starts in", "cdEnd": "Ends in", "d": "d", "h": "h", "m": "m", "stSoon": "Opens at launch", "stLive": "Live · about every minute", "stFrozen": "Ended · leaderboard final", "stStale": "Refresh failed · showing last result", "stError": "Unavailable right now", "pending": "Pending", "colVolume": "Eligible volume", "colRoi": "ROI", "tradeTip": "If the trade page did not open: the CA is copied, paste it into the Ave search bar", "joinIn": "Join the Community", "joinInTip": "Tap to go straight to the community. Share the QR code with friends to scan in the Ave App.", "joinApp": "If the community did not open: search for Stoxes.fun under Social in the Ave App", "joinWeb": "Ave App not detected: please install the Ave App first", "copied": "Contract address copied", "pnlOutside": "Open this page in the Ave App to sign up (your wallet is detected automatically)", "connect": "Connect Wallet", "connectTip": "Connect the wallet you want to sign up with", "connectFail": "Not connected. Please approve the request and try again", "walletChanged": "Your wallet has changed. Check it, then tap again", "heroSignup": "Sign Up for PnL", "pnlNoWallet": "No wallet detected. Make sure you are logged in to the Ave App, switch to the wallet you want to enter, then reload", "walletCopy": "Copy", "walletCopied": "Wallet address copied", "heroVerify": "Verify Sign-Up", "heroDone": "Signed Up ✓", "pnlWallet": "Current wallet", "pnlBtn": "Sign Up for PnL Challenge", "pnlStarting": "Checking that this wallet is new…", "pnlVerify": "Verify", "pnlPending": "One more step: deposit at least $200 to this wallet, then tap Verify once it arrives. Do not trade with it before verification passes.", "pnlBusy": "Checking on-chain…", "pnlDone": "Signed up · Starting balance", "pnlVoided": "Disqualified for breaking the PnL Challenge rules", "pnlErr": {"not_new": "This wallet already has transactions. Please use a brand-new wallet", "low_balance": "Balance below $200 (about ${v} now). Deposit more, then tap Verify again", "upcoming": "Sign-up opens when the campaign starts", "closed": "Sign-up has closed", "full": "Sign-up is full", "not_app": "Please open this page in the Ave App", "chain_unavailable": "Could not read on-chain data. Please try again shortly", "rate": "Too many attempts. Please wait a moment", "other": "Sign-up failed. Please try again"}, "pnlNoTrade": "No eligible trade yet", "emptyLive": "Now live", "emptyVolume": "No eligible trades yet. Trades of $20 or more count.", "emptyPnl": "No wallets signed up yet. Be the first.", "shareApp": "Share to a Community", "shareCopied": "Event text and link copied. Paste it in your community", "shareOpening": "Copied. Opening your communities: pick a group, then paste and send", "shareFail": "Copied. Open Social at the bottom of the Ave App, pick a group, then paste and send", "shareText": "🔥 The Ave × Stoxes.fun Trading Competition is live!\n$10,000 prize pool. Trade tokens launched on Stoxes.fun through Ave to enter automatically. Each trade of $20 or more counts. Ends Dec 30, 00:00 (UTC+8)\nDetails and live leaderboard 👉 ", "meRank": "#{r}", "meNoRank": "Not ranked", "meSmall": "{n} trade(s) under $20 not counted.", "meTag": "Me", "meIn": "Qualified", "meOut": "Not yet", "meBar": "Est.", "meMore": "Trade {v} more", "meMoreAbout": "Trade about {v} more", "meMoreMin": "Make 1 more trade of {m} or more", "meNextFull": "{more} to reach the top 50", "meNextOpen": "Make a single trade of {v} or more to rank. {n} of the top 50 spots are still open", "meNextTop": "You are #1. Hold it to win the top prize", "meNextUp": "{more} to reach #{r} and raise your leaderboard reward to {p}", "meNote": "Estimated from current ranks and qualified wallets, so it changes over time. Final results follow the post-campaign review.", "meA1": "Volume Leaderboard", "meA1no": "Top 50 win", "meA3": "Volume Milestone Pool", "meA3yes": "Qualified. Split between {n} now", "meA3no": "{more} to join the split", "meA2": "PnL Challenge", "meA2none": "This wallet is not signed up", "meA2idle": "Signed up. Make 1 eligible trade to rank", "meA4": "Ave Community Rewards", "meA4yes": "$50 volume reached. Already in the group? Nothing more to do, just stay until the end. Membership is verified by the system", "meA4in": "Qualified. Split between {n} now. Stay in the group until the end", "meA4inWait": "Volume and group both done. Stay in the group until the end to split", "meA4inTag": "Qualified", "meA4out": "$50 volume reached. Join the group and stay until the end to split. Just joined? This updates in about 10 minutes", "meA4outTag": "Join group", "meA4noIn": "You are in the group. {more} to split", "meA4no": "{more} and join the group to split", "meA4tag": "Volume met", "meHint": "Paste the wallet address to check", "meBad": "Invalid address. It should be 42 characters starting with 0x", "meLoading": "Checking…", "meFail": "Could not load. Please try again shortly", "pnlCount": "Signed up", "pnlStart": "Starting balance"};
+const TXT = {"cdStart": "Starts in", "cdEnd": "Ends in", "d": "d", "h": "h", "m": "m", "stSoon": "Opens at launch", "stLive": "Live · about every minute", "stFrozen": "Ended · leaderboard final", "stStale": "Refresh failed · showing last result", "stError": "Unavailable right now", "pending": "Pending", "colVolume": "Eligible volume", "colRoi": "ROI", "tradeTip": "If the trade page did not open: the CA is copied, paste it into the Ave search bar", "joinIn": "Join the Community", "joinInTip": "Tap to go straight to the community. Share the QR code with friends to scan in the Ave App.", "joinApp": "If the community did not open: search for Stoxes.fun under Social in the Ave App", "joinWeb": "Ave App not detected: please install the Ave App first", "copied": "Contract address copied", "pnlOutside": "Open this page in the Ave App to sign up (your wallet is detected automatically)", "connect": "Connect Wallet", "connectTip": "Connect the wallet you want to sign up with", "connectFail": "Not connected. Please approve the request and try again", "walletChanged": "Your wallet has changed. Check it, then tap again", "heroSignup": "Sign Up for PnL", "pnlNoWallet": "No wallet detected. Make sure you are logged in to the Ave App, switch to the wallet you want to enter, then reload", "walletCopy": "Copy", "walletCopied": "Wallet address copied", "heroVerify": "Verify Sign-Up", "heroDone": "Signed Up ✓", "pnlWallet": "Current wallet", "pnlBtn": "Sign Up for PnL Challenge", "pnlStarting": "Checking that this wallet is new…", "pnlVerify": "Verify", "pnlPending": "One more step: deposit at least $200 to this wallet, then tap Verify once it arrives. Do not trade with it before verification passes. After it passes, no funds may be moved in or out, so deposit your full amount now.", "pnlBusy": "Checking on-chain…", "pnlDone": "Signed up · Starting balance", "pnlVoided": "Disqualified for breaking the PnL Challenge rules", "pnlVoidedTip": "To keep competing, create a new wallet in the Ave App, switch to it, then sign up again here.", "pnlDoneTip": "Do not move any funds into or out of this wallet, or it will be disqualified.", "voidWhy": {"funds": "Moved funds after sign-up", "other": "Broke the PnL Challenge rules"}, "pnlErr": {"not_new": "This wallet already has transactions. Please use a brand-new wallet", "low_balance": "Balance below $200 (about ${v} now). Deposit more, then tap Verify again", "upcoming": "Sign-up opens when the campaign starts", "closed": "Sign-up has closed", "full": "Sign-up is full", "not_app": "Please open this page in the Ave App", "chain_unavailable": "Could not read on-chain data. Please try again shortly", "rate": "Too many attempts. Please wait a moment", "other": "Sign-up failed. Please try again"}, "pnlNoTrade": "No eligible trade yet", "emptyLive": "Now live", "emptyVolume": "No eligible trades yet. Trades of $20 or more count.", "emptyPnl": "No wallets signed up yet. Be the first.", "shareApp": "Share to a Community", "shareCopied": "Event text and link copied. Paste it in your community", "shareOpening": "Copied. Opening your communities: pick a group, then paste and send", "shareFail": "Copied. Open Social at the bottom of the Ave App, pick a group, then paste and send", "shareText": "🔥 The Ave × Stoxes.fun Trading Competition is live!\n$10,000 prize pool. Trade tokens launched on Stoxes.fun through Ave to enter automatically. Each trade of $20 or more counts. Ends Dec 30, 00:00 (UTC+8)\nDetails and live leaderboard 👉 ", "meRank": "#{r}", "meNoRank": "Not ranked", "meSmall": "{n} trade(s) under $20 not counted.", "meTag": "Me", "meIn": "Qualified", "meOut": "Not yet", "meBar": "Est.", "meMore": "Trade {v} more", "meMoreAbout": "Trade about {v} more", "meMoreMin": "Make 1 more trade of {m} or more", "meNextFull": "{more} to reach the top 50", "meNextOpen": "Make a single trade of {v} or more to rank. {n} of the top 50 spots are still open", "meNextTop": "You are #1. Hold it to win the top prize", "meNextUp": "{more} to reach #{r} and raise your leaderboard reward to {p}", "meNote": "Estimated from current ranks and qualified wallets, so it changes over time. Final results follow the post-campaign review.", "meA1": "Volume Leaderboard", "meA1no": "Top 50 win", "meA3": "Volume Milestone Pool", "meA3yes": "Qualified. Split between {n} now", "meA3no": "{more} to join the split", "meA2": "PnL Challenge", "meA2none": "This wallet is not signed up", "meA2void": "Disqualified. You can sign up again with a new wallet", "meA2idle": "Signed up. Make 1 eligible trade to rank", "meA4": "Ave Community Rewards", "meA4yes": "$50 volume reached. Already in the group? Nothing more to do, just stay until the end. Membership is verified by the system", "meA4in": "Qualified. Split between {n} now. Stay in the group until the end", "meA4inWait": "Volume and group both done. Stay in the group until the end to split", "meA4inTag": "Qualified", "meA4out": "$50 volume reached. Join the group and stay until the end to split. Just joined? This updates in about 10 minutes", "meA4outTag": "Join group", "meA4noIn": "You are in the group. {more} to split", "meA4no": "{more} and join the group to split", "meA4tag": "Volume met", "meHint": "Paste the wallet address to check", "meBad": "Invalid address. It should be 42 characters starting with 0x", "meLoading": "Checking…", "meFail": "Could not load. Please try again shortly", "pnlCount": "Signed up", "pnlStart": "Starting balance"};
 const VOLUME_TIERS = [[1, 1000], [2, 600], [3, 400], [5, 250], [10, 120], [20, 80], [30, 50], [50, 30]];       // [[该档最后一名, 单人奖励]]
 const PNL_TIERS = [[1, 350], [2, 250], [3, 180], [4, 120], [5, 100]];
 const COMMUNITY_GROUP_ID = '@TGS#_92036223';
@@ -474,7 +480,7 @@ const POOL_PRIZE = 2000, COMMUNITY_PRIZE = 2000;
 
 // 有新版就自动刷新一次（12/23）：网页缓存 10 分钟，Ave App 杀进程也不清，用户会一直看旧版。
 // 每个版本每个页面最多刷一次；读不到版本号、超过 5 秒才返回、存不了标记时都不刷，避免反复刷新或打断操作。
-const BUILD = '6ebb555d20';
+const BUILD = 'f68fc5b2ae';
 (async () => {
   try {
     const t0 = Date.now(), r = await fetch('/version.txt?t=' + t0, { cache: 'no-store', credentials: 'omit' });
@@ -677,7 +683,7 @@ function getAppWallet() {
   const el = (tag, cls, text) => { const x = document.createElement(tag); if (cls) x.className = cls; if (text != null) x.textContent = text; return x; };
   const show = (...nodes) => box.replaceChildren(...nodes);
   const errText = (code, v) => (TXT.pnlErr[code] || TXT.pnlErr.other).replace('{v}', v == null ? '—' : fmt2.format(v));
-  const done = m => m.voided ? el('p', 'err', TXT.pnlVoided + (document.documentElement.lang === 'en' ? '' : m.voidReason || '')) : el('p', 'ok', TXT.pnlDone + ' ' + usd(m.startValue));
+  const done = m => m.voided ? [el('p', 'err', TXT.pnlVoided + (document.documentElement.lang === 'en' ? '' : m.voidReason || '')), el('p', 'join-tip', TXT.pnlVoidedTip)] : [el('p', 'ok', TXT.pnlDone + ' ' + usd(m.startValue)), el('p', 'err', TXT.pnlDoneTip)];
   // 首屏按钮跟着报名进度走：报名 → 继续核验 → 已报名
   const hero = m => { const h = document.getElementById('hero-signup'); h.textContent = m?.registered && !m.voided ? TXT.heroDone : m?.pending ? TXT.heroVerify : TXT.heroSignup; };
   const noWallet = () => {
@@ -696,7 +702,7 @@ function getAppWallet() {
     try { st = await (await fetch(PNL_API + '?address=' + addr, { cache: 'no-store', credentials: 'omit' })).json(); } catch {}
     if (addr !== appWallet) return;   // 查询期间换了钱包，以新钱包为准
     hero(st?.mine);
-    if (st?.mine?.registered) return show(wallet, done(st.mine));
+    if (st?.mine?.registered) return show(wallet, ...done(st.mine));
     if (st && st.phase !== 'open') {
       // 开赛前就停在本页的人：到点自动出现报名按钮（随机错开几秒，避免同一秒涌进来）
       if (st.phase === 'upcoming') setTimeout(() => { if (addr === appWallet) check(addr); }, Math.max(startsAt - Date.now(), 0) + 2000 + Math.random() * 8000);
@@ -713,7 +719,7 @@ function getAppWallet() {
       try {
         const res = await fetch(PNL_API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ address: addr, action: pending ? 'verify' : 'start' }), credentials: 'omit' });
         const j = await res.json().catch(() => ({}));
-        if (j.ok && j.mine.registered) { hero(j.mine); return show(wallet, done(j.mine)); }
+        if (j.ok && j.mine.registered) { hero(j.mine); return show(wallet, ...done(j.mine)); }
         if (j.ok || j.code === 'not_started') return check(addr);
         msg.className = 'err'; msg.textContent = errText(j.code || (res.status === 429 ? 'rate' : 'other'), j.value);
       } catch { msg.className = 'err'; msg.textContent = errText('other'); }
@@ -777,6 +783,11 @@ function getAppWallet() {
       document.getElementById('pnl-ranked').textContent = fmtN.format(on.length);
       document.getElementById('pnl-top').textContent = top ? (top.roi >= 0 ? '+' : '') + fmt2.format(top.roi * 100) + '%' : '—';
     }
+    // 取消资格名单公示：只在 PNL 标签下；收官后不再提示重新报名
+    const out = snapshot?.pnl_voided || [];
+    document.getElementById('pnl-voided').hidden = current !== 'pnl' || !out.length;
+    document.getElementById('pnl-voided-tip').hidden = !!endsAt && Date.now() >= endsAt;
+    document.getElementById('pnl-voided-list').replaceChildren(...out.map(x => { const li = document.createElement('li'); li.append(...[x.address, TXT.voidWhy[x.reason] || TXT.voidWhy.other].map(t => { const s = document.createElement('span'); s.textContent = t; return s; })); return li; }));
     const frag = document.createDocumentFragment();
     if (current === 'pnl' && !list.length && signups && signups.length) {
       signups.forEach((x, i) => {
@@ -889,7 +900,7 @@ function getAppWallet() {
     $('me-items').replaceChildren(
       item(volPrize ? 'win' : '', TXT.meA1, onBoard ? fill(TXT.meRank, { r: me.rank }) : TXT.meA1no, volPrize ? cash(volPrize) : none),
       item(inPool ? 'win' : '', TXT.meA3, inPool ? fill(TXT.meA3yes, { n: fmtN.format(Math.max(poolN, 1)) }) : fill(TXT.meA3no, { more: more(Math.max(POOL_MIN - v, 0)) }), inPool ? cash(poolPrize) : none, v / POOL_MIN),
-      item(pnlPrize ? 'win' : '', TXT.meA2, !pnl ? TXT.meA2none : !pnl.rank ? TXT.meA2idle : fill(TXT.meRank, { r: pnl.rank }) + ' · ' + (pnl.roi >= 0 ? '+' : '') + fmt2.format(pnl.roi * 100) + '%', pnlPrize ? cash(pnlPrize) : none),
+      item(pnlPrize ? 'win' : '', TXT.meA2, !pnl ? (me.pnl_voided ? TXT.meA2void : TXT.meA2none) : !pnl.rank ? TXT.meA2idle : fill(TXT.meRank, { r: pnl.rank }) + ' · ' + (pnl.roi >= 0 ? '+' : '') + fmt2.format(pnl.roi * 100) + '%', pnlPrize ? cash(pnlPrize) : none),
       groupItem(v, none, groupPrize, Math.max(groupN, 1)));
     $('me-addr').textContent = look.slice(0, 6) + '…' + look.slice(-4);
     $('me-wallet').hidden = $('me-data').hidden = false; $('me-form').hidden = true;
