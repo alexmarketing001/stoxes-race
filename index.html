@@ -256,6 +256,27 @@ footer .links{margin-left:auto;display:flex;gap:16px}
 .toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(20px);opacity:0;pointer-events:none;background:#1d2a2f;color:var(--text);border:1px solid var(--line2);padding:10px 16px;border-radius:10px;font-size:15px;transition:.25s;z-index:50;max-width:90vw}
 .toast.visible{opacity:1;transform:translateX(-50%)}
 
+.chat-fab{position:fixed;right:24px;bottom:24px;z-index:35;width:60px;height:60px;border:0;border-radius:50%;background:var(--em);color:#04140d;display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 28px rgba(0,0,0,.5)}
+.chat-fab[hidden],.chat[hidden]{display:none}
+.chat-fab:focus-visible,.chat button:focus-visible{outline:2px solid var(--text);outline-offset:2px}
+.chat{position:fixed;right:24px;bottom:24px;z-index:45;width:392px;height:min(620px,calc(100vh - 48px));display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line2);border-radius:18px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.chat-head{display:flex;align-items:center;gap:12px;padding:14px 10px 14px 18px;background:var(--card2);border-bottom:1px solid var(--line)}
+.chat-head h2{font-size:17px;line-height:1.3}.chat-head p{color:var(--muted);font-size:13px;line-height:1.4}
+.chat-head button{margin-left:auto;width:44px;height:44px;display:grid;place-items:center;background:none;border:0;color:var(--muted);cursor:pointer}
+.chat-log{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:18px 16px;display:flex;flex-direction:column;gap:10px}
+.chat-log:focus{outline:none}
+.msg{max-width:86%;padding:10px 14px;border-radius:16px;font-size:15px;line-height:1.55;white-space:pre-line;overflow-wrap:anywhere}
+.msg.bot{align-self:flex-start;background:var(--card2);border:1px solid var(--line);border-bottom-left-radius:5px}
+.msg.user{align-self:flex-end;background:var(--em);color:#04140d;border-bottom-right-radius:5px}
+.msg.typing{display:flex;gap:5px;padding:15px 16px}.msg.typing i{width:7px;height:7px;border-radius:50%;background:var(--muted);animation:chat-dot 1.2s infinite}.msg.typing i:nth-child(2){animation-delay:.2s}.msg.typing i:nth-child(3){animation-delay:.4s}
+@keyframes chat-dot{0%,60%,100%{opacity:.3}30%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.msg.typing i{animation:none}}
+.chat-form{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line);background:var(--card)}
+.chat-form input{flex:1;min-width:0;height:46px;padding:0 14px;border-radius:12px;border:1px solid var(--line2);background:var(--bg2);color:var(--text);font:inherit;font-size:16px}
+.chat-form input:focus{outline:2px solid var(--em);outline-offset:-1px}
+.chat-form button{height:46px;padding:0 18px;border:0;border-radius:12px;background:var(--em);color:#04140d;font:inherit;font-size:16px;font-weight:700;cursor:pointer}
+.chat-form button:disabled{opacity:.4;cursor:default}
+
 @media(max-width:960px){
   .hero{grid-template-columns:1fr;gap:28px;padding-top:40px;padding-bottom:40px}
   .hero-visual{display:none}
@@ -302,6 +323,11 @@ footer .links{margin-left:auto;display:flex;gap:16px}
   .steps{grid-template-columns:1fr}
   .join{flex-direction:column}.join-main{width:100%}.join-main p{text-align:center}.join-btns .btn{flex:1 1 100%}
   .rules section{grid-template-columns:1fr;gap:6px}
+  .chat-fab{right:16px;bottom:calc(80px + env(safe-area-inset-bottom));width:54px;height:54px}
+  .chat{left:0;right:0;top:0;bottom:auto;width:auto;height:100vh;height:100dvh;border:0;border-radius:0}
+  .chat-head{padding:calc(10px + env(safe-area-inset-top)) calc(6px + env(safe-area-inset-right)) 10px calc(16px + env(safe-area-inset-left))}
+  .chat-form{padding:10px calc(12px + env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) calc(12px + env(safe-area-inset-left))}.chat.kb .chat-form{padding-bottom:10px}
+  .chat-open,.chat-open body{overflow:hidden}
   .mobile-action{display:flex;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(7,9,10,.94);border-top:1px solid var(--line)}
   .can-share .share-mini{flex:0 0 50px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:46px;padding:0;background:none;border:1px solid var(--line2);border-radius:12px;color:var(--text);font:inherit;font-size:12px;line-height:1.2;cursor:pointer}
   .can-share .mobile-action{gap:8px}.can-share .mobile-action .btn{font-size:15px;padding:0 8px}
@@ -472,6 +498,12 @@ footer .links{margin-left:auto;display:flex;gap:16px}
   </div></footer>
 
   <div class="mobile-action"><button type="button" class="share-mini" id="share-mini" data-share aria-label="Share to a Community" hidden><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"/><path d="M12 3v12"/><path d="m7 8 5-5 5 5"/></svg><span>Share</span></button><a class="btn btn-ghost" id="m-left" href="#leaderboard">Leaderboard</a><a class="btn btn-cta" href="#tokens">Trade Now</a></div>
+  <button type="button" class="chat-fab" id="chat-fab" aria-label="Open support chat" hidden><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.3 8.9 8.9 0 0 1-3.8-.8L3 21l1.9-5.1a8 8 0 0 1-.9-4.4 8.4 8.4 0 0 1 8.5-8.3A8.4 8.4 0 0 1 21 11.5Z"/><path d="M8.5 11.5h.01M12.5 11.5h.01M16.5 11.5h.01"/></svg></button>
+  <section class="chat" id="chat" role="dialog" aria-labelledby="chat-title" hidden>
+    <header class="chat-head"><img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjciIGhlaWdodD0iMjQiIHZpZXdCb3g9IjAgMCAyNyAyNCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTIyLjM2OTcgMTkuNjc3M0wyMS4yMzk3IDE3Ljc3MzdINS4wMDAzOUwxMy4xMzI3IDMuNzAzMzlMMTEuMDA5MiAwSDguMjY4OThDNy42ODA1NiAwLjAwMTMyMDYgNy4xMDMwMyAwLjE1ODgwOCA2LjU5NTM5IDAuNDU2Mzc0QzYuMDg3NzUgMC43NTM5NCA1LjY2ODIgMS4xODA5MiA1LjM3OTU4IDEuNjkzN0wwLjQ2NTMxOSAxMC4zNjQ0QzAuMTc5NTgyIDEwLjg2NDkgMC4wMjkyOTY5IDExLjQzMTMgMC4wMjkyOTY5IDEyLjAwNzZDMC4wMjkyOTY5IDEyLjU4MzkgMC4xNzk1ODIgMTMuMTUwMiAwLjQ2NTMxOSAxMy42NTA3TDMuOTA1ODEgMTkuNzE3N0w1LjM3OTU4IDIyLjMxNjRDNS42MzIxOSAyMi43NjIxIDUuOTg0NTYgMjMuMTQzNCA2LjQwOTA5IDIzLjQzMDJDNi44MzM2MiAyMy43MTcgNy4zMTg3OSAyMy45MDE2IDcuODI2NiAyMy45Njk3QzcuOTcyMzMgMjMuOTkgOC4xMTkzMSAyNC4wMDAxIDguMjY2NDYgMjRIMTcuOTg2M0MxOC41NzQ1IDI0LjAwMDMgMTkuMTUyMyAyMy44NDQ3IDE5LjY2MDggMjMuNTQ4OUMyMC4xNjkyIDIzLjI1MzIgMjAuNTkwMiAyMi44Mjc5IDIwLjg4MDcgMjIuMzE2NEwyMi4zNDQ0IDE5LjcxNzdMMjIuMzY5NyAxOS42NzczWiIgZmlsbD0idXJsKCNwYWludDBfbGluZWFyXzM2NzU5Xzc2Nzg1KSIvPgo8cGF0aCBkPSJNMjEuMjM5NyAxNy43NzQ0SDUuMDMwNzZMNS4wOTkwMiAxNy43MzRMMTAuNTM5MSAxNC40NjI5QzExLjM3ODQgMTMuOTE2OSAxMi4wMTAzIDEzLjU5ODMgMTIuNjA0NCAxMy40OTQ3QzEyLjYxNzggMTMuNDkzNSAxMi42MzE0IDEzLjQ5MzUgMTIuNjQ0OCAxMy40OTQ3TDEyLjc2MTEgMTMuNDc5NUwxMi45NjM0IDEzLjQ2NDRIMTMuMDg0N0MxMy4xODE5IDEzLjQ2NyAxMy4yNzg5IDEzLjQ3NDYgMTMuMzc1NCAxMy40ODcxQzEzLjk5NDcgMTMuNTcwNSAxNC42NTk2IDEzLjg3ODkgMTUuNTY0NiAxNC40MDIyTDIxLjIwOTQgMTcuNzU0MkwyMS4yMzk3IDE3Ljc3NDRaIiBmaWxsPSJ1cmwoI3BhaW50MV9saW5lYXJfMzY3NTlfNzY3ODUpIi8+CjxwYXRoIGQ9Ik0yMi4zNjk2IDE5LjY3OUwyMi4zNDE4IDE5LjcyN0wyMC44NzU2IDIyLjMxNTZDMjAuNTg2MyAyMi44MjcgMjAuMTY2MyAyMy4yNTI0IDE5LjY1ODcgMjMuNTQ4MkMxOS4xNTEgMjMuODQ0IDE4LjU3MzggMjMuOTk5NiAxNy45ODYyIDIzLjk5OTJIOC4yNjY0MUM4LjExOTI3IDIzLjk5OTMgNy45NzIyOSAyMy45ODkyIDcuODI2NTUgMjMuOTY4OEM3LjMxNzkxIDIzLjkwMTQgNi44MzE4MSAyMy43MTcgNi40MDYzOCAyMy40MzAxQzUuOTgwOTQgMjMuMTQzMyA1LjYyNzc0IDIyLjc2MTggNS4zNzQ0OCAyMi4zMTU2TDMuOTA1NzYgMTkuNzE5NEw1LjAyODE2IDE3Ljc3OEw1LjA4NjMgMTcuNzQyNkwxMC41MzY1IDE0LjQ1NjNDMTEuMzc4MyAxMy45MTAzIDEyLjAwNzcgMTMuNTg5MiAxMi42MDQzIDEzLjQ4ODFDMTIuNjE3OCAxMy40ODY5IDEyLjYzMTMgMTMuNDg2OSAxMi42NDQ4IDEzLjQ4ODFMMTIuNzYxIDEzLjQ3MjlMMTIuOTYzMyAxMy40NTc4SDEzLjA4NDZDMTMuMTgxOCAxMy40NjA0IDEzLjI3ODkgMTMuNDY4IDEzLjM3NTMgMTMuNDgwNUMxMy45OTQ3IDEzLjU2MzkgMTQuNjU3IDEzLjg3NDkgMTUuNTYyIDE0LjM5NTZMMjEuMjA5MyAxNy43NTUyTDIxLjI0MjIgMTcuNzc1NEwyMi4zNjk2IDE5LjY3OVoiIGZpbGw9InVybCgjcGFpbnQyX2xpbmVhcl8zNjc1OV83Njc4NSkiLz4KPGcgb3BhY2l0eT0iMC41Ij4KPHBhdGggZD0iTTE1LjU0MzYgMTQuMzkyNUMxMy4zOTk5IDEzLjE0MzcgMTIuNTk4NiAxMy4xMDU4IDEwLjUxODEgMTQuNDYwOEw1LjAwOTc3IDE3Ljc3MjNMMTAuNTE4MSAxNS4xNjZDMTIuNTk4NiAxMy44MDg2IDEzLjM5MjMgMTMuODU2NiAxNS41NDM2IDE1LjA5NTNMMjEuMjIxMyAxNy43NzQ5TDE1LjU0MzYgMTQuMzkyNVoiIGZpbGw9InVybCgjcGFpbnQzX2xpbmVhcl8zNjc1OV83Njc4NSkiLz4KPC9nPgo8cGF0aCBkPSJNMjUuNzkwNSAxMy42NTA3TDIyLjM0NDkgMTkuNzE3N0wyMi4zNzI3IDE5LjY2OTdMMjEuMjQwMiAxNy43NzM4TDEzLjE1MDkgMy42ODU3VjMuNzAzMzlMMTEuMDA5OCAwSDE3Ljk4OTNDMTguNTc4IDAuMDAxNjU0ODYgMTkuMTU1OCAwLjE1OTI1OCAxOS42NjM4IDAuNDU2NzY4QzIwLjE3MTcgMC43NTQyNzcgMjAuNTkxOCAxLjE4MTA3IDIwLjg4MTMgMS42OTM3TDI1Ljc5MDUgMTAuMzY0NEMyNi4wNzUgMTAuODY1MyAyNi4yMjQ2IDExLjQzMTUgMjYuMjI0NiAxMi4wMDc2QzI2LjIyNDYgMTIuNTgzNiAyNi4wNzUgMTMuMTQ5OCAyNS43OTA1IDEzLjY1MDdaIiBmaWxsPSJ1cmwoI3BhaW50NF9saW5lYXJfMzY3NTlfNzY3ODUpIi8+CjxwYXRoIGQ9Ik0wLjQzNjAyMiAxMy42NTA3TDMuODg0MDkgMTkuNzE3N0wzLjg1NjI5IDE5LjY2OTdMNC45ODYyNiAxNy43NjYyTDEzLjA3NTYgMy42NzgxMVYzLjY5NTgxTDE1LjIyMTggMEg4LjIzOTY5QzcuNjUxMjYgMC4wMDEzMjA2IDcuMDczNzMgMC4xNTg4MDggNi41NjYxIDAuNDU2Mzc0QzYuMDU4NDYgMC43NTM5NCA1LjYzODkgMS4xODA5MiA1LjM1MDI4IDEuNjkzN0wwLjQzNjAyMiAxMC4zNjQ0QzAuMTUwMjg1IDEwLjg2NDkgMCAxMS40MzEzIDAgMTIuMDA3NkMwIDEyLjU4MzkgMC4xNTAyODUgMTMuMTUwMiAwLjQzNjAyMiAxMy42NTA3WiIgZmlsbD0idXJsKCNwYWludDVfbGluZWFyXzM2NzU5Xzc2Nzg1KSIvPgo8cGF0aCBvcGFjaXR5PSIwLjUxIiBkPSJNMTUuMjIyIDBMMTMuMTEzOCAzLjY2OEwxMy41MDU2IDQuMjkyNEwxNS4yMjIgMFoiIGZpbGw9InVybCgjcGFpbnQ2X2xpbmVhcl8zNjc1OV83Njc4NSkiLz4KPGRlZnM+CjxsaW5lYXJHcmFkaWVudCBpZD0icGFpbnQwX2xpbmVhcl8zNjc1OV83Njc4NSIgeDE9IjIuNTg0OTgiIHkxPSI2IiB4Mj0iMjEuNDUzNCIgeTI9IjE3LjI4NTkiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj4KPHN0b3Agc3RvcC1jb2xvcj0iIzEyQjg4NiIvPgo8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM0MjRBREYiLz4KPC9saW5lYXJHcmFkaWVudD4KPGxpbmVhckdyYWRpZW50IGlkPSJwYWludDFfbGluZWFyXzM2NzU5Xzc2Nzg1IiB4MT0iNi44ODUwMyIgeTE9IjE0LjU0MTkiIHgyPSI5LjYwMjY5IiB5Mj0iMjEuMTA5MiIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPgo8c3RvcCBzdG9wLWNvbG9yPSIjMTJCODg2Ii8+CjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzQyNEFERiIvPgo8L2xpbmVhckdyYWRpZW50Pgo8bGluZWFyR3JhZGllbnQgaWQ9InBhaW50Ml9saW5lYXJfMzY3NTlfNzY3ODUiIHgxPSI2LjAxNzk4IiB5MT0iMTYuMDkzMSIgeDI9IjE1LjM1ODkiIHkyPSIyNi42MDYzIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CjxzdG9wIHN0b3AtY29sb3I9IiMxMkI4ODYiLz4KPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjNDI0QURGIi8+CjwvbGluZWFyR3JhZGllbnQ+CjxsaW5lYXJHcmFkaWVudCBpZD0icGFpbnQzX2xpbmVhcl8zNjc1OV83Njc4NSIgeDE9IjYuODY0MzIiIHkxPSIxNC41MzE0IiB4Mj0iOS41OTczOCIgeTI9IjIxLjExNDciIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj4KPHN0b3Agc3RvcC1jb2xvcj0iIzEyQjg4NiIvPgo8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM0MjRBREYiLz4KPC9saW5lYXJHcmFkaWVudD4KPGxpbmVhckdyYWRpZW50IGlkPSJwYWludDRfbGluZWFyXzM2NzU5Xzc2Nzg1IiB4MT0iMTIuNzUwMyIgeTE9IjQuOTI5NDMiIHgyPSIyNi43NTUiIHkyPSIxMS44NzM0IiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CjxzdG9wIHN0b3AtY29sb3I9IiMxMkI4ODYiLz4KPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjNDI0QURGIi8+CjwvbGluZWFyR3JhZGllbnQ+CjxsaW5lYXJHcmFkaWVudCBpZD0icGFpbnQ1X2xpbmVhcl8zNjc1OV83Njc4NSIgeDE9IjEuNzQxMzMiIHkxPSI0LjkyOTQzIiB4Mj0iMTUuNzQ5OSIgeTI9IjExLjg3ODUiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj4KPHN0b3Agc3RvcC1jb2xvcj0iIzEyQjg4NiIvPgo8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM0MjRBREYiLz4KPC9saW5lYXJHcmFkaWVudD4KPGxpbmVhckdyYWRpZW50IGlkPSJwYWludDZfbGluZWFyXzM2NzU5Xzc2Nzg1IiB4MT0iMTMuMzU1IiB5MT0iMS4wNzMxIiB4Mj0iMTUuNTUzNiIgeTI9IjEuNzY3MDIiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj4KPHN0b3Agc3RvcC1jb2xvcj0iIzEyQjg4NiIvPgo8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM0MjRBREYiLz4KPC9saW5lYXJHcmFkaWVudD4KPC9kZWZzPgo8L3N2Zz4K" width="28" height="25" alt=""><div><h2 id="chat-title">Ave Auto Support</h2><p>Automated replies about campaign rewards</p></div><button type="button" id="chat-close" aria-label="Close chat"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></button></header>
+    <div class="chat-log" id="chat-log" role="log" aria-live="polite" tabindex="0"></div>
+    <form class="chat-form" id="chat-form"><input id="chat-input" type="text" aria-label="Question, wallet or email" placeholder="Question, wallet or email" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="send" maxlength="500"><button type="submit" id="chat-send">Send</button></form>
+  </section>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -480,7 +512,7 @@ const START_AT = '2026-12-23T14:00:00+08:00';           // 例 '2026-12-29T14:00
 const DURATION_DAYS = 7;                    // 7 天，第 8 天 00:00 收官（14:00 开赛时实际 7 天 10 小时，以 END_AT 为准）
 const END_AT = '2026-12-30T00:00:00+08:00';
 const LEADERBOARD_API_URL = 'https://studio.ave.ai/stoxes-board'; // studio 中转；空 = 开赛后公布
-const TXT = {"cdStart": "Starts in", "cdEnd": "Ends in", "d": "d", "h": "h", "m": "m", "stSoon": "Opens at launch", "stLive": "Live · about every minute", "stFrozen": "Ended · leaderboard final", "stStale": "Refresh failed · showing last result", "stError": "Unavailable right now", "pending": "Pending", "colVolume": "Eligible volume", "colRoi": "ROI", "tradeTip": "If the trade page did not open: the CA is copied, paste it into the Ave search bar", "joinIn": "Join the Community", "joinInTip": "Tap to go straight to the community. Share the QR code with friends to scan in the Ave App.", "joinApp": "If the community did not open: search for Stoxes.fun under Social in the Ave App", "joinWeb": "Ave App not detected: please install the Ave App first", "copied": "Contract address copied", "pnlOutside": "Open this page in the Ave App to sign up (your wallet is detected automatically)", "connect": "Connect Wallet", "connectTip": "Connect the wallet you want to sign up with", "connectFail": "Not connected. Please approve the request and try again", "walletChanged": "Your wallet has changed. Check it, then tap again", "heroSignup": "Sign Up for PnL", "q": {"title": "Check Your Reward", "go": "Check", "hint": "Enter the wallet you competed with to see each of the four rewards, and the reason if you did not get one.", "won": "You won {n} of 4 rewards. ", "paying": "Rewards are being sent in batches, straight to this wallet. There is nothing to claim.", "paid": "Your reward has been sent to this wallet. Open the Ave App to see it.", "lost": "This wallet did not win a reward. See the reason for each one.", "notFound": "No campaign record for this wallet. Check that it is the wallet you used to trade Stoxes.fun tokens on Ave, and that you traded during the campaign.", "linked": "Removed after review: linked account. Each user keeps only the account with the highest reward", "bulk": "Removed after review: bulk account", "low": "Eligible volume {v}, outside the top 50 (#50 had {f})", "zeroTop": "No eligible trades, outside the top 50 (#50 had {f})", "short": "Eligible volume {v}, {d} short of {m}", "zero": "No eligible trades. {m} needed", "pnlNone": "This wallet did not sign up for the PnL Challenge", "pnlIdle": "Signed up, but made no eligible trade, so it was not ranked", "pnlOut": ". Top 5 win", "pnlVoid": "Disqualified: ", "other": "Paid once per account. Your share goes to another wallet in your account", "groupOut": "Enough volume, but not in the Stoxes.fun group when the campaign ended (Dec 30, 00:00 UTC+8)", "noAcct": "This wallet is not linked to an Ave account, so group membership could not be confirmed", "head": "Ave × Stoxes.fun Trading Competition reward check", "addr": "Wallet: ", "copied": "Copied. You can send it to support", "copyFail": "Could not copy. Please send support a screenshot"}, "meVol": "Eligible volume", "heroBoard": "Final leaderboard ↓", "heroFinal": "Check My Reward", "stFinal": "Final results", "finN": "Final winners", "finEach": "Each receives", "finNote": "Final, after the linked-account review", "finReward": "Final rewards", "finRank": "Final rank", "finWin": "Winner", "finLose": "No reward", "finMeNote": "The campaign has ended. These are the final results after review.", "finSplit": "Split between {n}", "finOut": "Reward not kept after review (linked or bulk accounts)", "finPoolNo": "Eligible volume was under $300", "finGroupNo": "Not in the group at the end, or eligible volume was under $50", "finVoid": "Disqualified", "finBoard": "Final Leaderboard", "finSub": "Eligible trades of Stoxes.fun tokens only. Review complete.", "boardVoid": "Linked account. Only the top-earning wallet is kept", "pnlNoWallet": "No wallet detected. Make sure you are logged in to the Ave App, switch to the wallet you want to enter, then reload", "walletCopy": "Copy", "walletCopied": "Wallet address copied", "heroVerify": "Verify Sign-Up", "heroDone": "Signed Up ✓", "pnlWallet": "Current wallet", "pnlBtn": "Sign Up for PnL Challenge", "pnlStarting": "Checking that this wallet is new…", "pnlVerify": "Verify", "pnlPending": "One more step: deposit at least $200 to this wallet, then tap Verify once it arrives. Do not trade with it before verification passes. After it passes, no funds may be moved in or out, so deposit your full amount now.", "pnlBusy": "Checking on-chain…", "pnlDone": "Signed up · Starting balance", "pnlVoided": "Disqualified for breaking the PnL Challenge rules", "pnlVoidedTip": "To keep competing, create a new wallet in the Ave App, switch to it, then sign up again here.", "pnlDoneTip": "Do not move any funds into or out of this wallet, or it will be disqualified.", "voidWhy": {"funds": "Moved funds after sign-up", "token": "Suspected of trading other tokens", "dup": "Same IP or device as another entry. Only the top-earning wallet is kept", "pump": "Pumped the token price with linked wallets", "other": "Broke the PnL Challenge rules"}, "pnlErr": {"not_new": "This wallet already has transactions. Please use a brand-new wallet", "low_balance": "Balance below $200 (about ${v} now). Deposit more, then tap Verify again", "upcoming": "Sign-up opens when the campaign starts", "closed": "Sign-up has closed", "full": "Sign-up is full", "not_app": "Please open this page in the Ave App", "bad_address": "This address cannot sign up. Please use a new wallet created in the Ave App", "chain_unavailable": "Could not read on-chain data. Please try again shortly", "rate": "Too many attempts. Please wait a moment", "other": "Sign-up failed. Please try again"}, "pnlNoTrade": "No eligible trade yet", "emptyLive": "Now live", "emptyVolume": "No eligible trades yet. Trades of $20 or more count.", "emptyPnl": "No wallets signed up yet. Be the first.", "shareApp": "Share to a Community", "shareCopied": "Event text and link copied. Paste it in your community", "shareOpening": "Copied. Opening your communities: pick a group, then paste and send", "shareFail": "Copied. Open Social at the bottom of the Ave App, pick a group, then paste and send", "shareText": "🔥 The Ave × Stoxes.fun Trading Competition is live!\n$10,000 prize pool. Trade tokens launched on Stoxes.fun through Ave to enter automatically. Each trade of $20 or more counts. Ends Dec 30, 00:00 (UTC+8)\nDetails and live leaderboard 👉 ", "meRank": "#{r}", "meNoRank": "Not ranked", "meSmall": "{n} trade(s) under $20 not counted.", "meTag": "Me", "meIn": "Qualified", "meOut": "Not yet", "meBar": "Est.", "meMore": "Trade {v} more", "meMoreAbout": "Trade about {v} more", "meMoreMin": "Make 1 more trade of {m} or more", "meNextFull": "{more} to reach the top 50", "meNextOpen": "Make a single trade of {v} or more to rank. {n} of the top 50 spots are still open", "meNextTop": "You are #1. Hold it to win the top prize", "meNextUp": "{more} to reach #{r} and raise your leaderboard reward to {p}", "meNote": "Estimated from current ranks and qualified wallets, so it changes over time. Final results follow the post-campaign review.", "meA1": "Volume Leaderboard", "meA1no": "Top 50 win", "meA3": "Volume Milestone Pool", "meA3yes": "Qualified. Split between {n} now", "meA3no": "{more} to join the split", "meA2": "PnL Challenge", "meA2none": "This wallet is not signed up", "meA2void": "Disqualified. You can sign up again with a new wallet", "meA2idle": "Signed up. Make 1 eligible trade to rank", "meA4": "Ave Community Rewards", "meA4yes": "$50 volume reached. Already in the group? Nothing more to do, just stay until the end. Membership is verified by the system", "meA4in": "Qualified. Split between {n} now. Stay in the group until the end", "meA4inWait": "Volume and group both done. Stay in the group until the end to split", "meA4inTag": "Qualified", "meA4out": "$50 volume reached. Join the group and stay until the end to split. Just joined? This updates in about 10 minutes", "meA4outTag": "Join group", "meA4noIn": "You are in the group. {more} to split", "meA4no": "{more} and join the group to split", "meA4tag": "Volume met", "meHint": "Paste the wallet address to check", "meBad": "Invalid address. It should be 42 characters starting with 0x", "meLoading": "Checking…", "meFail": "Could not load. Please try again shortly", "pnlCount": "Signed up", "pnlStart": "Starting balance"};
+const TXT = {"cdStart": "Starts in", "cdEnd": "Ends in", "d": "d", "h": "h", "m": "m", "stSoon": "Opens at launch", "stLive": "Live · about every minute", "stFrozen": "Ended · leaderboard final", "stStale": "Refresh failed · showing last result", "stError": "Unavailable right now", "pending": "Pending", "colVolume": "Eligible volume", "colRoi": "ROI", "tradeTip": "If the trade page did not open: the CA is copied, paste it into the Ave search bar", "joinIn": "Join the Community", "joinInTip": "Tap to go straight to the community. Share the QR code with friends to scan in the Ave App.", "joinApp": "If the community did not open: search for Stoxes.fun under Social in the Ave App", "joinWeb": "Ave App not detected: please install the Ave App first", "copied": "Contract address copied", "pnlOutside": "Open this page in the Ave App to sign up (your wallet is detected automatically)", "connect": "Connect Wallet", "connectTip": "Connect the wallet you want to sign up with", "connectFail": "Not connected. Please approve the request and try again", "walletChanged": "Your wallet has changed. Check it, then tap again", "heroSignup": "Sign Up for PnL", "c": {"hello": "Hi, I am the Ave auto support assistant. I can check your Stoxes Trading Competition rewards.\nTell me your question and include your competition wallet address or Ave account email.", "wait": "Got it. Checking now, one moment please", "typing": "Typing", "colon": ": ", "wallet": "Wallet ", "guide": "Please send your competition wallet address or Ave account email so I can check for you.", "needMore": "Sure. Please send your competition wallet address or Ave account email and I will check. No need to repeat your question.", "badAddr": "That wallet address does not look right. Please check it and send it again. A full address starts with 0x and has 42 characters.", "badMail": "That email does not look right. Please check it and send it again, for example name@example.com.", "noAddr": "I could not find a campaign record for this wallet. Please check the address, or send your Ave account email instead.", "noMail": "I could not find a campaign record for this email. Please check it is your Ave account email, or send your wallet address instead.", "fail": "Sorry, I could not check that right now. Please try again later.", "failMail": "Sorry, email lookup is unavailable right now. Please try again later, or send your wallet address instead.", "busy": "Too many lookups. Please try again later, or send your wallet address instead.", "miss": "No record found for {n} more. Please check and send again.", "floor": "Volume at #50", "wonSome": "You won {n} reward(s), {v} in total.", "none": "This wallet did not win a reward.", "noPay": "This wallet did not win a reward, so no payment is coming. Here is why:", "whyHead": "Rewards you did not get, and why:", "askWhy": "To see why a reward was not won, just reply \"why\"."}, "q": {"title": "Check Your Reward", "go": "Check", "hint": "Enter the wallet you competed with to see each of the four rewards, and the reason if you did not get one.", "won": "You won {n} of 4 rewards. ", "paying": "Rewards are being sent in batches, straight to this wallet. There is nothing to claim.", "paid": "Your reward has been sent to this wallet. Open the Ave App to see it.", "lost": "This wallet did not win a reward. See the reason for each one.", "notFound": "No campaign record for this wallet. Check that it is the wallet you used to trade Stoxes.fun tokens on Ave, and that you traded during the campaign.", "linked": "Removed after review: linked account. Each user keeps only the account with the highest reward", "bulk": "Removed after review: bulk account", "low": "Eligible volume {v}, outside the top 50 (#50 had {f})", "zeroTop": "No eligible trades, outside the top 50 (#50 had {f})", "short": "Eligible volume {v}, {d} short of {m}", "zero": "No eligible trades. {m} needed", "pnlNone": "This wallet did not sign up for the PnL Challenge", "pnlIdle": "Signed up, but made no eligible trade, so it was not ranked", "pnlOut": ". Top 5 win", "pnlVoid": "Disqualified: ", "other": "Paid once per account. Your share goes to another wallet in your account", "groupOut": "Enough volume, but not in the Stoxes.fun group when the campaign ended (Dec 30, 00:00 UTC+8)", "noAcct": "This wallet is not linked to an Ave account, so group membership could not be confirmed", "head": "Ave × Stoxes.fun Trading Competition reward check", "addr": "Wallet: ", "copied": "Copied. You can send it to support", "copyFail": "Could not copy. Please send support a screenshot"}, "meVol": "Eligible volume", "heroBoard": "Final leaderboard ↓", "heroFinal": "Check My Reward", "stFinal": "Final results", "finN": "Final winners", "finEach": "Each receives", "finNote": "Final, after the linked-account review", "finReward": "Final rewards", "finRank": "Final rank", "finWin": "Winner", "finLose": "No reward", "finMeNote": "The campaign has ended. These are the final results after review.", "finSplit": "Split between {n}", "finOut": "Reward not kept after review (linked or bulk accounts)", "finPoolNo": "Eligible volume was under $300", "finGroupNo": "Not in the group at the end, or eligible volume was under $50", "finVoid": "Disqualified", "finBoard": "Final Leaderboard", "finSub": "Eligible trades of Stoxes.fun tokens only. Review complete.", "boardVoid": "Linked account. Only the top-earning wallet is kept", "pnlNoWallet": "No wallet detected. Make sure you are logged in to the Ave App, switch to the wallet you want to enter, then reload", "walletCopy": "Copy", "walletCopied": "Wallet address copied", "heroVerify": "Verify Sign-Up", "heroDone": "Signed Up ✓", "pnlWallet": "Current wallet", "pnlBtn": "Sign Up for PnL Challenge", "pnlStarting": "Checking that this wallet is new…", "pnlVerify": "Verify", "pnlPending": "One more step: deposit at least $200 to this wallet, then tap Verify once it arrives. Do not trade with it before verification passes. After it passes, no funds may be moved in or out, so deposit your full amount now.", "pnlBusy": "Checking on-chain…", "pnlDone": "Signed up · Starting balance", "pnlVoided": "Disqualified for breaking the PnL Challenge rules", "pnlVoidedTip": "To keep competing, create a new wallet in the Ave App, switch to it, then sign up again here.", "pnlDoneTip": "Do not move any funds into or out of this wallet, or it will be disqualified.", "voidWhy": {"funds": "Moved funds after sign-up", "token": "Suspected of trading other tokens", "dup": "Same IP or device as another entry. Only the top-earning wallet is kept", "pump": "Pumped the token price with linked wallets", "other": "Broke the PnL Challenge rules"}, "pnlErr": {"not_new": "This wallet already has transactions. Please use a brand-new wallet", "low_balance": "Balance below $200 (about ${v} now). Deposit more, then tap Verify again", "upcoming": "Sign-up opens when the campaign starts", "closed": "Sign-up has closed", "full": "Sign-up is full", "not_app": "Please open this page in the Ave App", "bad_address": "This address cannot sign up. Please use a new wallet created in the Ave App", "chain_unavailable": "Could not read on-chain data. Please try again shortly", "rate": "Too many attempts. Please wait a moment", "other": "Sign-up failed. Please try again"}, "pnlNoTrade": "No eligible trade yet", "emptyLive": "Now live", "emptyVolume": "No eligible trades yet. Trades of $20 or more count.", "emptyPnl": "No wallets signed up yet. Be the first.", "shareApp": "Share to a Community", "shareCopied": "Event text and link copied. Paste it in your community", "shareOpening": "Copied. Opening your communities: pick a group, then paste and send", "shareFail": "Copied. Open Social at the bottom of the Ave App, pick a group, then paste and send", "shareText": "🔥 The Ave × Stoxes.fun Trading Competition is live!\n$10,000 prize pool. Trade tokens launched on Stoxes.fun through Ave to enter automatically. Each trade of $20 or more counts. Ends Dec 30, 00:00 (UTC+8)\nDetails and live leaderboard 👉 ", "meRank": "#{r}", "meNoRank": "Not ranked", "meSmall": "{n} trade(s) under $20 not counted.", "meTag": "Me", "meIn": "Qualified", "meOut": "Not yet", "meBar": "Est.", "meMore": "Trade {v} more", "meMoreAbout": "Trade about {v} more", "meMoreMin": "Make 1 more trade of {m} or more", "meNextFull": "{more} to reach the top 50", "meNextOpen": "Make a single trade of {v} or more to rank. {n} of the top 50 spots are still open", "meNextTop": "You are #1. Hold it to win the top prize", "meNextUp": "{more} to reach #{r} and raise your leaderboard reward to {p}", "meNote": "Estimated from current ranks and qualified wallets, so it changes over time. Final results follow the post-campaign review.", "meA1": "Volume Leaderboard", "meA1no": "Top 50 win", "meA3": "Volume Milestone Pool", "meA3yes": "Qualified. Split between {n} now", "meA3no": "{more} to join the split", "meA2": "PnL Challenge", "meA2none": "This wallet is not signed up", "meA2void": "Disqualified. You can sign up again with a new wallet", "meA2idle": "Signed up. Make 1 eligible trade to rank", "meA4": "Ave Community Rewards", "meA4yes": "$50 volume reached. Already in the group? Nothing more to do, just stay until the end. Membership is verified by the system", "meA4in": "Qualified. Split between {n} now. Stay in the group until the end", "meA4inWait": "Volume and group both done. Stay in the group until the end to split", "meA4inTag": "Qualified", "meA4out": "$50 volume reached. Join the group and stay until the end to split. Just joined? This updates in about 10 minutes", "meA4outTag": "Join group", "meA4noIn": "You are in the group. {more} to split", "meA4no": "{more} and join the group to split", "meA4tag": "Volume met", "meHint": "Paste the wallet address to check", "meBad": "Invalid address. It should be 42 characters starting with 0x", "meLoading": "Checking…", "meFail": "Could not load. Please try again shortly", "pnlCount": "Signed up", "pnlStart": "Starting balance"};
 const VOLUME_TIERS = [[1, 1000], [2, 600], [3, 400], [5, 250], [10, 120], [20, 80], [30, 50], [50, 30]];       // [[该档最后一名, 单人奖励]]
 const PNL_TIERS = [[1, 350], [2, 250], [3, 180], [4, 120], [5, 100]];
 const COMMUNITY_GROUP_ID = '@TGS#_92036223';
@@ -491,7 +523,7 @@ let settled = null;   // 最终结果（接口带 settled 时）：{ pool_each, 
 
 // 有新版就自动刷新一次（12/23）：网页缓存 10 分钟，Ave App 杀进程也不清，用户会一直看旧版。
 // 每个版本每个页面最多刷一次；读不到版本号、超过 5 秒才返回、存不了标记时都不刷，避免反复刷新或打断操作。
-const BUILD = '70c3b96dbb';
+const BUILD = '8a879abe7c';
 (async () => {
   try {
     const t0 = Date.now(), r = await fetch('/version.txt?t=' + t0, { cache: 'no-store', credentials: 'omit' });
@@ -901,16 +933,19 @@ function getAppWallet() {
     const a = addr.toLowerCase();
     if (!lookup) { const r = await fetch('/data/lookup.json', { credentials: 'omit' }); if (!r.ok) throw 0; lookup = await r.json(); }
     const enc = lookup[[...(await sha('stoxes:' + a)).slice(0, 8)].map(x => x.toString(16).padStart(2, '0')).join('')];
-    const d = { address: a.slice(0, 6) + '****' + a.slice(-4), found: !!enc, volume: 0, small: 0, rank: null, win: [0, 0, 0, 0], why: ['low', 'low', 'none', 'low'], pnl: null };
-    if (!enc) return d;
+    const mask = a.slice(0, 6) + '****' + a.slice(-4);
+    if (!enc) return { address: mask, found: false, volume: 0, small: 0, rank: null, win: [0, 0, 0, 0], why: ['low', 'low', 'none', 'low'], pnl: null };
     const bin = Uint8Array.from(atob(enc), c => c.charCodeAt(0));
     for (let i = 0; i < bin.length; i += 32) (await sha('stoxes-k:' + a + ':' + i / 32)).forEach((k, n) => { bin[i + n] ^= k; });
-    const v = JSON.parse(new TextDecoder().decode(bin));
-    return { ...d, volume: v[0], small: v[1], rank: v[2] || null, win: v.slice(3, 7), why: v.slice(7, 11), pnl: v[11] ? { rank: v[11], roi: v[12] } : null };
+    return toResult(mask, JSON.parse(new TextDecoder().decode(bin)));
+  }
+  function toResult(address, v) {
+    return { address, found: true, volume: v[0], small: v[1], rank: v[2] || null, win: v.slice(3, 7), why: v.slice(7, 11), pnl: v[11] ? { rank: v[11], roi: v[12] } : null };
   }
   let report = '';   // 「复制查询结果」的内容，发给客服用
-  function renderFinal() {
-    const Q = TXT.q, total = Math.round(me.win.reduce((x, y) => x + y, 0) * 100) / 100, v = me.volume, none = cash(0);
+  // 四项奖励的金额和原因，奖励查询和自动客服共用：[名称, 金额, 说明]
+  function explain(me) {
+    const Q = TXT.q, total = Math.round(me.win.reduce((x, y) => x + y, 0) * 100) / 100, v = me.volume;
     const floor = snapshot.volume?.find(x => x.rank === maxRank(VOLUME_TIERS))?.volume || 0, rank = me.rank ? fill(TXT.meRank, { r: me.rank }) : TXT.meNoRank;
     const pnl = me.pnl ? fill(TXT.meRank, { r: me.pnl.rank }) + ' · ' + (me.pnl.roi >= 0 ? '+' : '') + fmt2.format(me.pnl.roi * 100) + '%' : '';
     const short = m => v ? fill(Q.short, { v: usd(v), d: usd(m - v), m: cash(m) }) : fill(Q.zero, { m: cash(m) });
@@ -920,6 +955,10 @@ function getAppWallet() {
       [TXT.meA3, w3, w3 ? fill(TXT.finSplit, { n: fmtN.format(snapshot.pool_qualified_count) }) : same[y3] || short(POOL_MIN)],
       [TXT.meA2, w2, w2 ? pnl : y2 === 'none' ? Q.pnlNone : y2 === 'idle' ? Q.pnlIdle : y2 === 'out' ? pnl + Q.pnlOut : Q.pnlVoid + TXT.voidWhy[y2]],
       [TXT.meA4, w4, w4 ? fill(TXT.finSplit, { n: fmtN.format(snapshot.community_qualified_count) }) : same[y4] || { other: Q.other, out: Q.groupOut, noacct: Q.noAcct }[y4] || short(GROUP_MIN)]];
+    return { total, floor, rank, rows };
+  }
+  function renderFinal() {
+    const Q = TXT.q, v = me.volume, none = cash(0), { total, floor, rank, rows } = explain(me);
     $('me-reward').textContent = cash(total); $('me-reward').classList.toggle('zero', !total);
     $('me-volume').textContent = usd(v); $('me-rank').textContent = rank; $('me-floor').textContent = cash(floor);
     const chip = $('me-chip'), n = rows.filter(r => r[1]).length; chip.hidden = false; chip.textContent = total ? TXT.finWin : TXT.finLose; chip.classList.toggle('on', !!total);
@@ -994,6 +1033,106 @@ function getAppWallet() {
   $('me-change').addEventListener('click', () => { $('me-form').hidden = false; meMsg(settled ? TXT.q.hint : TXT.meHint); $('me-input').value = ''; $('me-input').focus(); });
   $('me-copy').addEventListener('click', async () => { try { await navigator.clipboard.writeText(report); showToast(TXT.q.copied); } catch { showToast(TXT.q.copyFail); } });
   const ready = refresh();
+  // ===== 自动客服（收官后显示）：纯规则匹配，不调用任何大模型 =====
+  // 流程：从整段话里认出钱包地址 / 邮箱 → POST /ask（邮箱不进网址）→ 按关键词挑内容回复。地址查询在接口不通时改用同域名的静态数据。
+  (() => {
+    const C = TXT.c, box = $('chat'), log = $('chat-log'), input = $('chat-input'), fab = $('chat-fab'), go = $('chat-send');
+    const phone = matchMedia('(max-width:760px)'), wait = ms => new Promise(r => setTimeout(r, ms)), rand = (a, b) => a + Math.random() * (b - a);
+    let busy = false, topic = '', last = null;   // topic = 本次对话里上一条问题的类型；last = 上一次查到的结果
+    const TOPICS = [
+      ['paid', /到[账帐賬]|[发發]放|[发發][奖獎]|收到|没到|沒到|未到|什[么麼][时時]候|何[时時]|多久|[领領]取|\b(paid|pay ?out|payment|receiv\w*|arriv\w*|claim\w*|sent|when|how long)\b/i],
+      ['why', /[为為]什[么麼]|[为為]啥|原因|[没沒]有|[没沒][得获獲中]|取消|[资資]格|作[废廢]|\b(why|reason|disqualif\w*|removed?|cancel\w*|not|no|didn'?t)\b/i],
+      ['rank', /排名|名次|第几|第幾|排行|榜|交易[额額量]|\b(rank\w*|volume|leaderboard|position)\b/i],
+      ['reward', /[奖獎]|多少|\b(rewards?|prizes?|how much|win|won|winner|amount)\b/i],
+      ['sum', /[状狀][态態]|[查]一下|\bstatus\b/i]];
+    const topicOf = t => TOPICS.find(([, r]) => r.test(t.replace(/有[没沒]有/g, ' ')))?.[0] || '';
+    // 认地址和邮箱；像地址 / 邮箱但不完整的，返回错误类型
+    function parse(raw) {
+      const t = raw.normalize('NFKC').replace(/[\u200b-\u200d\ufeff]/g, '');
+      const hex = t.match(/0x[0-9a-z]*/gi) || [], addr = [...new Set(hex.filter(x => /^0x[0-9a-f]{40}$/i.test(x)).map(x => x.toLowerCase()))].slice(0, 3);
+      if (addr.length) return { targets: addr, rest: t.replace(/0x[0-9a-z]*/gi, ' ') };
+      const mail = (t.match(/[a-z0-9._%+-]+@[a-z0-9.-]*[a-z0-9]/gi) || []).map(x => x.toLowerCase()), good = [...new Set(mail.filter(x => /^[a-z0-9._%+-]+@[a-z0-9-]+(\.[a-z0-9-]+)*\.[a-z]{2,}$/.test(x)))].slice(0, 3);
+      const rest = t.replace(/[a-z0-9._%+-]+@[a-z0-9.@-]*/gi, ' ').replace(/0x[0-9a-z]*/gi, ' ');
+      if (good.length) return { targets: good, rest };
+      if (hex.length || /(^|[^0-9a-z])[0-9a-z]{30,}([^0-9a-z]|$)/i.test(t)) return { bad: C.badAddr, rest };
+      return { bad: /[a-z0-9._%+-]@/i.test(t) ? C.badMail : '', rest };
+    }
+    async function ask(q) {
+      const mail = q.includes('@');
+      try {
+        const r = await fetch(LEADERBOARD_API_URL + '/ask', { method: 'POST', body: JSON.stringify({ q }), credentials: 'omit', cache: 'no-store', signal: AbortSignal.timeout?.(8000) });
+        if (r.status === 429 && mail) return 'busy';
+        const j = await r.json();
+        if (j.status !== 1) throw 0;
+        return j.data.items.map(x => toResult(x.address, x.r));
+      } catch {
+        if (mail) return 'fail';
+        try { const d = await findResult(q); return d.found ? [d] : []; } catch { return 'fail'; }
+      }
+    }
+    function answer(d, about) {
+      const { total, floor, rank, rows } = explain(d), Q = TXT.q, S = C.colon, won = rows.filter(r => r[1]), lost = rows.filter(r => !r[1]);
+      const sum = TXT.finReward + S + cash(total), pay = settled.payout === 'done' ? Q.paid : Q.paying, why = lost.map(([a, , t]) => '· ' + a + S + t);
+      const out = [C.wallet + d.address];
+      if (about === 'rank') out.push(TXT.meVol + S + usd(d.volume), TXT.finRank + S + rank, C.floor + S + cash(floor), ...(d.small ? [fill(TXT.meSmall, { n: d.small })] : []));
+      else if (about === 'why') out.push(...(won.length ? [fill(C.wonSome, { n: won.length, v: cash(total) })] : []), C.whyHead, ...why);
+      else if (about === 'reward') out.push(sum, ...rows.map(([a, w]) => '· ' + a + S + cash(w)), ...(total ? [pay] : [C.askWhy]));
+      else if (about === 'paid') out.push(...(total ? [sum, pay] : [C.noPay, ...why]));
+      else out.push(total ? fill(C.wonSome, { n: won.length, v: cash(total) }) : C.none, TXT.meVol + S + usd(d.volume), TXT.finRank + S + rank, ...(total ? [pay] : []), C.askWhy);
+      return out.join('\n');
+    }
+    function bubble(text, who) {
+      const b = document.createElement('div'); b.className = 'msg ' + who; b.textContent = text;
+      log.append(b); log.scrollTop = log.scrollHeight; return b;
+    }
+    async function reply(text, ms) {
+      const dots = bubble('', 'bot typing'); dots.setAttribute('aria-label', C.typing); dots.innerHTML = '<i></i><i></i><i></i>';
+      const [r] = await Promise.all([text, wait(ms)]);
+      dots.remove(); bubble(r, 'bot');
+    }
+    async function lookUp(targets) {
+      try {
+        await ready;
+        if (!settled) return C.fail;
+        const got = await Promise.all(targets.map(ask)), items = got.filter(Array.isArray).flat(), mail = targets[0].includes('@');
+        if (items.length) { last = items; const miss = got.filter(x => !Array.isArray(x) || !x.length).length; return items.map(d => answer(d, topic)).join('\n\n') + (miss ? '\n\n' + fill(C.miss, { n: miss }) : ''); }
+        return got.includes('busy') ? C.busy : got.includes('fail') ? (mail ? C.failMail : C.fail) : mail ? C.noMail : C.noAddr;
+      } catch { return C.fail; }
+    }
+    async function send() {
+      const text = input.value.trim();
+      if (!text || busy) return;
+      busy = go.disabled = true; input.value = ''; bubble(text, 'user');
+      const { targets, bad, rest } = parse(text), now = topicOf(rest);
+      if (now) topic = now;
+      try {
+        if (targets) { bubble(C.wait, 'bot'); await reply(lookUp(targets), rand(5000, 15000)); }
+        else if (bad) await reply(bad, rand(1000, 2000));
+        else if (now && last) await reply(last.map(d => answer(d, now)).join('\n\n'), rand(1000, 2000));   // 已经查过钱包，接着问别的
+        else await reply(now ? C.needMore : C.guide, rand(1000, 2000));
+      } finally { busy = go.disabled = false; }
+    }
+    // 手机键盘弹出时，聊天窗跟着可见区域缩放，输入框不被挡住
+    const vv = window.visualViewport;
+    function fit() {
+      const on = phone.matches && !box.hidden && vv;
+      box.style.top = on ? vv.offsetTop + 'px' : ''; box.style.height = on ? vv.height + 'px' : '';
+      box.classList.toggle('kb', !!on && window.innerHeight - vv.height > 120);
+      log.scrollTop = log.scrollHeight;
+    }
+    vv?.addEventListener('resize', fit); vv?.addEventListener('scroll', fit); phone.addEventListener?.('change', fit);
+    function show(open) {
+      box.hidden = !open; fab.hidden = open; document.documentElement.classList.toggle('chat-open', open);
+      if (open && !log.childElementCount) bubble(C.hello, 'bot');
+      fit();
+      if (!open) fab.focus({ preventScroll: true }); else if (!phone.matches) input.focus({ preventScroll: true });
+    }
+    fab.addEventListener('click', () => show(true)); $('chat-close').addEventListener('click', () => show(false));
+    box.addEventListener('keydown', e => { if (e.key === 'Escape') show(false); });
+    $('chat-form').addEventListener('submit', e => { e.preventDefault(); send(); });
+    const reveal = () => { if (settled && box.hidden) fab.hidden = false; };
+    ready.then(reveal); setInterval(reveal, 5000);
+  })();
   if (startsAt != null) {
     const tick = () => {
       if (document.hidden || Date.now() < startsAt) return;
