@@ -523,7 +523,7 @@ let settled = null;   // 最终结果（接口带 settled 时）：{ pool_each, 
 
 // 有新版就自动刷新一次（12/23）：网页缓存 10 分钟，Ave App 杀进程也不清，用户会一直看旧版。
 // 每个版本每个页面最多刷一次；读不到版本号、超过 5 秒才返回、存不了标记时都不刷，避免反复刷新或打断操作。
-const BUILD = '6837cd8b65';
+const BUILD = '5b8f33753c';
 (async () => {
   try {
     const t0 = Date.now(), r = await fetch('/version.txt?t=' + t0, { cache: 'no-store', credentials: 'omit' });
@@ -1131,7 +1131,9 @@ function getAppWallet() {
     box.addEventListener('keydown', e => { if (e.key === 'Escape') show(false); });
     $('chat-form').addEventListener('submit', e => { e.preventDefault(); send(); });
     const reveal = () => { if (settled && box.hidden) fab.hidden = false; };
-    ready.then(reveal); setInterval(reveal, 5000);
+    // 结算邮件里的客服链接带 #chat：打开页面就直接弹出聊天窗
+    const fromLink = () => { if (settled && location.hash === '#chat' && box.hidden) show(true); };
+    ready.then(() => { reveal(); fromLink(); }); window.addEventListener('hashchange', fromLink); setInterval(reveal, 5000);
   })();
   if (startsAt != null) {
     const tick = () => {
