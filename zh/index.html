@@ -391,7 +391,7 @@ footer .links{margin-left:auto;display:flex;gap:16px}
 
     <section id="help" class="panel" aria-labelledby="help-title" hidden>
       <div class="panel-head"><div><h2 id="help-title">常见问题</h2></div></div>
-      <div class="faq"><details><summary>奖励什么时候到账？</summary><p>奖励正在分批发放，会直接转到你的获奖钱包，不需要领取。Ave 不会要求你转账、付手续费或提供助记词来领奖。</p></details><details><summary>为什么和比赛时看到的预计奖励不一样？</summary><p>比赛时是按当时的排名和人数估算的。收官后做了复核：取消关联账号和批量账号，后面的名次依次递补，平分人数也跟着变化，所以金额会不同。</p></details><details><summary>什么是关联账号？</summary><p>通过 IP、设备指纹和资金来源识别出的、属于同一用户的多个账号或钱包。同一用户只保留奖励最高的一个账号，其余取消。</p></details><details><summary>我交易了，为什么没有达标？</summary><ul><li>单笔不足 20 U 的交易不计入</li><li>只统计在 Ave 交易 Stoxes.fun 发射代币的成交</li><li>只统计 12 月 23 日 14:00 到 12 月 30 日 00:00（UTC+8）的交易</li><li>每个钱包分开统计，请确认查的是参赛钱包</li></ul></details><details><summary>PNL 赛资格为什么被取消？</summary><ul><li>报名后转入或转出资金</li><li>买卖其他代币</li><li>同 IP 或同设备重复报名</li><li>用关联钱包自己拉盘</li></ul></details><details><summary>查完还有疑问怎么办？</summary><p>在查询结果下方点「复制查询结果」，发给 Ave 客服，不用再重复说明情况。</p></details></div>
+      <div class="faq"><details><summary>奖励什么时候到账？</summary><p>奖励已于 12 月 31 日全部发放，以 USDT（BNB Chain）直接转到获奖钱包，不需要领取。Ave 不会要求你转账、付手续费或提供助记词来领奖。</p></details><details><summary>为什么和比赛时看到的预计奖励不一样？</summary><p>比赛时是按当时的排名和人数估算的。收官后做了复核：取消关联账号和批量账号，后面的名次依次递补，平分人数也跟着变化，所以金额会不同。</p></details><details><summary>什么是关联账号？</summary><p>通过 IP、设备指纹和资金来源识别出的、属于同一用户的多个账号或钱包。同一用户只保留奖励最高的一个账号，其余取消。</p></details><details><summary>我交易了，为什么没有达标？</summary><ul><li>单笔不足 20 U 的交易不计入</li><li>只统计在 Ave 交易 Stoxes.fun 发射代币的成交</li><li>只统计 12 月 23 日 14:00 到 12 月 30 日 00:00（UTC+8）的交易</li><li>每个钱包分开统计，请确认查的是参赛钱包</li></ul></details><details><summary>PNL 赛资格为什么被取消？</summary><ul><li>报名后转入或转出资金</li><li>买卖其他代币</li><li>同 IP 或同设备重复报名</li><li>用关联钱包自己拉盘</li></ul></details><details><summary>查完还有疑问怎么办？</summary><p>在查询结果下方点「复制查询结果」，发给 Ave 客服，不用再重复说明情况。</p></details></div>
     </section>
 
     <section id="tokens" class="panel" aria-labelledby="tokens-title">
@@ -523,7 +523,7 @@ let settled = null;   // 最终结果（接口带 settled 时）：{ pool_each, 
 
 // 有新版就自动刷新一次（12/23）：网页缓存 10 分钟，Ave App 杀进程也不清，用户会一直看旧版。
 // 每个版本每个页面最多刷一次；读不到版本号、超过 5 秒才返回、存不了标记时都不刷，避免反复刷新或打断操作。
-const BUILD = '8a879abe7c';
+const BUILD = '6837cd8b65';
 (async () => {
   try {
     const t0 = Date.now(), r = await fetch('/version.txt?t=' + t0, { cache: 'no-store', credentials: 'omit' });
@@ -962,7 +962,7 @@ function getAppWallet() {
     $('me-reward').textContent = cash(total); $('me-reward').classList.toggle('zero', !total);
     $('me-volume').textContent = usd(v); $('me-rank').textContent = rank; $('me-floor').textContent = cash(floor);
     const chip = $('me-chip'), n = rows.filter(r => r[1]).length; chip.hidden = false; chip.textContent = total ? TXT.finWin : TXT.finLose; chip.classList.toggle('on', !!total);
-    const sum = !me.found ? Q.notFound : total ? fill(Q.won, { n }) + (settled.payout === 'done' ? Q.paid : Q.paying) : Q.lost;
+    const sum = !me.found ? Q.notFound : total ? fill(Q.won, { n }) + (settled.payout === 'processing' ? Q.paying : Q.paid) : Q.lost;
     $('me-next').hidden = false; $('me-next').textContent = sum;
     $('me-small').textContent = (me.small ? fill(TXT.meSmall, { n: me.small }) + ' ' : '') + TXT.finMeNote;
     $('me-items').replaceChildren(...rows.map(([a, w, t]) => item(w ? 'win' : '', a, t, w ? cash(w) : none)));
@@ -1072,7 +1072,7 @@ function getAppWallet() {
     }
     function answer(d, about) {
       const { total, floor, rank, rows } = explain(d), Q = TXT.q, S = C.colon, won = rows.filter(r => r[1]), lost = rows.filter(r => !r[1]);
-      const sum = TXT.finReward + S + cash(total), pay = settled.payout === 'done' ? Q.paid : Q.paying, why = lost.map(([a, , t]) => '· ' + a + S + t);
+      const sum = TXT.finReward + S + cash(total), pay = settled.payout === 'processing' ? Q.paying : Q.paid, why = lost.map(([a, , t]) => '· ' + a + S + t);
       const out = [C.wallet + d.address];
       if (about === 'rank') out.push(TXT.meVol + S + usd(d.volume), TXT.finRank + S + rank, C.floor + S + cash(floor), ...(d.small ? [fill(TXT.meSmall, { n: d.small })] : []));
       else if (about === 'why') out.push(...(won.length ? [fill(C.wonSome, { n: won.length, v: cash(total) })] : []), C.whyHead, ...why);

@@ -391,7 +391,7 @@ footer .links{margin-left:auto;display:flex;gap:16px}
 
     <section id="help" class="panel" aria-labelledby="help-title" hidden>
       <div class="panel-head"><div><h2 id="help-title">Common Questions</h2></div></div>
-      <div class="faq"><details><summary>When will I receive my reward?</summary><p>Rewards are being sent in batches, straight to your winning wallet. There is nothing to claim. Ave will never ask you to send funds, pay a fee or share your recovery phrase to get a reward.</p></details><details><summary>Why is it different from the estimate I saw during the campaign?</summary><p>The estimate used the ranks and the number of qualified wallets at that moment. After the campaign we removed linked and bulk accounts, moved the ranks below them up and updated the number of people sharing each pool, so amounts changed.</p></details><details><summary>What is a linked account?</summary><p>Several accounts or wallets that belong to the same user, identified by IP, device fingerprint and source of funds. Each user keeps only the account with the highest reward.</p></details><details><summary>I traded. Why did I not qualify?</summary><ul><li>Trades under $20 do not count</li><li>Only trades of Stoxes.fun tokens made on Ave count</li><li>Only trades from Dec 23, 14:00 to Dec 30, 00:00 (UTC+8) count</li><li>Each wallet is counted separately, so check that you entered the wallet you traded with</li></ul></details><details><summary>Why was I disqualified from the PnL Challenge?</summary><ul><li>Moving funds in or out after sign-up</li><li>Trading other tokens</li><li>Signing up more than once from the same IP or device</li><li>Pumping a token price with linked wallets</li></ul></details><details><summary>I still have a question. What should I do?</summary><p>Tap “Copy result” below your result and send it to Ave support, so you do not have to explain everything again.</p></details></div>
+      <div class="faq"><details><summary>When will I receive my reward?</summary><p>All rewards were sent on December 31 as USDT on BNB Chain, straight to the winning wallets. There is nothing to claim. Ave will never ask you to send funds, pay a fee or share your recovery phrase to get a reward.</p></details><details><summary>Why is it different from the estimate I saw during the campaign?</summary><p>The estimate used the ranks and the number of qualified wallets at that moment. After the campaign we removed linked and bulk accounts, moved the ranks below them up and updated the number of people sharing each pool, so amounts changed.</p></details><details><summary>What is a linked account?</summary><p>Several accounts or wallets that belong to the same user, identified by IP, device fingerprint and source of funds. Each user keeps only the account with the highest reward.</p></details><details><summary>I traded. Why did I not qualify?</summary><ul><li>Trades under $20 do not count</li><li>Only trades of Stoxes.fun tokens made on Ave count</li><li>Only trades from Dec 23, 14:00 to Dec 30, 00:00 (UTC+8) count</li><li>Each wallet is counted separately, so check that you entered the wallet you traded with</li></ul></details><details><summary>Why was I disqualified from the PnL Challenge?</summary><ul><li>Moving funds in or out after sign-up</li><li>Trading other tokens</li><li>Signing up more than once from the same IP or device</li><li>Pumping a token price with linked wallets</li></ul></details><details><summary>I still have a question. What should I do?</summary><p>Tap “Copy result” below your result and send it to Ave support, so you do not have to explain everything again.</p></details></div>
     </section>
 
     <section id="tokens" class="panel" aria-labelledby="tokens-title">
@@ -523,7 +523,7 @@ let settled = null;   // 最终结果（接口带 settled 时）：{ pool_each, 
 
 // 有新版就自动刷新一次（12/23）：网页缓存 10 分钟，Ave App 杀进程也不清，用户会一直看旧版。
 // 每个版本每个页面最多刷一次；读不到版本号、超过 5 秒才返回、存不了标记时都不刷，避免反复刷新或打断操作。
-const BUILD = '8a879abe7c';
+const BUILD = '6837cd8b65';
 (async () => {
   try {
     const t0 = Date.now(), r = await fetch('/version.txt?t=' + t0, { cache: 'no-store', credentials: 'omit' });
@@ -962,7 +962,7 @@ function getAppWallet() {
     $('me-reward').textContent = cash(total); $('me-reward').classList.toggle('zero', !total);
     $('me-volume').textContent = usd(v); $('me-rank').textContent = rank; $('me-floor').textContent = cash(floor);
     const chip = $('me-chip'), n = rows.filter(r => r[1]).length; chip.hidden = false; chip.textContent = total ? TXT.finWin : TXT.finLose; chip.classList.toggle('on', !!total);
-    const sum = !me.found ? Q.notFound : total ? fill(Q.won, { n }) + (settled.payout === 'done' ? Q.paid : Q.paying) : Q.lost;
+    const sum = !me.found ? Q.notFound : total ? fill(Q.won, { n }) + (settled.payout === 'processing' ? Q.paying : Q.paid) : Q.lost;
     $('me-next').hidden = false; $('me-next').textContent = sum;
     $('me-small').textContent = (me.small ? fill(TXT.meSmall, { n: me.small }) + ' ' : '') + TXT.finMeNote;
     $('me-items').replaceChildren(...rows.map(([a, w, t]) => item(w ? 'win' : '', a, t, w ? cash(w) : none)));
@@ -1072,7 +1072,7 @@ function getAppWallet() {
     }
     function answer(d, about) {
       const { total, floor, rank, rows } = explain(d), Q = TXT.q, S = C.colon, won = rows.filter(r => r[1]), lost = rows.filter(r => !r[1]);
-      const sum = TXT.finReward + S + cash(total), pay = settled.payout === 'done' ? Q.paid : Q.paying, why = lost.map(([a, , t]) => '· ' + a + S + t);
+      const sum = TXT.finReward + S + cash(total), pay = settled.payout === 'processing' ? Q.paying : Q.paid, why = lost.map(([a, , t]) => '· ' + a + S + t);
       const out = [C.wallet + d.address];
       if (about === 'rank') out.push(TXT.meVol + S + usd(d.volume), TXT.finRank + S + rank, C.floor + S + cash(floor), ...(d.small ? [fill(TXT.meSmall, { n: d.small })] : []));
       else if (about === 'why') out.push(...(won.length ? [fill(C.wonSome, { n: won.length, v: cash(total) })] : []), C.whyHead, ...why);
